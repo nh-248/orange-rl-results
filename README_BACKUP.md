@@ -18,3 +18,8 @@ Started 2026-12-09. Code: nh-248/orange-rl. Perception: nh-248/orange-perception
 | TensorBoard logs (tb_*/) | training curves; the summaries above carry the results |
 | Pre-v6 models in the top-level folder (*.zip there) | env-v5 and older record; optional separate archive |
 | Smoke-test models | pipeline checks only |
+
+## workspace_extras/ (added 2026-12-09)
+COPIES of small files from the top of ~/agri_ws, outside every repo: plotting/ (plotting scripts), gripper_control.py,
+session_summary.md (NILES2026-era session summary), experiment_results_archive/ (one run, 2026-06-24). They are a
+snapshot: if the originals at ~/agri_ws change, copy them in again.
