@@ -1,0 +1,48 @@
+2026-10-26 17:10:25 nearest tree 9003: 56% of options failed
+2026-10-26 17:11:39 nearest tree 9004: 55% of options failed
+2026-10-26 17:31:25 nearest tree 9018: 9 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 4, 'retreat_ok': 1, 'plan_fail_code_-2': 9, 'plan_fail_instant': 9, 'recovery_failed': 1, 'deposit_failed': 1, 'tree_fallback': 0}
+2026-10-26 17:48:40 nearest tree 9029: 50% of options failed
+2026-10-26 17:48:40 nearest: MoveIt log shows 6 start rejections (1.5% of 412) and 12 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-26 17:54:51 quickest tree 9003: 56% of options failed
+2026-10-26 17:55:59 quickest tree 9004: 55% of options failed
+2026-10-26 18:05:32 quickest tree 9010: 50% of options failed
+2026-10-26 18:35:07 quickest tree 9029: 7 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 14, 'reject_no_reach': 1, 'retreat_ok': 1, 'deposit_ok': 1, 'plan_fail_code_-2': 2, 'plan_fail_instant': 3, 'exec_start_rejected': 20, 'exec_start_retry_ok': 5, 'exec_start_retry_other': 1, 'plan_fail_slow': 4, 'plan_fail_code_99999': 1, 'exec_start_retry_gave_up': 4, 'plan_fail_code_-4': 4, 'tree_fallback': 0}; 4 start-state rejection(s) not resolved by retrying; 62% of options failed
+2026-10-26 18:35:07 quickest: MoveIt log shows 20 start rejections (4.4% of 450) and 3 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-26 18:41:24 easiest tree 9003: 50% of options failed
+2026-10-26 18:42:31 easiest tree 9004: 1 start-state rejection(s) not resolved by retrying; 56% of options failed
+2026-10-26 19:19:05 easiest tree 9029: 60% of options failed
+2026-10-26 19:19:05 easiest: MoveIt log shows 4 start rejections (1.0% of 400) and 2 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-26 19:25:31 lam0.5 tree 9003: 56% of options failed
+2026-10-26 19:26:49 lam0.5 tree 9004: 55% of options failed
+2026-10-26 20:05:36 lam0.5 tree 9029: 50% of options failed
+2026-10-26 20:05:36 lam0.5: MoveIt log shows 0 start rejections (0.0% of 425) and 1 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-26 20:11:37 lam1.0 tree 9003: 60% of options failed
+2026-10-26 20:12:52 lam1.0 tree 9004: 55% of options failed
+2026-10-26 20:51:23 lam1.0 tree 9029: 8 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 14, 'reject_no_reach': 1, 'deposit_ok': 2, 'retreat_failed': 1, 'retreat_skipped': 1, 'exec_start_rejected': 27, 'exec_start_retry_ok': 3, 'plan_fail_slow': 8, 'exec_start_retry_gave_up': 8, 'plan_fail_code_-4': 8, 'tree_fallback': 0}; 8 start-state rejection(s) not resolved by retrying; 75% of options failed
+2026-10-26 20:51:23 lam1.0: MoveIt log shows 28 start rejections (6.3% of 446) and 1 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-26 20:57:06 keystone tree 9003: 56% of options failed
+2026-10-26 20:58:27 keystone tree 9004: 55% of options failed
+2026-10-26 21:02:25 keystone tree 9005: 7 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 3, 'retreat_ok': 3, 'deposit_ok': 5, 'plan_fail_code_-2': 3, 'plan_fail_instant': 1, 'retreat_failed': 1, 'retreat_skipped': 2, 'exec_start_rejected': 16, 'recovery_failed': 1, 'deposit_failed': 1, 'exec_start_retry_other': 2, 'plan_fail_slow': 6, 'exec_start_retry_gave_up': 4, 'plan_fail_code_-4': 4, 'tree_fallback': 0}; 4 start-state rejection(s) not resolved by retrying
+2026-10-26 21:33:12 keystone tree 9026: 2 start-state rejection(s) not resolved by retrying
+2026-10-26 21:37:53 keystone: MoveIt log shows 31 start rejections (6.9% of 452) and 5 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-26 21:44:15 random tree 9003: 50% of options failed
+2026-10-26 21:45:23 random tree 9004: 1 start-state rejection(s) not resolved by retrying; 50% of options failed
+2026-10-26 22:11:53 random tree 9022: 4 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 3, 'retreat_ok': 3, 'deposit_ok': 3, 'exec_start_rejected': 11, 'exec_start_retry_other': 1, 'plan_fail_slow': 4, 'exec_start_retry_gave_up': 3, 'plan_fail_code_-4': 4, 'tree_fallback': 0}; 3 start-state rejection(s) not resolved by retrying
+2026-10-26 22:23:29 random tree 9029: 67% of options failed
+2026-10-26 22:23:29 random: MoveIt log shows 24 start rejections (5.6% of 425) and 5 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-28 12:14:05 model:hier_v8ip_seed0.zip:1793144690 tree 9003: 56% of options failed
+2026-10-28 12:15:18 model:hier_v8ip_seed0.zip:1793144690 tree 9004: 55% of options failed
+2026-10-28 12:27:55 model:hier_v8ip_seed0.zip:1793144690 tree 9012: 50% of options failed
+2026-10-28 12:54:36 model:hier_v8ip_seed0.zip:1793144690 tree 9029: 10 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 14, 'reject_no_reach': 1, 'retreat_ok': 1, 'deposit_ok': 2, 'retreat_failed': 1, 'exec_start_rejected': 27, 'exec_start_retry_ok': 2, 'plan_fail_code_-2': 2, 'plan_fail_instant': 2, 'exec_start_retry_other': 1, 'exec_start_retry_gave_up': 8, 'plan_fail_code_-4': 8, 'plan_fail_slow': 8, 'tree_fallback': 0}; 8 start-state rejection(s) not resolved by retrying; 75% of options failed
+2026-10-28 12:54:36 model:hier_v8ip_seed0.zip:1793144690: MoveIt log shows 28 start rejections (6.0% of 466) and 4 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-28 13:00:25 model:hier_v8ip_final_seed0.zip:1793144690 tree 9003: 56% of options failed
+2026-10-28 13:01:40 model:hier_v8ip_final_seed0.zip:1793144690 tree 9004: 55% of options failed
+2026-10-28 13:38:30 model:hier_v8ip_final_seed0.zip:1793144690 tree 9029: 50% of options failed
+2026-10-28 13:38:30 model:hier_v8ip_final_seed0.zip:1793144690: MoveIt log shows 0 start rejections (0.0% of 404) and 1 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-28 13:44:59 model:hier_v8ip_snap_seed0_step1250.zip:1793121713 tree 9003: 50% of options failed
+2026-10-28 13:46:05 model:hier_v8ip_snap_seed0_step1250.zip:1793121713 tree 9004: 60% of options failed
+2026-10-28 13:52:31 model:hier_v8ip_snap_seed0_step1250.zip:1793121713 tree 9008: 1 start-state rejection(s) not resolved by retrying
+2026-10-28 13:58:25 model:hier_v8ip_snap_seed0_step1250.zip:1793121713 tree 9012: 23 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 6, 'retreat_ok': 2, 'deposit_ok': 1, 'exec_start_rejected': 72, 'exec_start_retry_gave_up': 24, 'plan_fail_code_-4': 23, 'plan_fail_slow': 23, 'recovery_failed': 1, 'deposit_failed': 1, 'tree_fallback': 0}; 24 start-state rejection(s) not resolved by retrying; 67% of options failed
+2026-10-28 14:06:48 model:hier_v8ip_snap_seed0_step1250.zip:1793121713 tree 9018: 9 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 4, 'retreat_ok': 1, 'plan_fail_code_-2': 9, 'plan_fail_instant': 9, 'recovery_failed': 1, 'deposit_failed': 1, 'tree_fallback': 0}
+2026-10-28 14:23:26 model:hier_v8ip_snap_seed0_step1250.zip:1793121713 tree 9029: 5 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 14, 'reject_no_reach': 1, 'deposit_ok': 1, 'retreat_failed': 1, 'exec_start_rejected': 11, 'exec_start_retry_ok': 1, 'plan_fail_code_-2': 2, 'plan_fail_instant': 2, 'exec_start_retry_gave_up': 3, 'plan_fail_code_-4': 3, 'plan_fail_slow': 3, 'tree_fallback': 0}; 3 start-state rejection(s) not resolved by retrying; 67% of options failed
+2026-10-28 14:23:26 model:hier_v8ip_snap_seed0_step1250.zip:1793121713: MoveIt log shows 89 start rejections (18.1% of 492) and 16 start states in collision -- check ~/.ros/log/move_group_*.log

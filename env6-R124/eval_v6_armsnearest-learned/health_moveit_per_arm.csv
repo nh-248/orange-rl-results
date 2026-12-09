@@ -1,0 +1,4 @@
+arm,executions,start_rejections,start_in_collision,rejection_rate
+nearest,459,1,0,0.0022
+model:hier_v9if_seed0.zip:1795196432,439,0,0,0.0000
+model:hier_v9if_final_seed0.zip:1795200181,408,10,1,0.0245

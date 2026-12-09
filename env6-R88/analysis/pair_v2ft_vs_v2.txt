@@ -1,0 +1,17 @@
+A = eval_v6_direct_llv4d_ft  {'low_level': 'lowlevel_v4d_ft_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88', 'topology': 'direct'}
+B = eval_v6_direct  {'low_level': 'lowlevel_v4d_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88', 'topology': 'direct'}
+rule        A       B     A - B (95% CI)          P(>0)  picks A/B  time/tree A/B   s/pick A/B
+nearest    202.2   203.9    -1.7 ( -10.2 to   +7.4)  0.353  165/161   67.9/ 64.7  12.35/12.06
+quickest   199.3   206.6    -7.3 ( -17.4 to   +3.4)  0.089  160/159   66.3/ 62.3  12.44/11.76
+easiest    193.8   189.8    +4.0 (  -9.7 to  +22.5)  0.637  159/161   68.5/ 71.8  12.92/13.38
+lam0.5     200.9   202.1    -1.3 (  -9.2 to   +7.0)  0.372  162/162   66.8/ 66.2  12.37/12.25
+lam1.0     202.2   201.8    +0.4 ( -10.1 to  +10.9)  0.526  159/162   64.4/ 66.3  12.14/12.28
+keystone   199.3   199.2    +0.1 ( -10.5 to  +14.2)  0.462  161/160   66.9/ 66.4  12.47/12.44
+random     186.4   187.8    -1.4 ( -15.2 to  +11.8)  0.422  165/157   76.2/ 70.3  13.86/13.44
+tsp        203.2   203.6    -0.4 (  -6.7 to   +5.9)  0.446  160/161   64.5/ 64.9  12.09/12.09
+best A tsp 203.2; best B quickest 206.6; best - best -3.4 (-12.5 to +5.3)
+quickest - nearest in A: -2.9 (-10.5 to +4.5)
+quickest - nearest in B: +2.7 (-6.3 to +11.7)
+ranking A: ['tsp', 'lam1.0', 'nearest', 'lam0.5', 'keystone', 'quickest', 'easiest', 'random']
+ranking B: ['quickest', 'nearest', 'tsp', 'lam0.5', 'lam1.0', 'keystone', 'easiest', 'random']
+health A (B): escape_failed=9(14)  escape_ok=118(134)  end_stow_failed=4(4)  exec_start_rejected=168(187)  exec_start_retry_gave_up=48(47)  release_high_drop=314(307)  release_in_place=1260(1268)  release_on_net=1055(1053)  release_on_apron=192(200)  release_carry_down=896(907)  release_carry_down_failed=87(71)  census_deadlock_fruit=88(88)  retreat_failed=54(31)

@@ -1,0 +1,26 @@
+[full knowledge] and [camera], revision 6-R124, nearest-first runs; ORDER HEADROOM IN TRAVEL ONLY (see the docstring)
+
+== [direct] [full knowledge]: 30 trees, 163 picks, nearest-first 197.0 fruit/h (direct/fk_d_s0/nearest)
+   approach time model: 3.40 s + 3.60 s/m x distance (R^2 0.05); distance-dependent share of tree time 7.5%
+   travel over the picked fruit (start -> fruit ... -> park): nearest-first 77.41 m, best order 63.40 m (18.1% shorter)
+   BEST ORDER saves 1.68 s per tree -> +3.39 fruit/h (95% +0.89 to +6.47)
+   no-model upper bound (all distance-dependent approach time removed): +15.89 fruit/h (95% up to +28.73)
+   noise floor: no second nearest-first run of this condition in the option logs; reference: R138 ([direct] [camera] 6-R124, two nearest-first runs, 60 trees) -1.9 (-10.8 to +7.3), SE ~4.6 -> smallest difference found 80% of the time ~13 fruit/h at 60 trees, ~18 at 30, ~10.6 at 90
+== [basket] [full knowledge]: 30 trees, 153 picks, nearest-first 167.4 fruit/h (basket/fk_b_s0/nearest)
+   approach time model: 4.05 s + 0.86 s/m x distance (R^2 0.01); distance-dependent share of tree time 2.6%
+   basket: every approach starts at the basket, so the travel does not depend on the order (0 by construction)
+   BEST ORDER saves 0.00 s per tree -> +0.00 fruit/h (95% +0.00 to +0.00)
+   no-model upper bound (all distance-dependent approach time removed): +4.46 fruit/h (95% up to +18.08)
+   noise floor: two nearest-first runs on the same 30 trees differ by -0.2 (SE 3.0); smallest difference found 80% of the time: 8.3 fruit/h at 30 trees, 4.8 at 90
+== [direct] [camera]: 60 trees, 236 picks, nearest-first 156.6 fruit/h (direct_perception_touch/cam_rep_d/nearest)
+   approach time model: 4.33 s + 0.32 s/m x distance (R^2 0.00); distance-dependent share of tree time 0.6%
+   travel over the picked fruit (start -> fruit ... -> park): nearest-first 126.19 m, best order 110.75 m (12.2% shorter)
+   BEST ORDER saves 0.08 s per tree -> +0.14 fruit/h (95% -0.57 to +1.08)
+   no-model upper bound (all distance-dependent approach time removed): +1.01 fruit/h (95% up to +7.00)
+   noise floor: no second nearest-first run of this condition in the option logs; reference: R138 ([direct] [camera] 6-R124, two nearest-first runs, 60 trees) -1.9 (-10.8 to +7.3), SE ~4.6 -> smallest difference found 80% of the time ~13 fruit/h at 60 trees, ~18 at 30, ~10.6 at 90
+== [basket] [camera]: 60 trees, 233 picks, nearest-first 137.2 fruit/h (basket_perception_touch/cam_rep_b/nearest)
+   approach time model: 3.38 s + 1.78 s/m x distance (R^2 0.02); distance-dependent share of tree time 4.2%
+   basket: every approach starts at the basket, so the travel does not depend on the order (0 by construction)
+   BEST ORDER saves 0.00 s per tree -> +0.00 fruit/h (95% +0.00 to +0.00)
+   no-model upper bound (all distance-dependent approach time removed): +5.99 fruit/h (95% up to +14.88)
+   noise floor: no second nearest-first run of this condition in the option logs; reference: R138 ([direct] [camera] 6-R124, two nearest-first runs, 60 trees) -1.9 (-10.8 to +7.3), SE ~4.6 -> smallest difference found 80% of the time ~13 fruit/h at 60 trees, ~18 at 30, ~10.6 at 90

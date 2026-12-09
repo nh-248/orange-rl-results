@@ -1,0 +1,30 @@
+{
+ "model": "lowlevel_v4pt_contact_lambda0.0_seed0_final",
+ "objective": "average_reward",
+ "free_skip": true,
+ "topology": "basket",
+ "perception": true,
+ "contact_rule": "severity",
+ "hidden_input": true,
+ "travel_input": true,
+ "obs_dim": 52,
+ "trained_with": "nearest-first under the camera (L1p)",
+ "rho_fruit_per_h": 120.09697251191001,
+ "rho0_fruit_per_h": 160.0,
+ "nominal_tau": 30.0,
+ "rho_window": 30,
+ "env_version": 6,
+ "env_revision": "6-R137",
+ "objective_c": {
+  "objective_revision": "C1",
+  "contact_weights": {
+   "firm": 0.3,
+   "wood": 0.125,
+   "brush": 0.025
+  },
+  "motion_log_version": 2,
+  "metric": "marketable fruit/h = (picks - cost) * 3600 / sum(T + tau)",
+  "events": "firm = contact_log firm + carry_wood_contacts; wood = wood_contact_log approach/envelope; brush = contact_log not firm"
+ },
+ "rho_is": "marketable fruit per second"
+}

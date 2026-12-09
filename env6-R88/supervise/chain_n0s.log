@@ -1,0 +1,12 @@
+2026-11-16 13:04:31 chain started (pid 643398)
+2026-11-16 13:04:31 START net_envnet: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh net_envnet python3 /home/eue/agri_ws/src/orange_rl/orange_rl/measure_net_floor.py --env-net
+2026-11-16 13:37:33 END net_envnet: supervise exit code 0
+2026-11-16 13:38:34 START smoke_ll4_r88: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh smoke_ll4_r88 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --smoke
+2026-11-16 14:06:34 END smoke_ll4_r88: supervise exit code 0
+2026-11-16 14:07:34 START smoke_ll4d_r88: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh smoke_ll4d_r88 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --direct --smoke
+2026-11-16 14:37:05 END smoke_ll4d_r88: supervise exit code 0
+smoke_ll4_r88: finished True, tracebacks 0, trees 24, escapes 0 ok / 0 failed (0.0%), end stow failed 0 (0.0%) -> PASS
+smoke_ll4d_r88: finished True, tracebacks 0, trees 25, escapes 71 ok / 0 failed (0.0%), end stow failed 0 (0.0%) -> PASS
+N0 PASS
+2026-11-16 14:38:05 N0s smokes PASS
+2026-11-16 14:38:05 chain finished (N1 not chained: carry-down decision first)

@@ -1,0 +1,29 @@
+2026-12-06 18:40:33 chain started (pid 3044528)
+2026-12-06 18:42:33 START c1_rules_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_rules_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --trees 60 --policies-from 6-R88 --pose-rule shortest
+2026-12-06 18:56:51 STOPPED by agri-ws-17 at the user's request (2026-12-06): motion_log misses the approach moves; restart after the logging fix (user: 'Stop now, restart after fix')
+2026-12-06 19:27:08 chain started (pid 3055248)
+2026-12-06 19:29:08 START c1_rules_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_rules_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --trees 60 --policies-from 6-R88 --pose-rule shortest
+2026-12-07 05:25:46 END c1_rules_b: supervise exit code 0
+2026-12-07 05:25:46 health limits PASS c1_rules_b (env6-R137/analysis/auto_c1_rules_b.txt)
+2026-12-07 05:27:46 START c1_rules_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_rules_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --direct --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4d_ft_lambda0.0_seed0_selected --policies-from 6-R88 --pose-rule shortest
+2026-12-07 16:00:29 END c1_rules_d: supervise exit code 0
+2026-12-07 16:00:29 health limits PASS c1_rules_d (env6-R137/analysis/auto_c1_rules_d.txt)
+2026-12-07 16:02:29 START c1_rand_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_rand_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --trees 60 --policies-from 6-R88 --arms nearest --pose-rule random
+2026-12-07 17:29:34 END c1_rand_b: supervise exit code 0
+2026-12-07 17:29:34 health limits PASS c1_rand_b (env6-R137/analysis/auto_c1_rand_b.txt)
+2026-12-07 17:31:35 START c1_rand_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_rand_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --direct --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4d_ft_lambda0.0_seed0_selected --policies-from 6-R88 --arms nearest --pose-rule random
+2026-12-07 18:55:37 END c1_rand_d: supervise exit code 0
+2026-12-07 18:55:37 health limits PASS c1_rand_d (env6-R137/analysis/auto_c1_rand_d.txt)
+2026-12-07 18:57:37 START c1_sel_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_sel_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --trees 60 --policies-from 6-R88 --arms nearest
+2026-12-07 21:00:44 END c1_sel_b: supervise exit code 0
+2026-12-07 21:00:44 health limits PASS c1_sel_b (env6-R137/analysis/auto_c1_sel_b.txt)
+2026-12-07 21:02:44 START c1_sel_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_sel_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --direct --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4d_ft_lambda0.0_seed0_selected --policies-from 6-R88 --arms nearest
+2026-12-07 22:23:16 END c1_sel_d: supervise exit code 0
+2026-12-07 22:23:16 health limits PASS c1_sel_d (env6-R137/analysis/auto_c1_sel_d.txt)
+2026-12-07 22:25:16 START c1_oracle_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_oracle_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --trees 60 --policies-from 6-R88 --arms nearest --pose-rule oracle
+2026-12-08 00:13:47 END c1_oracle_b: supervise exit code 0
+2026-12-08 00:13:48 health limits PASS c1_oracle_b (env6-R137/analysis/auto_c1_oracle_b.txt)
+2026-12-08 00:15:48 START c1_oracle_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_oracle_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --direct --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4d_ft_lambda0.0_seed0_selected --policies-from 6-R88 --arms nearest --pose-rule oracle
+2026-12-08 01:50:19 END c1_oracle_d: supervise exit code 0
+2026-12-08 01:50:20 health limits PASS c1_oracle_d (env6-R137/analysis/auto_c1_oracle_d.txt)
+2026-12-08 01:50:20 chain_c1_evals done: C1 order rules + pose arms -> STOP; the C1 pose-selector training waits for its own go

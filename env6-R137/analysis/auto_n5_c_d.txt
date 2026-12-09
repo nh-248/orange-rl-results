@@ -1,0 +1,5 @@
+== n5_c_d [camera] [direct] 6-R137; file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4dpt_final_armsnearest/eval_curves_v6_perception_touch_direct_llv4dpt_final_armsnearest.json
+   meta: low level lowlevel_v4dpt_lambda0.0_seed0_final, pose rule learned, policies_from None
+   nearest   fruit/h  155.8  picks/tree 3.58
+             firm 20  wood 53  brushes 111  stops 62 (reversed ok 62)  plan_fail 38 | instant plan failures 4  settle failed 0  fallbacks 0  zero-pick trees 3  onsets 0
+HEALTH LIMITS: PASS

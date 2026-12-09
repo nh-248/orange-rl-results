@@ -1,0 +1,10 @@
+{
+ "env_revision": "6-R137",
+ "written": "2026-12-04 17:12:03",
+ "prefix": "lowlevel_smoke_v4dpt",
+ "seed": 0,
+ "direct": true,
+ "perception": true,
+ "hidden_input": true,
+ "travel_input": true
+}

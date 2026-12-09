@@ -1,0 +1,38 @@
+== [direct] until done, tau 30 s: 6-R88 vs 6-R61 per rule (paired by tree)
+  nearest    203.9 vs  211.6  diff   -7.7 (-25.2 to +9.5)  picks 161 vs 191  reach 190 vs 221  time/tree 64.7 vs 78.3  s/pick 12.06 vs 12.30
+  quickest   206.6 vs  213.8  diff   -7.2 (-23.7 to +9.7)  picks 159 vs 189  reach 190 vs 221  time/tree 62.3 vs 76.1  s/pick 11.76 vs 12.08
+  easiest    189.8 vs  188.1  diff   +1.7 (-31.1 to +35.1)  picks 161 vs 182  reach 190 vs 221  time/tree 71.8 vs 86.1  s/pick 13.38 vs 14.20
+  lam0.5     202.1 vs  216.9  diff  -14.8 (-30.0 to +1.5)  picks 162 vs 188  reach 190 vs 221  time/tree 66.2 vs 74.0  s/pick 12.25 vs 11.81
+  lam1.0     201.8 vs  222.7  diff  -20.9 (-34.5 to -8.2)  picks 162 vs 187  reach 190 vs 221  time/tree 66.3 vs 70.8  s/pick 12.28 vs 11.35
+  keystone   199.2 vs  210.8  diff  -11.6 (-32.2 to +5.8)  picks 160 vs 191  reach 190 vs 221  time/tree 66.4 vs 78.7  s/pick 12.44 vs 12.37
+  random     187.8 vs  193.4  diff   -5.6 (-20.7 to +9.5)  picks 157 vs 190  reach 190 vs 221  time/tree 70.3 vs 87.9  s/pick 13.44 vs 13.87
+  tsp        203.6 vs  218.8  diff  -15.1 (-26.9 to -3.7)  picks 161 vs 192  reach 190 vs 221  time/tree 64.9 vs 75.3  s/pick 12.09 vs 11.77
+== rule - nearest within 6-R88 (until done) and same contrast in 6-R61
+  quickest  6-R88   +2.7 (-6.3 to +11.7)   6-R61   +2.2
+  easiest   6-R88  -14.2 (-37.7 to +4.5)   6-R61  -23.5
+  lam0.5    6-R88   -1.8 (-12.1 to +8.7)   6-R61   +5.4
+  lam1.0    6-R88   -2.1 (-10.9 to +6.9)   6-R61  +11.1
+  keystone  6-R88   -4.7 (-17.1 to +6.9)   6-R61   -0.8
+  random    6-R88  -16.1 (-29.3 to -4.0)   6-R61  -18.2
+  tsp       6-R88   -0.3 (-9.7 to +9.3)   6-R61   +7.2
+best rule 6-R88 quickest 206.6; 6-R61 lam1.0 222.7
+  best vs best diff -16.1 (-30.0 to -2.8)
+== health per rule 6-R88 (6-R61)
+  nearest   escape_failed=0(7)  escape_ok=16(14)  end_stow_failed=0(1)  st_rejected=1(41)  st_retry_gave_up=0(10)  rel_high_drop=37(0)  rel_in_place=158(191)  rel_carry_down=109(0)  rel_carry_down_failed=9(0)  rel_to_basket=3(0)  census_deadlock_fruit=11(4)
+  quickest  escape_failed=0(8)  escape_ok=16(11)  end_stow_failed=0(1)  st_rejected=4(2)  st_retry_gave_up=1(0)  rel_high_drop=35(0)  rel_in_place=158(189)  rel_carry_down=117(0)  rel_carry_down_failed=7(0)  rel_to_basket=1(0)  census_deadlock_fruit=11(4)
+  easiest   escape_failed=7(27)  escape_ok=10(15)  end_stow_failed=1(3)  st_rejected=65(201)  st_retry_gave_up=19(50)  rel_high_drop=40(0)  rel_in_place=160(182)  rel_carry_down=115(0)  rel_carry_down_failed=11(0)  rel_to_basket=1(0)  census_deadlock_fruit=11(4)
+  lam0.5    escape_failed=0(6)  escape_ok=17(17)  end_stow_failed=0(3)  st_rejected=0(84)  st_retry_gave_up=0(25)  rel_high_drop=37(0)  rel_in_place=161(188)  rel_carry_down=122(0)  rel_carry_down_failed=4(0)  rel_to_basket=1(0)  census_deadlock_fruit=11(4)
+  lam1.0    escape_failed=0(1)  escape_ok=13(20)  end_stow_failed=1(1)  st_rejected=8(20)  st_retry_gave_up=2(4)  rel_high_drop=45(0)  rel_in_place=161(187)  rel_carry_down=112(0)  rel_carry_down_failed=11(0)  rel_to_basket=1(0)  census_deadlock_fruit=11(4)
+  keystone  escape_failed=7(0)  escape_ok=21(25)  end_stow_failed=1(0)  st_rejected=92(19)  st_retry_gave_up=21(4)  rel_high_drop=39(0)  rel_in_place=157(191)  rel_carry_down=114(0)  rel_carry_down_failed=10(0)  rel_to_basket=3(0)  census_deadlock_fruit=11(4)
+  random    escape_failed=0(10)  escape_ok=21(13)  end_stow_failed=0(2)  st_rejected=14(140)  st_retry_gave_up=3(45)  rel_high_drop=38(0)  rel_in_place=154(190)  rel_carry_down=102(0)  rel_carry_down_failed=13(0)  rel_to_basket=3(0)  census_deadlock_fruit=11(4)
+  tsp       escape_ok=20(18)  end_stow_failed=1(0)  st_rejected=3(17)  st_retry_gave_up=1(4)  rel_high_drop=36(0)  rel_in_place=159(192)  rel_carry_down=116(0)  rel_carry_down_failed=6(0)  rel_to_basket=2(0)  census_deadlock_fruit=11(4)
+  TOTAL    escape_failed=14(59)  escape_ok=134(133)  end_stow_failed=4(11)  exec_start_rejected=187(524)  exec_start_retry_gave_up=47(142)  release_high_drop=307(0)  release_in_place=1268(1510)  release_carry_down=907(0)  release_carry_down_failed=71(0)  release_to_basket=15(0)  release_to_basket_failed=0(0)  deposit_failed=0(0)  deposit_ok=0(0)  census_deadlock_fruit=88(32)
+stuck trees 6-R88: [9017, 9025]
+== without the stuck trees (6-R88), rule - nearest
+  quickest    +3.6 (-4.9 to +12.0)
+  easiest     -6.0 (-16.2 to +4.2)
+  lam0.5      -3.2 (-13.7 to +6.5)
+  lam1.0      -4.6 (-13.2 to +4.2)
+  keystone    +2.5 (-6.0 to +10.6)
+  random     -13.3 (-25.2 to -2.6)
+  tsp         -0.9 (-10.5 to +8.8)

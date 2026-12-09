@@ -1,0 +1,43 @@
+[camera] POSE LEVEL, revision 6-R137, validation trees 9000-9059, nearest-first; fruit/h at tau 30 s; 95% paired bootstrap (20,000)
+
+== [basket] [camera] 6-R137
+  sel     138.5 fruit/h, picks/tree 3.82   (eval_v6_perception_touch_armsnearest/eval_curves_v6_perception_touch_armsnearest.json)
+  short   141.1 fruit/h, picks/tree 3.87   (eval_v6_perception_touch_poseshortest_armsnearest/eval_curves_v6_perception_touch_poseshortest_armsnearest.json)
+  rand    137.4 fruit/h, picks/tree 4.13   (eval_v6_perception_touch_poserandom_armsnearest/eval_curves_v6_perception_touch_poserandom_armsnearest.json)
+  oracle  144.6 fruit/h, picks/tree 3.78   (eval_v6_perception_touch_poseoracle_armsnearest/eval_curves_v6_perception_touch_poseoracle_armsnearest.json)
+  LEARNED vs HEURISTIC  selector - shortest    -2.6 (  -8.9 to   +3.6) n.s.   | without [9054]:   -2.6 (  -9.0 to   +3.7) n.s.
+                        selector - random      +1.1 (  -6.6 to   +8.7) n.s.   | without [9054]:   +1.2 (  -6.5 to   +8.8) n.s.
+                        shortest - random      +3.7 (  -3.0 to  +10.4) n.s.
+  CEILING [oracle]      oracle - shortest      +3.6 (  -3.7 to  +10.4) n.s.   | without [9054]:   +3.6 (  -4.0 to  +10.4) n.s.
+                        oracle - selector      +6.1 (  -2.0 to  +13.7) n.s.
+                        no measurable ceiling (oracle - shortest interval not above 0)
+  oracle log: 143 decisions with >= 2 eligible poses; selector = oracle 25%, shortest = oracle 59%
+  contacts sel    firm fruit 22, wood 84, brushes/pick 0.81, reverse-out stops 78
+      step away: {'step_away_detected_failed': 1} | without [9054]: {}
+  contacts short  firm fruit 22, wood 95, brushes/pick 0.68, reverse-out stops 84
+      step away: {'step_away_detected_failed': 1} | without [9054]: {}
+  contacts rand   firm fruit 15, wood 80, brushes/pick 0.60, reverse-out stops 84
+      step away: {'step_away_detected_failed': 1} | without [9054]: {}
+  contacts oracle firm fruit 22, wood 72, brushes/pick 0.75, reverse-out stops 70
+      step away: {'step_away_detected_failed': 1} | without [9054]: {}
+
+== [fruit to fruit] [camera] 6-R137
+  sel     154.0 fruit/h, picks/tree 3.85   (eval_v6_perception_touch_direct_llv4d_ft_armsnearest/eval_curves_v6_perception_touch_direct_llv4d_ft_armsnearest.json)
+  short   165.2 fruit/h, picks/tree 4.00   (eval_v6_perception_touch_direct_poseshortest_llv4d_ft_armsnearest/eval_curves_v6_perception_touch_direct_poseshortest_llv4d_ft_armsnearest.json)
+  rand    148.7 fruit/h, picks/tree 3.78   (eval_v6_perception_touch_direct_poserandom_llv4d_ft_armsnearest/eval_curves_v6_perception_touch_direct_poserandom_llv4d_ft_armsnearest.json)
+  oracle  170.1 fruit/h, picks/tree 3.97   (eval_v6_perception_touch_direct_poseoracle_llv4d_ft_armsnearest/eval_curves_v6_perception_touch_direct_poseoracle_llv4d_ft_armsnearest.json)
+  LEARNED vs HEURISTIC  selector - shortest   -11.1 ( -22.0 to   -0.7) below 0   | without [9054]:  -11.3 ( -22.3 to   -0.7) below 0
+                        selector - random      +5.4 (  -6.0 to  +16.3) n.s.   | without [9054]:   +5.5 (  -6.0 to  +16.4) n.s.
+                        shortest - random     +16.5 (  +5.5 to  +27.6) above 0
+  CEILING [oracle]      oracle - shortest      +5.0 (  -4.7 to  +14.8) n.s.   | without [9054]:   +5.0 (  -4.8 to  +15.1) n.s.
+                        oracle - selector     +16.1 (  +4.0 to  +27.7) above 0
+                        no measurable ceiling (oracle - shortest interval not above 0)
+  oracle log: 172 decisions with >= 2 eligible poses; selector = oracle 26%, shortest = oracle 69%
+  contacts sel    firm fruit 19, wood 64, brushes/pick 0.56, reverse-out stops 81
+      step away: {'step_away_detected_failed': 1} | without [9054]: {}
+  contacts short  firm fruit 20, wood 57, brushes/pick 0.45, reverse-out stops 75
+      step away: {'step_away_touch_failed': 2, 'step_away_detected_failed': 2} | without [9054]: {'step_away_touch_failed': 2, 'step_away_detected_failed': 1}
+  contacts rand   firm fruit 15, wood 72, brushes/pick 0.57, reverse-out stops 82
+      step away: {'step_away_touch_failed': 1, 'step_away_detected_failed': 1} | without [9054]: {'step_away_touch_failed': 1}
+  contacts oracle firm fruit 17, wood 48, brushes/pick 0.47, reverse-out stops 51
+      step away: {'step_away_detected_ok': 1, 'step_away_other': 1, 'step_away_detected_failed': 1} | without [9054]: {'step_away_detected_ok': 1, 'step_away_other': 1}

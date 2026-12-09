@@ -1,0 +1,5 @@
+== cam_rep_b [camera] [basket] 6-R124; file /home/eue/agri_ws/experiment_results/env6-R124/eval_v6_perception_touch_armsnearest/eval_curves_v6_perception_touch_armsnearest.json
+   meta: low level lowlevel_v4_lambda0.0_seed0_selected, pose rule learned, policies_from 6-R88
+   nearest   fruit/h  137.2  picks/tree 3.88  | - rules-run nearest (139.8):   -2.5 (-8.2 to +3.0)
+             firm 22  wood 91  brushes 159  stops 80 (reversed ok 80)  plan_fail 60 | instant plan failures 13  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+HEALTH LIMITS: PASS

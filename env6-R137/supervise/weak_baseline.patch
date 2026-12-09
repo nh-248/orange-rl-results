@@ -1,0 +1,143 @@
+diff --git a/offline_checks/check_weak_baseline.py b/offline_checks/check_weak_baseline.py
+new file mode 100644
+index 0000000..bb10f63
+--- /dev/null
++++ b/offline_checks/check_weak_baseline.py
+@@ -0,0 +1,49 @@
++#!/usr/bin/env python3
++"""check_weak_baseline.py -- the WEAK BASELINE (user 2026-12-05, Saturday review): order 'leftright' (the leftmost
++selectable fruit as the robot sees the tree) and pose rule 'front' (one approach direction, straight in from the robot's
++side: poses 3 / 7 / 11, else drop). Eval only; requested by name; the default rule set and pose_rules.py unchanged.
++Real code (run_hier_experiments functions); offline, no ROS."""
++import os, sys, types
++import numpy as np
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, ROOT)
++sys.argv = ['x']
++import orange_rl.run_hier_experiments as RH  # noqa: E402
++ok_all = True
++def show(msg, cond):
++    global ok_all
++    print(('PASS  ' if cond else 'FAIL  ') + msg); ok_all &= bool(cond)
++u = types.SimpleNamespace(N_MAX_FRUIT=5, oranges=[dict(pos=np.array(p, float)) for p in
++     [(0.20, 0.5, 0.8), (-0.30, 0.6, 0.9), (-0.30, 0.4, 0.7), (-0.50, 0.5, 0.8), (0.00, 0.5, 0.5)]],
++     _get_tool0_position=lambda: np.array([-0.30, 0.42, 0.72]))
++env = types.SimpleNamespace(unwrapped=u)
++m = np.array([1, 1, 1, 0, 1, 1], bool)          # fruit 3 (the leftmost) not selectable; index 5 = LEAVE
++show(f"leftright: the leftmost SELECTABLE fruit (smallest x; fruit 3 masked, LEAVE ignored) -> {RH._left_to_right(env, m)}",
++     RH._left_to_right(env, m) in (1, 2))
++show("leftright: a tie in x (fruit 1 and 2 at x = -0.30) goes to the one nearest the gripper (fruit 2)",
++     RH._left_to_right(env, m) == 2)
++m2 = np.array([1, 0, 0, 1, 1, 1], bool)
++show("leftright: with fruit 3 selectable it is chosen (x = -0.50)", RH._left_to_right(env, m2) == 3)
++mk = lambda legal: np.array([i in legal for i in range(12)] + [True], bool)
++show("front: pose 3 (level, robot side) first", RH._front_pose(mk({3, 7, 11, 0})) == 3)
++show("front: 7 (+0.10 m) when 3 is not legal", RH._front_pose(mk({7, 11, 0})) == 7)
++show("front: 11 (-0.10 m) when 3 and 7 are not", RH._front_pose(mk({11, 1})) == 11)
++show("front: none of 3 / 7 / 11 legal -> drop (index 12), even with other poses legal", RH._front_pose(mk({0, 1, 2, 4})) == 12)
++ev = open(os.path.join(ROOT, 'orange_rl', 'run_hier_eval_only.py')).read()
++i = ev.index("arms = [('nearest'"); j = ev.index("if ARMS is not None:          # --arms")
++show("evaluator: 'leftright' is added ONLY when requested with --arms (the default rule set is unchanged)",
++     "if ARMS is not None and 'leftright' in ARMS:" in ev[i:j] and ev[i:j].count("'leftright'") == 2)
++show("evaluator: --pose-rule front is accepted and runs _front_pose", "POSE_RULE not in ('oracle', 'front')" in ev
++     and "_front_pose(mask)" in ev)
++from orange_rl.cluster_full_tree_env import ClusterFullTreeEnv as CFE  # noqa: E402
++show(f"the poses 3 / 7 / 11 face the robot only in APPROACH_FRAME 'world' (now {CFE.APPROACH_FRAME!r}); the evaluator refuses another frame",
++     CFE.APPROACH_FRAME == 'world' and "--pose-rule front assumes APPROACH_FRAME world" in ev)
++from orange_rl.cluster_orange_approach_env import ClusterOrangeApproachEnv as A  # noqa: E402
++st = types.SimpleNamespace(orange_position=np.array([0.0, 0.5, 0.8]))
++az = A._approach_azimuths(st)
++
++pos = [A._get_candidate_pose(types.SimpleNamespace(orange_position=st.orange_position, _approach_azimuths=lambda: az), k)
++       for k in RH.FRONT_POSES]
++show("geometry: poses 3 / 7 / 11 put the gripper on the ROBOT side of the fruit (y smaller), at the fruit's x, heights 0 / +0.10 / -0.10 m",
++     all(abs(p[0] - 0.0) < 1e-9 and p[1] < 0.5 - 0.2 for p in pos) and [round(p[2] - 0.8, 3) for p in pos] == [0.0, 0.1, -0.1])
++print('\nALL CHECKS PASSED' if ok_all else '\nSOME CHECKS FAILED'); sys.exit(0 if ok_all else 1)
+diff --git a/orange_rl/run_hier_eval_only.py b/orange_rl/run_hier_eval_only.py
+index c55e7c7..297e81f 100644
+--- a/orange_rl/run_hier_eval_only.py
++++ b/orange_rl/run_hier_eval_only.py
+@@ -89,7 +89,7 @@ _check_installed_package()
+ from orange_rl.masked_dqn import SequencerDDQN
+ from orange_rl.run_hier_experiments import (
+     evaluate, aggregate, _masked_greedy, _nearest_first, _lambda_heuristic, _keystone_first,
+-    _quickest_first, _easiest_first, _random_order,
++    _quickest_first, _easiest_first, _random_order, _left_to_right, _front_pose, FRONT_POSES,
+     make_env, load_low_level, LOW_LEVEL_CKPT, EVAL_EPISODES, LAMBDA_EVAL, OUT_DIR,
+     SEEDS, MODEL_PREFIX, SMOKE, TIME_BUDGET_S, BUDGET_TARGET, PERCEPTION, TOUCH,
+     clearance_at, calibrate_budget, DIRECT, _tsp_first,
+@@ -161,8 +161,11 @@ POSE_RULE = sys.argv[sys.argv.index('--pose-rule') + 1] if '--pose-rule' in sys.
+ if POSE_RULE == 'oracle' and not PERCEPTION:
+     raise SystemExit('--pose-rule oracle is the CAMERA pose oracle (N9p): add --perception. The full-knowledge '
+                      'oracle (N9) is run_fulltree_diagnostic.py --baseline oracle')
+-if POSE_RULE not in _POSE_RULES and POSE_RULE != 'oracle':
+-    raise SystemExit(f'--pose-rule {POSE_RULE!r}: choose from {", ".join(_POSE_RULES)} (+ oracle with --perception)')
++# WEAK BASELINE pose rule 'front' (user 2026-12-05): run_hier_experiments._front_pose. Eval only, own folder
++# (_posefront); pose_rules.py is not changed (a shared module that 6-R137 keeps byte-identical to 6-R124).
++if POSE_RULE not in _POSE_RULES and POSE_RULE not in ('oracle', 'front'):
++    raise SystemExit(f'--pose-rule {POSE_RULE!r}: choose from {", ".join(_POSE_RULES)} (+ oracle with --perception, '
++                     f'+ front, the weak baseline)')
+ # --no-carry-down (S1, 2026-11-17): the drop-rule sensitivity run; fruit to fruit only, own folder
+ NO_CARRY_DOWN = '--no-carry-down' in sys.argv
+ if NO_CARRY_DOWN and not DIRECT:
+@@ -771,6 +774,12 @@ def main():
+         print('[pose oracle] [oracle] N9p under the CAMERA, NOT a policy: every legal pose is planned (plan only) '
+               'and scored against the truth (hidden fruit, detected fruit surfaces, unseen wood, backed fruit); '
+               f'firm contacts are not eligible; the selector {META["low_level"]} is only queried', flush=True)
++    elif POSE_RULE == 'front':      # WEAK BASELINE: one approach direction (see FRONT_POSES)
++        if getattr(env.unwrapped, 'APPROACH_FRAME', 'world') != 'world':
++            raise SystemExit('--pose-rule front assumes APPROACH_FRAME world (poses 3 / 7 / 11 face the robot)')
++        env.unwrapped._pose_rule = lambda obs, mask: _front_pose(mask)
++        print(f'[pose rule] front (WEAK BASELINE): poses {FRONT_POSES} in that order, else drop; '
++              f'not {META["low_level"]}', flush=True)
+     elif POSE_RULE != 'learned':    # L1-RQ1h: a heuristic pose rule executes inside every option
+         from orange_rl.pose_rules import make_pose_rule
+         _act, _info = make_pose_rule(POSE_RULE, env, topology=CONDITION)
+@@ -806,6 +815,8 @@ def main():
+              ('random', lambda e, o, m: _random_order(e, m, rng))]
+     if DIRECT:   # routing baseline: only meaningful when the arm travels fruit to fruit
+         arms += [('tsp', lambda e, o, m: _tsp_first(e, m))]
++    if ARMS is not None and 'leftright' in ARMS:   # WEAK BASELINE (2026-12-05): only when requested by name
++        arms += [('leftright', lambda e, o, m: _left_to_right(e, m))]
+     if ARMS is not None:          # --arms: only the listed rules ('learned' = the sequencers below)
+         unknown = [a for a in ARMS if a != 'learned' and a not in {n for n, _ in arms}]
+         if unknown:
+diff --git a/orange_rl/run_hier_experiments.py b/orange_rl/run_hier_experiments.py
+index 4e12ae2..20e61bc 100644
+--- a/orange_rl/run_hier_experiments.py
++++ b/orange_rl/run_hier_experiments.py
+@@ -578,6 +578,34 @@ def _random_order(env, mask, rng):
+     return int(rng.choice(_legal_fruit(env, mask)))
+ 
+ 
++def _left_to_right(env, mask):
++    """WEAK BASELINE (user 2026-12-05, Saturday review; the kind of baseline published RL harvesting work compares
++    against, e.g. a left-to-right sweep): the leftmost selectable fruit as the robot sees the tree. The robot faces +y
++    (base at the origin, z up), so left = smaller x. Fruit in the same millimetre of x (x rounded to 1 mm, i.e. 1 mm
++    buckets) -> nearest to the gripper. Uses the
++    positions the robot has (the camera estimates under perception). EVAL-ONLY, requested by name only
++    (--arms leftright); never part of the default rule set."""
++    u = env.unwrapped
++    legal = _legal_fruit(env, mask)
++    tool0 = u._get_tool0_position()
++    return int(min(legal, key=lambda i: (round(float(u.oranges[i]["pos"][0]), 3),
++                                         float(np.linalg.norm(u.oranges[i]["pos"] - tool0)))))
++
++
++# WEAK BASELINE pose rule (user 2026-12-05): 'front' = ONE approach direction, straight in from the robot's side
++# (APPROACH_FRAME 'world': azimuth 270 deg = poses 3 / 7 / 11 = level, +0.10 m, -0.10 m); none legal -> drop.
++FRONT_POSES = (3, 7, 11)
++
++
++def _front_pose(mask):
++    """The weak baseline's pose: the first legal of FRONT_POSES, else the drop action (the last index). EVAL-ONLY."""
++    m = np.asarray(mask, dtype=bool)
++    for p in FRONT_POSES:
++        if p < len(m) - 1 and m[p]:
++            return int(p)
++    return int(len(m) - 1)
++
++
+ def _quickest_first(env, mask):
+     """Shortest-expected-pick first: every attempt starts at the DEPOSIT pose above the
+     basket, so the approach motion grows with the fruit's distance from there (not from

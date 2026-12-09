@@ -1,0 +1,61 @@
+2026-11-18 15:30:57 chain started (pid 934426); waiting for chain_n6_r88 (pid 932108)
+2026-11-19 06:15:59 chain_n6_r88 ended
+checking file orange_rl/pose_rules.py
+checking file orange_rl/run_fulltree_diagnostic.py
+checking file offline_checks/check_pose_oracle.py
+patching file orange_rl/pose_rules.py
+patching file orange_rl/run_fulltree_diagnostic.py
+patching file offline_checks/check_pose_oracle.py
+2026-11-19 06:17:59 oracle patch applied
+PASS  cheapest legal pose taken: pose 5 (0.2 + 1.0 s) over 7 (1.6 s) and 2, 9 (3.2 s) -> 5
+PASS  every legal pose probed once, plan_only=True on every goal (4 goals)
+PASS  probes use the env's planner settings and approach speed
+PASS  the arm is never moved while probing (_move_to_joints not called)
+PASS  decision logged: legal, costs, choice, shortest's choice ({'target': 3, 'legal': [2, 5, 7, 9], 'cost_s': [3.2, 1.2, 1.6, 3.2], 'plan_s': [0.2, 0.2, 0.1, 0.2], 'traj_s': [3.0, 1.0, 1.5, 3.0], 'goal_dist': [2.0, 5.0, 7.0, 9.0], 'oracle': 5, 'shortest': 2, 'fallback': False})
+PASS  a failing plan (5) and a pose without IK (7) cost inf; cheapest of the rest (2 = lowest of the tie) -> 2
+PASS  no probe succeeds -> the shortest rule's choice (5, smallest joint move), flagged as fallback -> 5
+PASS  nothing legal -> skip (12), no decision logged -> 12
+PASS  shortest rule unchanged: smallest joint move (5), no planning calls
+PASS  POSE_RULES (the --pose-rule choices of the system runs) unchanged; oracle only in ORACLE_RULES
+PASS  trainer: --baseline oracle accepted, built through make_pose_rule, named <kind>_pose[_direct]_v4env
+PASS  tree time is the sum of info['dt'] (the probes run in act(), before env.step, so off the clock)
+
+ALL PASS
+PASS  fine-tune config: prefix lowlevel_v4d_ft, 1000 steps, own results file (lowlevel_v4d_ft 1000 250 results_lowlevel_v4d_ft.csv {'finetuned_from': 'lowlevel_v4d_lambda0.0_seed0_selected.zip', 'rho_fixed_fruit_per_h': 207.3, 'finetune_steps': 1000})
+PASS  without the flags: unchanged (lowlevel_v4d, 5000 steps, save every 500, no fine-tune meta)
+PASS  --finetune-from without --rho-fixed is refused
+PASS  --rho-fixed without --finetune-from is refused
+PASS  not with --smoke
+PASS  fine-tune: rho stays at 207.3 over 15 training trees (the stub's own rate would be 240/h), reward 10*(1-rho*dt) = 7.120833 (RHO 207.3 True 7.120833 15)
+PASS  meta: rho 207.3, source and fixed rho recorded ({'rho_fruit_per_h': 207.3, 'finetuned_from': 'lowlevel_v4d_lambda0.0_seed0_selected.zip', 'rho_fixed_fruit_per_h': 207.3, 'finetune_steps': 1000})
+PASS  normal training: rho is still learned from the trees (160 -> the stub's 3 picks per 15 s + 30 s = 240/h) (RHO 240.0 False 6.666667 15)
+PASS  the selected v4d selector loads; weights untouched; exploration 0.05 from the first step (a fresh schedule would start at 1.0) (LOAD 0.05 0.05 0.05 True 200 SMDPMaskedReplayBuffer)
+PASS  trainer: provenance check on the source selector's meta before loading it
+
+ALL PASS
+PASS  revision 6-R88 unchanged (6-R88): the switch is off by default, no bump
+PASS  CARRY_DOWN defaults to True (the R85 rule)
+PASS  default: over the net, drop 0.45 m -> descent 0.16 m, charged (as check_release_direct)
+PASS  CARRY_DOWN False: drop 0.45 m released in place, nothing planned or charged
+PASS  ... counted release_high_drop and release_on_net, no carry-down counters
+PASS  CARRY_DOWN False, drop 0.25 m: same as default (no high drop)
+PASS  CARRY_DOWN False, nothing below: still carried to the basket
+PASS  _after_pick, CARRY_DOWN False: retreat time only (1.0 s), plan 0.1 s
+PASS  eval script: --no-carry-down refused without --direct
+PASS  eval script: own folder tag _nocarrydown and META carry_down False (default records stay valid)
+PASS  eval script: sets env.unwrapped.CARRY_DOWN = False and flags the run NOT FOR TRAINING
+PASS  nothing else turns the carry-down off (none)
+
+ALL PASS
+2026-11-19 06:18:32 offline checks ALL PASS
+2026-11-19 06:18:32 oracle patch committed: a1bfa23 N9 pose oracle: pose_rules 'oracle' + run_fulltree_diagnostic.py --baseline oracle
+Starting >>> orange_rl
+Finished <<< orange_rl [0.86s]
+
+Summary: 1 package finished [1.50s]
+2026-11-19 06:18:34 rebuilt; src == install
+2026-11-19 06:20:34 START ll_oracle: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh ll_oracle python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --baseline oracle
+2026-11-19 07:21:37 END ll_oracle: supervise exit code 0
+2026-11-19 07:23:37 START ll_oracle_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh ll_oracle_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --direct --baseline oracle
+2026-11-19 08:18:08 END ll_oracle_d: supervise exit code 0
+2026-11-19 08:18:08 chain done (N9 pose oracle, both cycles)

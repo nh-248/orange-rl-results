@@ -1,0 +1,15 @@
+{
+ "model": "lowlevel_v4d_ft_lambda0.0_seed0_final",
+ "objective": "average_reward",
+ "free_skip": true,
+ "topology": "direct",
+ "rho_fruit_per_h": 207.3,
+ "rho0_fruit_per_h": 160.0,
+ "nominal_tau": 30.0,
+ "rho_window": 30,
+ "env_version": 6,
+ "env_revision": "6-R88",
+ "finetuned_from": "lowlevel_v4d_lambda0.0_seed0_selected.zip",
+ "rho_fixed_fruit_per_h": 207.3,
+ "finetune_steps": 1000
+}

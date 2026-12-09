@@ -1,0 +1,9 @@
+arm,executions,start_rejections,start_in_collision,rejection_rate
+nearest,463,4,0,0.0086
+quickest,465,6,1,0.0129
+easiest,551,94,13,0.1706
+lam0.5,480,2,0,0.0042
+lam1.0,481,16,0,0.0333
+keystone,587,111,30,0.1891
+random,470,22,3,0.0468
+tsp,476,4,0,0.0084

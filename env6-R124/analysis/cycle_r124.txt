@@ -1,0 +1,3 @@
+== fruit to fruit - basket [full knowledge] 6-R124, validation 9000-9029, tau 30 s (as R91/R98)
+best vs best         tsp 199.8 vs lam0.5 169.7: +30.2 (+20.6 to +39.4), +17.8%
+nearest vs nearest   nearest 197.0 vs nearest 167.4: +29.6 (+19.0 to +39.4), +17.7%

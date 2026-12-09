@@ -1,0 +1,1396 @@
+diff --git offline_checks/check_catch_net.py offline_checks/check_catch_net.py
+index e762bef..870f7a0 100644
+--- offline_checks/check_catch_net.py
++++ offline_checks/check_catch_net.py
+@@ -16,7 +16,7 @@ def show(msg, cond):
+ e = object.__new__(C)
+ (c, s) = e.catch_net_box()
+ top = C.CATCH_NET_TOP + C.CATCH_NET_MARGIN
+-show(f"revision {ENV_REVISION} (net R79, release + stepped net R85, gripper-aware validity R88; R119 = N11 + N12, camera only)", ENV_REVISION == "6-R119")
++show(f"revision {ENV_REVISION} (net R79, release + stepped net R85, gripper-aware validity R88; R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R119", "6-R121", "6-R124"))
+ show(f"net on by default; real top {C.CATCH_NET_TOP} m + margin {C.CATCH_NET_MARGIN} m -> MoveIt box from z 0 to {top:.2f} m",
+      C.CATCH_NET and np.isclose(c[2] - s[2] / 2, 0.0) and np.isclose(c[2] + s[2] / 2, 0.25))
+ show(f"footprint x {C.CATCH_NET_X}, y {C.CATCH_NET_Y}: in front of the robot base (column radius {C.ROBOT_COLUMN_RADIUS} m)",
+diff --git offline_checks/check_contact_reverse.py offline_checks/check_contact_reverse.py
+new file mode 100644
+index 0000000..8cdb6b1
+--- /dev/null
++++ offline_checks/check_contact_reverse.py
+@@ -0,0 +1,244 @@
++#!/usr/bin/env python3
++"""check_contact_reverse.py -- R120 / revision 6-R124 (user 2026-11-29: "Reverse out, then map"), CAMERA env.
++After a FIRM contact on the approach the arm is reversed along its executed path to the attempt's start
++BEFORE the touched object enters the planner's map (before: it entered with the arm against it, so every
++next plan failed, "start state in collision"). Time charged = motion up to the FIRST contact + the same back.
++  1. first-contact time: the first re-sampled configuration at which the object is touched (exact on a
++     path whose contact point is known), not the path's end;
++  2. order: reverse first, THEN the object is mapped (hidden fruit, unseen wood, detected fruit Q20,
++     grasp envelope); the reverse is never scored for contacts;
++  3. time: exec_s = 2 x first-contact time; a grasp-envelope contact stops at the end of the straight-in;
++  4. REVERSE_AFTER_CONTACT False = the old behaviour (full traj_s, no reverse);
++  5. offline (stub node) nothing moves; the full-knowledge modules are untouched (check_hidden_wood_backed).
++Real code, MoveIt/Gazebo stubbed."""
++import os
++import sys
++import types
++
++REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, REPO)
++import numpy as np
++from rclpy.node import Node
++from orange_rl import vision_model as vm
++import orange_rl.cluster_orange_approach_env as base
++from orange_rl.cluster_full_tree_env import ClusterFullTreeEnv
++from orange_rl.cluster_full_tree_perception_env import ClusterFullTreePerceptionEnv as PEnv
++
++ok_all = True
++
++
++def show(msg, cond):
++    global ok_all
++    print(f"{'PASS' if cond else 'FAIL'}  {msg}")
++    ok_all &= bool(cond)
++
++
++base.time.sleep = lambda s: None
++R = PEnv.ORANGE_RADIUS
++C = PEnv.CONTACT_CLEARANCE
++q0 = np.array(ClusterFullTreeEnv.DEPOSIT_JOINTS, float)
++q1 = q0 + np.array([0.9, 0.2, -0.3, 0.1, 0.0, 0.0])
++N = 11
++PATH = [(q0 + (q1 - q0) * k / (N - 1)).tolist() for k in range(N)]       # 11 waypoints
++PATH_T = list(np.linspace(0.0, 3.0, N))                                    # 3 s
++FAR = np.array([-0.6, 0.9, 0.9])
++
++
++class FakeNode(Node):            # passes the "real simulator" test without ROS
++    def __init__(self):
++        pass
++
++    def get_logger(self):
++        return types.SimpleNamespace(info=lambda s: None, warn=lambda s: None, error=lambda s: None)
++
++
++events = []
++
++
++def env(fruit, wood=None, online=True):
++    m = object.__new__(PEnv)
++    m._node = object.__new__(FakeNode) if online else types.SimpleNamespace(
++        get_logger=lambda: types.SimpleNamespace(info=lambda s: None, warn=lambda s: None, error=lambda s: None))
++    m.N_POSES, m.use_ik_mask, m.TWO_STAGE, m.GRIPPER_ENVELOPE = 12, False, False, False
++    m._scene_version, m._access_key, m._mask_config = 0, None, None
++    m._update_planning_scene = lambda: events.append("map")
++    m._spawn_stat = lambda k, n=1: None
++    m.oranges = [dict(name=f"orange_{k}", picked=False, true_pos=np.asarray(t, np.float32),
++                      pos=np.asarray(t if r is None else r, np.float32), unknown=r is None, missed=False, stem=0.01)
++                 for k, (t, r) in enumerate(fruit)]
++    if wood:
++        m._wood = (np.array([w[0] for w in wood], float), np.array([w[1] for w in wood], float),
++                   np.array([w[2] for w in wood], float))
++        m._wseg = vm.wood_segments(m._wood, [f"feeder_{k}" for k in range(len(wood))], [2] * len(wood))
++        m._wseg["known"] = np.zeros(len(m._wseg["r"]), bool)
++    else:
++        m._wood, m._wseg = (np.zeros((0, 3)), np.zeros((0, 3)), np.zeros(0)), None
++    m.percept = dict(contacts=0, carry_contacts=0, wood_contacts=0, carry_wood_contacts=0, wood_touch_discovered=0,
++                     known_wood_proxy_hits=0, wood_contact_log=[], wood_known=0, backed_contacts=0, contact_log=[],
++                     brushes=0, contacts_detected=0, brushes_detected=0, carry_contacts_detected=0, misses=0,
++                     touch_discovered=0, detected=1, grasp_contacts=0)
++    m._touch_err = np.zeros((len(fruit), 3), np.float32)
++    m.target_idx, m.orange_position = 0, np.asarray(fruit[0][0], np.float32)
++
++    def retrace(path, times, partial):
++        events.append(("reverse", len(path), round(float(times[-1]), 6), partial))
++        return True, float(times[-1]), True
++    m._retrace_once = retrace
++    return m
++
++
++def fake_exec(self, pose):
++    self._last_exec = dict(planned=True, plan_s=0.5, traj_s=3.0, error_code=1, path=PATH, path_t=PATH_T)
++    return True, False
++
++
++ClusterFullTreeEnv._execute_approach = fake_exec
++# a hidden fruit beside the arm at waypoint 6 (t = 1.8 s), 4 cm inside the proxy (firm: stem 1 cm)
++arm6 = vm.ur5e_skeleton(np.asarray(PATH[6]))[5]
++side = np.cross(arm6 - vm.ur5e_skeleton(np.asarray(PATH[5]))[5], [0, 0, 1.0]); side /= np.linalg.norm(side)
++hid = arm6 + side * (C - 0.04)
++# an independent depth profile along the executed path (fine re-sampling, the env's own depth rule)
++def profile(c, steps=400):
++    qs = [(q0 + (q1 - q0) * j / steps).tolist() for j in range(steps + 1)]
++    ts = np.linspace(0.0, 3.0, steps + 1)
++    m_ = env([(FAR, FAR)])
++    return ts, np.array([float(m_._fruit_depths([q, q], [c])[0][0]) for q in qs])
++ts, dp = profile(hid)
++t_touch_ref = ts[np.argmax(dp > 0)]
++stem_mid = 0.5 * (dp[dp > 0].min() + dp.max())       # a stem the depth crosses mid-path
++t_firm_ref = ts[np.argmax(dp > stem_mid)]
++# the env scans every <= 0.025 rad: here ceil(0.09 / 0.025) = 4 configurations per 0.3 s waypoint step
++STEP_T = 0.3 / int(np.ceil(np.max(np.abs(q1 - q0)) / (N - 1) / 0.025))
++m = env([(FAR, FAR), (hid, None)])
++m.oranges[1]["stem"] = float(stem_mid)
++events.clear()
++ok, coll = m._execute_approach(None)
++ex = m._last_exec
++lg = m.percept["contact_stop_log"][0]
++show(f"(a) free-hanging fruit, stem {100 * stem_mid:.1f} cm: first touch {lg['t_first_touch']:.3f} s, the stop where the depth "
++     f"first exceeds the stem {lg['t_stop']:.3f} s (independent profile: {t_touch_ref:.3f} / {t_firm_ref:.3f} s), later than the touch",
++     (ok, coll) == (False, True) and lg["t_stop"] > lg["t_first_touch"]
++     and 0 <= lg["t_first_touch"] - t_touch_ref <= STEP_T + 1e-3 and 0 <= lg["t_stop"] - t_firm_ref <= STEP_T + 1e-3)
++show(f"... exec_s = 2 x t_stop = {ex['exec_s']:.3f} s (to the stop + back), not the full 3 s; logged with traj_s 3.0",
++     abs(ex["exec_s"] - 2 * lg["t_stop"]) < 1e-9 and lg["traj_s"] == 3.0 and lg["charged_s"] == round(ex["exec_s"], 3))
++t_first = lg["t_stop"]
++show(f"order: reverse along the whole executed path FIRST, then the fruit is mapped ({events})",
++     events and events[0][0] == "reverse" and events[0][1] == N and events[0][3] is False and "map" in events[1:]
++     and not m.oranges[1]["unknown"] and m.percept["contact_reverse_ok"] == 1)
++show("the reverse is not scored for contacts (one contact counted)", m.percept["contacts"] == 1)
++# (b) backed fruit: the same fruit, wood just behind it along the push at the stop region -> firm earlier
++k_mid = int(np.argmax(dp > 0)) + 5
++q_mid = (q0 + (q1 - q0) * k_mid / 400).tolist()
++_, near_mid = env([(FAR, FAR)])._fruit_depths([q_mid, q_mid], [hid])
++u_push = (hid - near_mid[0]) / np.linalg.norm(hid - near_mid[0])
++perp = np.cross(u_push, [0, 0, 1.0]); perp /= np.linalg.norm(perp)
++gap = 0.002
++wmid = hid + u_push * (R + 0.01 + gap)
++m = env([(FAR, FAR), (hid, None)], wood=[(wmid - perp * 0.1, wmid + perp * 0.1, 0.01)])
++m._wseg["known"][:] = True                                 # known wood: only the fruit contact counts
++m.oranges[1]["stem"] = float(stem_mid)
++events.clear()
++ok, coll = m._execute_approach(None)
++lgb = m.percept["contact_stop_log"][0]
++show(f"(b) backed fruit (wood {1000 * gap:.0f} mm behind): stops where the depth exceeds the backing gap, t_stop {lgb['t_stop']:.3f} s, "
++     f"before the free-hanging stem crossing ({t_firm_ref:.3f} s), not before the first touch",
++     (ok, coll) == (False, True) and lgb["t_first_touch"] <= lgb["t_stop"] < t_firm_ref)
++# (c) a brush that never exceeds the stem: no stop, no reverse
++m = env([(FAR, FAR), (hid, None)])
++m.oranges[1]["stem"] = float(dp.max() + 0.005)
++events.clear()
++ok, coll = m._execute_approach(None)
++show("(c) a brush that never exceeds the stem: no contact, no stop, no reverse (the attempt goes on)",
++     (ok, coll) == (True, False) and not any(isinstance(e, tuple) for e in events)
++     and not m.percept.get("contact_stop_log") and m.percept["brushes"] == 1)
++# unseen wood
++lat = (arm6 + side * 0.04 - [0, 0, 0.05], arm6 + side * 0.04 + [0, 0, 0.05], 0.01)
++m = env([(FAR, FAR)], wood=[lat])
++events.clear()
++ok, coll = m._execute_approach(None)
++show(f"unseen wood (rigid): stops at the FIRST touch, reverse first, then mapped; exec_s = 2 x {m._last_exec['contact_t']:.3f} s",
++     (ok, coll) == (False, True) and events[0][0] == "reverse" and "map" in events[1:] and m._wseg["known"].any()
++     and abs(m._last_exec["exec_s"] - 2 * m._last_exec["contact_t"]) < 1e-9 and m._last_exec["contact_t"] < 3.0)
++# (d) the EARLIEST firm contact wins: a fruit firm early, unseen wood touched only later -> stop at the fruit,
++#     the wood is NOT mapped; (e) contacts after the stop never happen: a brush later on the path is not counted
++m_ = env([(FAR, FAR)])
++late_q = np.asarray(PATH[9]); late_arm = vm.ur5e_skeleton(late_q)[5]
++side9 = np.cross(late_arm - vm.ur5e_skeleton(np.asarray(PATH[8]))[5], [0, 0, 1.0]); side9 /= np.linalg.norm(side9)
++late_wood = (late_arm + side9 * 0.04 - [0, 0, 0.05], late_arm + side9 * 0.04 + [0, 0, 0.05], 0.01)
++m = env([(FAR, FAR), (hid, None)], wood=[late_wood])
++m.oranges[1]["stem"] = float(stem_mid)
++t_w = m._first_time(PATH, PATH_T, lambda q: bool((m._wood_hits([q, q]) > 0).any()))
++events.clear()
++ok, coll = m._execute_approach(None)
++lgd = m.percept["contact_stop_log"][0]
++show(f"(d) fruit firm at {lgd['t_stop']:.3f} s, unseen wood first touched only at {t_w:.3f} s: the stop is the fruit's, the wood "
++     f"is NOT mapped and not counted", (ok, coll) == (False, True) and t_w > lgd["t_stop"] and lgd["kind"] == "fruit"
++     and not m._wseg["known"].any() and m.percept["wood_contacts"] == 0 and not m.oranges[1]["unknown"])
++# a fruit that is only BRUSHED (max depth < its 3 cm stem) and first touched well after the fruit's stop
++late_fruit = None
++for off in np.linspace(0.03, 0.25, 221):
++    for sgn in (1.0, -1.0):
++        c = late_arm + sgn * side9 * off
++        tsp, dpp = profile(c)
++        if 0.002 < dpp.max() < 0.025 and (dpp > 0).any() and tsp[np.argmax(dpp > 0)] > 1.0:
++            late_fruit = c
++            break
++    if late_fruit is not None:
++        break
++assert late_fruit is not None, "no late-brush position found" 
++m = env([(FAR, FAR), (hid, None), (late_fruit, None)])
++m.oranges[1]["stem"] = float(stem_mid)
++m.oranges[2]["stem"] = 0.03
++ok, coll = m._execute_approach(None)
++m2 = env([(FAR, FAR), (late_fruit, None)])
++m2.oranges[1]["stem"] = 0.03
++ok2, coll2 = m2._execute_approach(None)
++show("(e) a brush AFTER the stop is not counted (the arm never got there); without the earlier stop it IS a brush",
++     (ok, coll) == (False, True) and m.percept["brushes"] == 0 and m.oranges[2].get("brushes", 0) == 0
++     and (ok2, coll2) == (True, False) and m2.percept["brushes"] == 1)
++
++# detected fruit (Q20): its true surface on the path, reported 20 cm away
++m = env([(FAR, FAR), (hid, hid + 0.20 * side)])
++events.clear()
++ok, coll = m._execute_approach(None)
++show("detected-fruit (Q20) contact: reversed out too, time to the first contact",
++     (ok, coll) == (False, True) and events and events[0][0] == "reverse" and m._last_exec["contact_t"] < 3.0)
++# grasp envelope: the contact is at the end of the straight-in
++from orange_rl.gripper_model import envelope_distance
++o, Rt = vm.ur5e_tool0(np.asarray(PATH[-1]))
++cT = o + Rt[:, 2] * (PEnv.GRIPPER_LEN + R + PEnv.GRASP_INSET)
++from orange_rl.gripper_model import approach_frame
++bes = cT + approach_frame(Rt[:, 2])[0] * (2 * R + 0.001)    # beside the target along the envelope's closing axis
++STILL = [PATH[-1]] * N                                     # the arm held at the grasp (no path contact)
++def fake_exec_still(self, pose):
++    self._last_exec = dict(planned=True, plan_s=0.5, traj_s=3.0, error_code=1, path=STILL, path_t=PATH_T)
++    return True, False
++ClusterFullTreeEnv._execute_approach = fake_exec_still
++m = env([(cT, cT), (bes, None)])
++m.GRIPPER_ENVELOPE, m.STANDOFF_DIST = True, 0.0
++m.oranges[1]["stem"] = 0.001                               # any finger contact is firm
++events.clear()
++ok, coll = m._execute_approach(np.concatenate([o, [0, 0, 0, 1.0]]))
++ClusterFullTreeEnv._execute_approach = fake_exec
++show("grasp-envelope contact: stops at the end of the straight-in (exec_s = 2 x 3 s), reversed, then mapped",
++     (ok, coll) == (False, True) and abs(m._last_exec["contact_t"] - 3.0) < 1e-9 and events[0][0] == "reverse")
++# the switch
++m = env([(FAR, FAR), (hid, None)])
++m.REVERSE_AFTER_CONTACT = False
++events.clear()
++ok, coll = m._execute_approach(None)
++show("REVERSE_AFTER_CONTACT False: the old behaviour (full 3 s charged, no reverse)",
++     (ok, coll) == (False, True) and m._last_exec["exec_s"] == 3.0 and not any(isinstance(e, tuple) for e in events))
++# offline: nothing moves
++m = env([(FAR, FAR), (hid, None)], online=False)
++events.clear()
++ok, coll = m._execute_approach(None)
++show("offline (stub node): the time rule applies, nothing is moved",
++     (ok, coll) == (False, True) and not any(isinstance(e, tuple) for e in events) and m._last_exec["contact_t"] < 3.0)
++show("on by default", PEnv.REVERSE_AFTER_CONTACT is True)
++from orange_rl.env_revision import ENV_REVISION, FULL_KNOWLEDGE_SAME_AS, POLICIES_VALID_FROM
++show(f"revision {ENV_REVISION}; full-knowledge-identical {FULL_KNOWLEDGE_SAME_AS}; policies evaluable from {POLICIES_VALID_FROM}",
++     ENV_REVISION == "6-R124" and FULL_KNOWLEDGE_SAME_AS == () and POLICIES_VALID_FROM == ("6-R88",))
++
++print("\nALL CHECKS PASSED" if ok_all else "\nSOME CHECKS FAILED")
++sys.exit(0 if ok_all else 1)
+diff --git offline_checks/check_hidden_wood_backed.py offline_checks/check_hidden_wood_backed.py
+index 3f7dcbc..35c6f4f 100644
+--- offline_checks/check_hidden_wood_backed.py
++++ offline_checks/check_hidden_wood_backed.py
+@@ -63,11 +63,15 @@ def base_rev():
+ REF = base_rev()
+ FK = ['cluster_orange_approach_env.py', 'cluster_foliage_env.py', 'cluster_full_tree_env.py',
+       'cluster_full_tree_seqbias_env.py', 'cluster_full_tree_hier_env.py']
++# the 6-R119 claim: at the commit that introduced 6-R119, the full-knowledge modules were byte-identical to the
++# 6-R88 base (later revisions, e.g. R124's safety net, change them on purpose and say so)
++H119 = REF[:-1] if REF.endswith('~') else None
+ same = []
+ for f in FK:
+     old = git_show(REF, f'orange_rl/{f}')
+-    same.append(old is not None and old == open(os.path.join(REPO, 'orange_rl', f)).read())
+-show(f"full-knowledge env modules byte-identical to {REF} ({', '.join(FK)})", all(same))
++    new_ = git_show(H119, f'orange_rl/{f}') if H119 else open(os.path.join(REPO, 'orange_rl', f)).read()
++    same.append(old is not None and old == new_)
++show(f"6-R119: full-knowledge env modules byte-identical to the 6-R88 base {REF} ({', '.join(FK)})", all(same))
+ 
+ old_vm = git_show(REF, 'orange_rl/vision_model.py')
+ new_vm = open(os.path.join(REPO, 'orange_rl/vision_model.py')).read()
+@@ -230,7 +234,7 @@ m.oranges[1]["dec_stale"] = False
+ ok, coll = m._execute_approach(None)
+ show("unseen wood 1 cm inside the arm proxy on the path: FIRM contact, attempt fails, time charged",
+      (ok, coll) == (False, True) and m.percept["wood_contacts"] == 1 and m.percept["contacts"] == 1
+-     and m._last_exec["exec_s"] == 3.0)
++     and abs(m._last_exec["exec_s"] - 2 * m._last_exec["contact_t"]) < 1e-9 and 0 < m._last_exec["contact_t"] <= 3.0)
+ show("... the touched segments become known, the scene version moves, decisions are re-checked",
+      m._wseg["known"].any() and m.percept["wood_touch_discovered"] >= 1 and m._scene_version >= 1
+      and m.oranges[1]["dec_stale"] is True and m.percept["wood_contact_log"][0]["where"] == "approach")
+@@ -583,7 +587,7 @@ show("... and not counted without the held fruit (approach geometry: the box end
+      m._wood_hits(STAND).max() <= 0)
+ 
+ # ───────────── F. revision + provenance ─────────────
+-show(f"ENV_REVISION is 6-R119 (bumped once from 6-R88): {ENV_REVISION}", ENV_REVISION == "6-R119"
++show(f"ENV_REVISION is 6-R119 or later (6-R121, R120; bumped from 6-R88): {ENV_REVISION}", ENV_REVISION in ("6-R119", "6-R121", "6-R124")
+      and 'ENV_REVISION = "6-R88"' in (git_show(REF, 'orange_rl/env_revision.py') or ''))
+ argv = sys.argv[:]
+ sys.argv = [a for a in sys.argv if a != '--cross-version']
+diff --git offline_checks/check_no_carry_down.py offline_checks/check_no_carry_down.py
+index 8908ad2..f50b5aa 100644
+--- offline_checks/check_no_carry_down.py
++++ offline_checks/check_no_carry_down.py
+@@ -56,7 +56,7 @@ def env(fruit_xyz, carry_down=None):
+     return e
+ 
+ 
+-show(f"revision {ENV_REVISION}: the switch is off by default, no bump of its own (6-R88; 6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119"))
++show(f"revision {ENV_REVISION}: the switch is off by default, no bump of its own (6-R88; 6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119", "6-R121", "6-R124"))
+ show("CARRY_DOWN defaults to True (the R85 rule)", E.CARRY_DOWN is True)
+ 
+ z = E.CATCH_NET_TOP + E.ORANGE_RADIUS + 0.45
+diff --git offline_checks/check_perception_env.py offline_checks/check_perception_env.py
+index 8efda47..56ed1dd 100644
+--- offline_checks/check_perception_env.py
++++ offline_checks/check_perception_env.py
+@@ -177,7 +177,7 @@ m.oranges[1]["unknown"] = True
+ ok, coll = m._execute_approach(None)
+ show(f"an UNDETECTED fruit on the executed path -> the attempt ends as a contact, its motion time is "
+      f"charged (contacts {m.percept['contacts']}, exec_s {m._last_exec['exec_s']})",
+-     (ok, coll) == (False, True) and m.percept["contacts"] == 1 and m._last_exec["exec_s"] == 3.0
++     (ok, coll) == (False, True) and m.percept["contacts"] == 1 and abs(m._last_exec["exec_s"] - 2 * m._last_exec["contact_t"]) < 1e-9 and 0 < m._last_exec["contact_t"] <= 3.0
+      and m._last_contact == [1])
+ m.oranges[1]["unknown"] = False; m.oranges[2]["unknown"] = True
+ show("an undetected fruit far from the path causes no contact", m._execute_approach(None) == (True, False))
+diff --git offline_checks/check_policies_from.py offline_checks/check_policies_from.py
+new file mode 100644
+index 0000000..935e294
+--- /dev/null
++++ offline_checks/check_policies_from.py
+@@ -0,0 +1,86 @@
++#!/usr/bin/env python3
++"""check_policies_from.py -- R124 (user 2026-11-29: "Re-evaluate, don't retrain"). Policies trained in 6-R88 may be
++EVALUATED in the current revision with --policies-from 6-R88 (env_revision.POLICIES_VALID_FROM), never trained on
++or resumed; everything else from another revision is refused as before (R59).
++  1. evaluation (EVAL_ONLY) + the flag + a listed revision -> accepted; the evaluator records META policies_from;
++  2. no flag, a different flag value, an unlisted revision, or the TRAINER (EVAL_ONLY False) -> refused;
++  3. the current revision needs nothing;
++  4. the evaluator's finished-seed lookup applies the same test per seed (results_<prefix>.csv env_revision);
++  5. FULL_KNOWLEDGE_SAME_AS is empty in 6-R124 (the safety net changes the full-knowledge simulation)."""
++import inspect
++import os
++import sys
++
++REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, REPO)
++import orange_rl.run_hier_experiments as rh
++from orange_rl import env_revision as er
++
++ok_all = True
++
++
++def show(msg, cond):
++    global ok_all
++    print(f"{'PASS' if cond else 'FAIL'}  {msg}")
++    ok_all &= bool(cond)
++
++
++def refused(rev, flag, eval_only):
++    rh.POLICIES_FROM, rh.EVAL_ONLY = flag, eval_only
++    try:
++        return ('ok', rh.policy_revision_ok(rev, 'test policy'))
++    except SystemExit as e:
++        return ('refused', str(e))
++
++
++show(f"revision {er.ENV_REVISION}; POLICIES_VALID_FROM {er.POLICIES_VALID_FROM}; FULL_KNOWLEDGE_SAME_AS {er.FULL_KNOWLEDGE_SAME_AS}",
++     er.ENV_REVISION == "6-R124" and er.POLICIES_VALID_FROM == ("6-R88",) and er.FULL_KNOWLEDGE_SAME_AS == ())
++show("evaluation + --policies-from 6-R88 + a 6-R88 policy -> accepted", refused("6-R88", "6-R88", True) == ('ok', True))
++show("the current revision needs nothing (returns False = not a cross-revision policy)",
++     refused(er.ENV_REVISION, None, True) == ('ok', False) and refused(er.ENV_REVISION, None, False) == ('ok', False))
++show("no flag -> refused", refused("6-R88", None, True)[0] == 'refused')
++show("the flag names another revision -> refused", refused("6-R88", "6-R119", True)[0] == 'refused')
++show("an unlisted revision (6-R61) even with its own flag -> refused", refused("6-R61", "6-R61", True)[0] == 'refused')
++show("no revision recorded -> refused", refused(None, "6-R88", True)[0] == 'refused')
++r = refused("6-R88", "6-R88", False)
++show("the TRAINER (EVAL_ONLY False) -> refused (never trained on or resumed)", r[0] == 'refused' and 'EVALUATION only' in r[1])
++src_me = inspect.getsource(rh.make_env)
++show("pose selector: --policies-from accepts only full-knowledge selectors (perception / hidden input refused)",
++     "policy_revision_ok(meta.get('env_revision'), _what)" in src_me and "meta.get('perception') or meta.get('hidden_input')" in src_me)
++ev = open(os.path.join(REPO, 'orange_rl/run_hier_eval_only.py')).read()
++show("evaluator: sets EVAL_ONLY, checks every seed's results row, records META['policies_from']",
++     "_rh_mod.EVAL_ONLY = True" in ev and "policy_revision_ok(rev, f'{prefix} seed" in ev and "rev = r.get('env_revision') or None" in ev
++     and "META['policies_from']" in ev)
++tr = open(os.path.join(REPO, 'orange_rl/run_hier_experiments.py')).read()
++show("the trainer never sets EVAL_ONLY True", "EVAL_ONLY = True" not in tr)
++
++# the evaluator's sequencer gate (_require_revision; agri-ws-e1 review): run its own source on temp sidecars
++import ast, json, tempfile
++from orange_rl import provenance
++fn = [n for n in ast.parse(ev).body if isinstance(n, ast.FunctionDef) and n.name == '_require_revision'][0]
++ns = dict(os=os, _prov=provenance, _rh_mod=rh)
++exec(compile(ast.Module(body=[fn], type_ignores=[]), 'run_hier_eval_only._require_revision', 'exec'), ns)
++req = ns['_require_revision']
++tmp = tempfile.mkdtemp()
++def sidecar(prefix, seed, rev):
++    with open(os.path.join(tmp, f'{prefix}_seed{seed}_env.json'), 'w') as fh:
++        json.dump(dict(env_revision=rev), fh)
++    return os.path.join(tmp, f'{prefix}_final_seed{seed}.zip')
++def gate(ckpt, flag):
++    rh.POLICIES_FROM, rh.EVAL_ONLY = flag, True
++    argv = sys.argv[:]; sys.argv = [a for a in sys.argv if a != '--cross-version']
++    try:
++        return ('ok', req(ckpt))
++    except SystemExit as e:
++        return ('refused', str(e))
++    finally:
++        sys.argv = argv
++c88 = sidecar('hier_v9if', 0, '6-R88'); c119 = sidecar('hier_v9if', 1, '6-R119'); ccur = sidecar('hier_v9if', 2, er.ENV_REVISION)
++show("sequencer gate: a 6-R88 model (final / snapshot share the seed's sidecar) is accepted with --policies-from 6-R88",
++     gate(c88, "6-R88") == ('ok', False) and gate(os.path.join(tmp, 'hier_v9if_snap_seed0_step3000.zip'), "6-R88") == ('ok', False))
++show("sequencer gate: the same 6-R88 model is refused without the flag", gate(c88, None)[0] == 'refused')
++show("sequencer gate: a 6-R119 model is refused even with --policies-from 6-R88", gate(c119, "6-R88")[0] == 'refused')
++show("sequencer gate: a current-revision model passes as before (True)", gate(ccur, None) == ('ok', True))
++
++print("\nALL CHECKS PASSED" if ok_all else "\nSOME CHECKS FAILED")
++sys.exit(0 if ok_all else 1)
+diff --git offline_checks/check_q20_detected_contacts.py offline_checks/check_q20_detected_contacts.py
+index 1375fcf..a6e4bad 100644
+--- offline_checks/check_q20_detected_contacts.py
++++ offline_checks/check_q20_detected_contacts.py
+@@ -93,7 +93,7 @@ ok, coll = m._execute_approach(None)
+ o1 = m.oranges[1]
+ show("detected fruit truly on the path, reported 20 cm away: FIRM contact, attempt fails, time charged",
+      (ok, coll) == (False, True) and m.percept["contacts"] == 1 and m.percept["contacts_detected"] == 1
+-     and m._last_exec["exec_s"] == 3.0 and m._last_contact == [1])
++     and abs(m._last_exec["exec_s"] - 2 * m._last_exec["contact_t"]) < 1e-9 and 0 < m._last_exec["contact_t"] <= 3.0 and m._last_contact == [1])
+ show("... it stays known at its camera estimate (no touch discovery, estimate unchanged)",
+      not o1["unknown"] and not o1.get("touch_discovered") and np.allclose(o1["pos"], tip_mid + 0.20 * side, atol=1e-6)
+      and m.percept["touch_discovered"] == 0)
+diff --git offline_checks/check_release_direct.py offline_checks/check_release_direct.py
+index 5a973d4..1b305c6 100644
+--- offline_checks/check_release_direct.py
++++ offline_checks/check_release_direct.py
+@@ -54,7 +54,7 @@ def env(fruit_xyz, valid=lambda dz: True, carry_ok=True, topology="direct"):
+     return e
+ 
+ 
+-show(f"revision {ENV_REVISION} (R85 release; then 6-R88; current 6-R119 = N11 + N12, camera only); MAX_DROP 0.30 m", ENV_REVISION in ("6-R85", "6-R88", "6-R119") and E.MAX_DROP == 0.30)
++show(f"revision {ENV_REVISION} (R85 release; then 6-R88; current 6-R119 = N11 + N12, camera only); MAX_DROP 0.30 m", ENV_REVISION in ("6-R85", "6-R88", "6-R119", "6-R121", "6-R124") and E.MAX_DROP == 0.30)
+ 
+ # held fruit geometry
+ e = env([0.0, 0.6, 0.70])
+diff --git offline_checks/check_settle_net.py offline_checks/check_settle_net.py
+new file mode 100644
+index 0000000..76b68d8
+--- /dev/null
++++ offline_checks/check_settle_net.py
+@@ -0,0 +1,160 @@
++#!/usr/bin/env python3
++"""check_settle_net.py -- R122 safety net (user 2026-11-29 "Yes, add it"), both conditions.
++The SIMULATED arm sometimes oscillates while holding (R122); before every plan / execution the arm must be still.
++  1. a still arm passes at once (zero wait, no re-hold);
++  2. a moving arm forces a wait; if it stays moving past SETTLE_MAX_S, a hold is re-sent and it waits again;
++     settle_failed when it never settles; counters recorded;
++  3. a joint stream that settles while waiting ends the wait early;
++  4. modelled time is unaffected: _move_to_joints' plan_s comes from MoveIt (planning_time), and the wait
++     happens BEFORE its clock starts; the Cartesian request plans from the arm's actual state (is_diff);
++  5. SETTLE_NET False = the old behaviour (0.5 s settles between retries).
++Real code; ROS spinning and publishing stubbed."""
++import inspect
++import json
++import os
++import sys
++import tempfile
++import time
++import types
++
++TMP = tempfile.mkdtemp()
++os.environ["ORANGE_RL_RESULTS"] = TMP           # the onset log goes to a temp results root
++
++REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, REPO)
++import numpy as np
++import orange_rl.cluster_orange_approach_env as base
++from orange_rl.cluster_orange_approach_env import ClusterOrangeApproachEnv as E
++from orange_rl.cluster_full_tree_env import ClusterFullTreeEnv as F
++
++ok_all = True
++
++
++def show(msg, cond):
++    global ok_all
++    print(f"{'PASS' if cond else 'FAIL'}  {msg}")
++    ok_all &= bool(cond)
++
++
++class Pub:
++    def __init__(self):
++        self.msgs = []
++
++    def publish(self, m):
++        self.msgs.append(m)
++
++
++def env(stream):
++    """stream(t) -> joint positions at wall time t; the stub 'spin' appends a sample at 500 Hz."""
++    m = object.__new__(F)
++    m._node = types.SimpleNamespace(get_logger=lambda: types.SimpleNamespace(
++        info=lambda s: None, warn=lambda s: None, error=lambda s: None))
++    m._joint_positions = np.zeros(6, dtype=np.float32)
++    m._joint_traj_pub = Pub()
++    m.stats = {}
++    m._spawn_stat = lambda k, n=1: m.stats.__setitem__(k, m.stats.get(k, 0) + n)
++    m.JOINT_NAMES = list(E.JOINT_NAMES)
++    t0 = time.time()
++
++    def feed():                                        # 0.1 s of history at 500 Hz up to now
++        now = time.time()
++        from collections import deque
++        if getattr(m, "_jhist", None) is None:
++            m._jhist = deque(maxlen=400)
++        last = m._jhist[-1][0] if m._jhist else now - 0.2
++        for t in np.arange(last + 0.002, now + 1e-9, 0.002):
++            m._jhist.append((float(t), np.asarray(stream(t - t0), float)))
++    m._feed = feed
++    return m
++
++
++def spin_stub(node, timeout_sec=0.0):
++    time.sleep(min(float(timeout_sec or 0.0), 0.02))
++    for mm in ENVS:
++        mm._feed()
++
++
++ENVS = []
++base.rclpy.spin_once = spin_stub
++F.SETTLE_MAX_S = 0.3                                   # short for the check (production 3.0 s)
++
++still = env(lambda t: np.zeros(6))
++ENVS[:] = [still]; still._feed()
++w = still._ensure_still()
++show(f"a still arm passes at once: wait {w:.4f} s, no re-hold", w == 0.0 and not still._joint_traj_pub.msgs
++     and still.stats.get("settle_checks") == 1 and not still.stats.get("settle_waits"))
++
++shaky = env(lambda t: np.full(6, 0.3 * np.sin(2 * np.pi * 3.0 * t)))      # ~5.7 rad/s peak, never settles
++ENVS[:] = [shaky]; shaky._feed()
++w = shaky._ensure_still()
++show(f"an oscillating arm: waits ({w:.2f} s), re-sends a hold once, then settle_failed",
++     w >= 2 * F.SETTLE_MAX_S - 0.05 and len(shaky._joint_traj_pub.msgs) == 1 and shaky.stats.get("settle_rehold") == 1
++     and shaky.stats.get("settle_failed") == 1 and shaky.stats.get("settle_waits") == 1)
++hold = shaky._joint_traj_pub.msgs[0]
++show("the re-hold targets the recent median position, all six joints", list(hold.joint_names) == list(E.JOINT_NAMES)
++     and len(hold.points) == 1 and np.max(np.abs(np.asarray(hold.points[0].positions))) < 0.31)
++
++t_settle = [None]
++def damped(t):
++    if t_settle[0] is None:
++        t_settle[0] = t + 0.12
++    return np.full(6, 0.3 * np.sin(2 * np.pi * 3.0 * t)) if t < t_settle[0] else np.zeros(6)
++settles = env(damped)
++ENVS[:] = [settles]; settles._feed()
++w = settles._ensure_still()
++show(f"an arm that settles while waiting: the wait ends early ({w:.2f} s < {F.SETTLE_MAX_S} s), no re-hold",
++     0 < w < F.SETTLE_MAX_S and not settles._joint_traj_pub.msgs and not settles.stats.get("settle_failed"))
++
++off = env(lambda t: np.full(6, 0.3 * np.sin(2 * np.pi * 3.0 * t)))
++off.SETTLE_NET = False
++ENVS[:] = [off]
++show("SETTLE_NET False: no check, no wait", off._ensure_still() == 0.0 and not off.stats)
++
++src_m = inspect.getsource(F._move_to_joints)
++show("_move_to_joints: the wait happens BEFORE its planning clock (t0) starts",
++     src_m.index("self._ensure_still()") < src_m.index("t0 = time.time()"))
++src_c = inspect.getsource(F._cartesian_plan)
++show("Cartesian request: planned from the actual joint state, is_diff (keeps the attached gripper), after the wait",
++     "req.start_state.is_diff = True" in src_c and "req.start_state.joint_state.position" in src_c
++     and src_c.index("self._ensure_still()") < src_c.index("t0 = time.time()"))
++src_r = inspect.getsource(E._move_group_result)
++show("MoveIt retries: every attempt waits until still (the old 0.5 s settle only without the net)",
++     "self._ensure_still()" in src_r and "if not self.SETTLE_NET:" in src_r)
++src_t = inspect.getsource(F._primitive_dt)
++show("the time model does not read any settle counter (wall time only)", "settle" not in src_t)
++show("defaults: on, 0.01 rad/s over 0.1 s, at most 3 s per wait (+ one re-hold)",
++     E.SETTLE_NET is True and E.SETTLE_V == 0.01 and E.SETTLE_WIN_S == 0.1 and E.SETTLE_MAX_S == 3.0)
++
++# ── the onset diagnostic (user 2026-11-29: "add a diagnostic ... to try and find out what it is") ──
++from orange_rl import paths as _paths
++LOGF = os.path.join(_paths.results_root(), "shake_onsets.jsonl")
++os.makedirs(_paths.results_root(), exist_ok=True)
++amp = [0.0]
++d = env(lambda t: np.full(6, amp[0] * np.sin(2 * np.pi * 3.0 * t)))
++ENVS[:] = [d]
++d._journal("movegroup_send", plan_only=False); d._motion(True)
++d._feed(); amp[0] = 0.3
++for _ in range(30):
++    d._feed(); d._shake_onset_check()
++show("no onset while a commanded motion runs", not os.path.exists(LOGF))
++d._journal("movegroup_result", code=1); d._motion(False); d._journal("delete", name="orange_7")
++for _ in range(10):
++    d._feed(); d._shake_onset_check()
++show("no onset within SHAKE_IDLE_S of the motion's end", not os.path.exists(LOGF))
++time.sleep(0.6)
++d._feed(); d._shake_onset_check()
++recs = [json.loads(l) for l in open(LOGF)] if os.path.exists(LOGF) else []
++show(f"an oscillation while HOLDING is recorded once, with the journal of what came before ({len(recs)} record)",
++     len(recs) == 1 and [j["kind"] for j in recs[0]["journal"]] == ["movegroup_send", "movegroup_result", "delete"]
++     and recs[0]["since_motion_end"] >= 0.5 and max(recs[0]["ptp_100ms"]) > F.SHAKE_PTP and d.stats.get("shake_onsets") == 1)
++d._feed(); d._shake_onset_check()
++show("one record per episode (cooldown)", len(open(LOGF).read().splitlines()) == 1)
++src = inspect.getsource(E) + inspect.getsource(F)
++show("the journal covers MoveIt goals / results, Cartesian and retrace executions, holds, resets, spawns, deletes, scene updates",
++     all(f'self._journal("{k}"' in src for k in ("movegroup_send", "movegroup_result", "cartesian_exec", "joint_path_exec",
++                                                  "rehold", "hard_reset_home", "spawn", "delete", "scene_update")))
++show("recording only: the time model reads no diagnostic", "shake" not in inspect.getsource(F._primitive_dt)
++     and "journal" not in inspect.getsource(F._primitive_dt))
++
++print("\nALL CHECKS PASSED" if ok_all else "\nSOME CHECKS FAILED")
++sys.exit(0 if ok_all else 1)
+diff --git offline_checks/check_touch_discovery.py offline_checks/check_touch_discovery.py
+index a6c7883..bf52014 100644
+--- offline_checks/check_touch_discovery.py
++++ offline_checks/check_touch_discovery.py
+@@ -106,7 +106,7 @@ world.clear(); v0 = m._scene_version
+ ok, coll = m._execute_approach(None)
+ o1 = m.oranges[1]
+ show("a contact with a hidden fruit is still a FAILED attempt (contact), its motion time charged",
+-     (ok, coll) == (False, True) and m.percept["contacts"] == 1 and m._last_exec["exec_s"] == 3.0)
++     (ok, coll) == (False, True) and m.percept["contacts"] == 1 and abs(m._last_exec["exec_s"] - 2 * m._last_exec["contact_t"]) < 1e-9 and 0 < m._last_exec["contact_t"] <= 3.0)
+ show("... AND the touched fruit is now KNOWN, flagged as found by touch",
+      not o1["unknown"] and o1.get("touch_discovered") and m.percept["touch_discovered"] == 1
+      and m.percept["detected"] == 2)
+diff --git offline_checks/check_validity_gripper.py offline_checks/check_validity_gripper.py
+index 09411f8..b0fc8fc 100644
+--- offline_checks/check_validity_gripper.py
++++ offline_checks/check_validity_gripper.py
+@@ -38,7 +38,7 @@ e = object.__new__(E)
+ e._state_validity_client = Client()
+ e._node = types.SimpleNamespace(get_logger=lambda: types.SimpleNamespace(warn=lambda m: None, info=lambda m: None))
+ 
+-show(f"revision {ENV_REVISION}: the gripper-aware check from 6-R88 on (6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119"))
++show(f"revision {ENV_REVISION}: the gripper-aware check from 6-R88 on (6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119", "6-R121", "6-R124"))
+ q = [0.2556, -1.3185, 2.5226, -3.9064, 1.3385, -0.1077]
+ e._goal_config_valid(q)
+ r = sent[-1]
+diff --git orange_rl/cluster_full_tree_env.py orange_rl/cluster_full_tree_env.py
+index 87825f2..ec25780 100644
+--- orange_rl/cluster_full_tree_env.py
++++ orange_rl/cluster_full_tree_env.py
+@@ -1284,6 +1284,7 @@ class ClusterFullTreeEnv(ClusterFoliageEnv):
+         waypoint) time in proportion to its size. Returns (ok, trajectory_s or None if there is
+         nothing to retrace, reached_start)."""
+         self._settle(self.EXEC_SETTLE_S)
++        self._ensure_still()                           # R122 safety net (wall time only)
+         q = self._moveit_joint_state()
+         P = np.asarray(path, dtype=float)
+         j = int(np.argmin(np.abs(P - q).sum(axis=1)))          # nearest waypoint
+@@ -1338,18 +1339,24 @@ class ClusterFullTreeEnv(ClusterFoliageEnv):
+             jt.points.append(pt)
+         goal = ExecuteTrajectory.Goal()
+         goal.trajectory = RobotTrajectory(joint_trajectory=jt)
+-        gf = self._exec_client.send_goal_async(goal)
+-        rclpy.spin_until_future_complete(self._node, gf, timeout_sec=10.0)
+-        gh = gf.result()
+-        if gh is None or not gh.accepted:
+-            self._node.get_logger().warn('[recovery] retrace trajectory not accepted')
+-            return False
+-        rf = gh.get_result_async()
+-        rclpy.spin_until_future_complete(self._node, rf, timeout_sec=float(t_from_start[-1]) + 15.0)
+-        code = rf.result().result.error_code.val if rf.result() is not None else None
+-        if code != 1:
+-            self._node.get_logger().warn(f'[recovery] retrace execution failed, MoveIt code {code}')
+-        return code == 1
++        self._journal("joint_path_exec", points=len(points))
++        self._motion(True)
++        try:
++            gf = self._exec_client.send_goal_async(goal)
++            rclpy.spin_until_future_complete(self._node, gf, timeout_sec=10.0)
++            gh = gf.result()
++            if gh is None or not gh.accepted:
++                self._node.get_logger().warn('[recovery] retrace trajectory not accepted')
++                return False
++            rf = gh.get_result_async()
++            rclpy.spin_until_future_complete(self._node, rf, timeout_sec=float(t_from_start[-1]) + 15.0)
++            code = rf.result().result.error_code.val if rf.result() is not None else None
++            if code != 1:
++                self._node.get_logger().warn(f'[recovery] retrace execution failed, MoveIt code {code}')
++            self._journal("joint_path_exec_end", code=code)
++            return code == 1
++        finally:
++            self._motion(False)
+ 
+     def _post_grasp_retreat(self):
+         """Straight back out along the last approach line by RETREAT_DIST, executed only if
+@@ -1407,10 +1414,16 @@ class ClusterFullTreeEnv(ClusterFoliageEnv):
+         if not self._cart_client.wait_for_service(timeout_sec=3.0):
+             self._node.get_logger().error('/compute_cartesian_path unavailable')
+             return None, 0.0, 0.0, None
++        self._ensure_still()                           # R122 safety net (wall time only)
+         req = GetCartesianPath.Request()
+         req.header.frame_id = "base_link"
+         req.header.stamp = self._node.get_clock().now().to_msg()
+         req.group_name, req.link_name = "ur_manipulator", "tool0"
++        # R122: plan from the arm's ACTUAL state (before: empty start state = the planning scene's, which
++        # execution then compared with the latest joint states). is_diff keeps the attached gripper (R88).
++        req.start_state.joint_state.name = list(self.JOINT_NAMES)
++        req.start_state.joint_state.position = [float(v) for v in np.asarray(self._joint_positions, dtype=float)]
++        req.start_state.is_diff = True
+         p = Pose()
+         p.position.x, p.position.y, p.position.z = (float(v) for v in xyz[:3])
+         p.orientation.x, p.orientation.y, p.orientation.z, p.orientation.w = (float(v) for v in quat)
+@@ -1445,14 +1458,21 @@ class ClusterFullTreeEnv(ClusterFoliageEnv):
+             return False
+         goal = ExecuteTrajectory.Goal()
+         goal.trajectory = res.solution
+-        gf = self._exec_client.send_goal_async(goal)
+-        rclpy.spin_until_future_complete(self._node, gf, timeout_sec=10.0)
+-        gh = gf.result()
+-        if gh is None or not gh.accepted:
+-            return False
+-        rf = gh.get_result_async()
+-        rclpy.spin_until_future_complete(self._node, rf, timeout_sec=traj_s + 15.0)
+-        return rf.result() is not None and rf.result().result.error_code.val == 1
++        self._journal("cartesian_exec")
++        self._motion(True)
++        try:
++            gf = self._exec_client.send_goal_async(goal)
++            rclpy.spin_until_future_complete(self._node, gf, timeout_sec=10.0)
++            gh = gf.result()
++            if gh is None or not gh.accepted:
++                return False
++            rf = gh.get_result_async()
++            rclpy.spin_until_future_complete(self._node, rf, timeout_sec=traj_s + 15.0)
++            ok = rf.result() is not None and rf.result().result.error_code.val == 1
++            self._journal("cartesian_exec_end", ok=bool(ok))
++            return ok
++        finally:
++            self._motion(False)
+ 
+     def _move_to_joints(self, joints, vel=1.0):
+         """Plan + execute a joint-space goal with the shared planner settings.
+@@ -1472,6 +1492,7 @@ class ClusterFullTreeEnv(ClusterFoliageEnv):
+             jc.weight = 1.0
+             cs.joint_constraints.append(jc)
+         goal.request.goal_constraints.append(cs)
++        self._ensure_still()                           # R122 safety net, BEFORE the planning clock starts
+         t0 = time.time()
+         result, _retries = self._move_group_result(goal)   # retries start-state rejections
+         if result is None:
+diff --git orange_rl/cluster_full_tree_perception_env.py orange_rl/cluster_full_tree_perception_env.py
+index 33daa7a..025657e 100644
+--- orange_rl/cluster_full_tree_perception_env.py
++++ orange_rl/cluster_full_tree_perception_env.py
+@@ -156,6 +156,14 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+     # level). Backed contacts are always FIRM; free-hanging ones keep the stem rule. Every contact is
+     # logged with its depth and gaps (percept contact_log).
+     BACKED_FRUIT = True
++    # R120 (user 2026-11-29: "Reverse out, then map"; the stop "where it becomes firm"): after a FIRM
++    # contact on the approach (unseen wood, hidden fruit, the true surface of a detected fruit, the grasp
++    # envelope) the arm stops where the contact becomes firm (the robot's own wrist force limit, below
++    # the protective stop: no reset delay), is reversed along its executed path back to the attempt's
++    # start, and only THEN does the touched object enter the planner's map. Before, the object entered
++    # the scene with the arm against it ("start state in collision", R120). Time: the motion up to the
++    # stop, then the same motion back (both at the approach's own timing). See _contact_stop.
++    REVERSE_AFTER_CONTACT = True
+     # N8 (2026-11-27, user 2026-11-18): the occlusion grade's measure, recorded once per tree at the
+     # first look (output only: no decision reads it). green_share = leaf pixels / crown pixels on the
+     # D435i colour grid (GlobalCamera.green_share). The grade (light / medium / dense) is assigned in
+@@ -942,41 +950,205 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+             self._update_planning_scene()             # the next attempt plans around them
+         return new
+ 
++    def _path_times(self, ex, n_standoff, n_cart):
++        """Times (s from the attempt's start, approach-speed sim seconds) of the executed waypoints:
++        the stand-off move's own times (ex['path_t']), then the straight-in spread evenly over the rest
++        of traj_s. Without recorded times, everything is spread evenly over traj_s."""
++        total = float(ex.get("traj_s", 0.0))
++        pt = list(ex.get("path_t") or [])
++        if n_standoff and len(pt) == n_standoff:
++            t0 = float(pt[-1])
++            cart = list(np.linspace(t0, max(total, t0), n_cart + 1)[1:]) if n_cart else []
++            return [float(x) for x in pt] + [float(x) for x in cart]
++        n = n_standoff + n_cart
++        return list(np.linspace(0.0, total, n)) if n > 1 else [total] * n
++
++    def _first_time(self, path, times, pred, max_step=0.025):
++        """The time of the FIRST configuration along the executed path (re-sampled every <= max_step rad,
++        the contact scans' own step) at which pred(q) is true; None if never."""
++        if not path:
++            return None
++        for k in range(len(path)):
++            if k == 0:
++                cands = [(np.asarray(path[0], float), float(times[0]))]
++            else:
++                q0, q1 = np.asarray(path[k - 1], float), np.asarray(path[k], float)
++                n = max(1, int(np.ceil(np.max(np.abs(q1 - q0)) / max_step)))
++                cands = [(q0 + (q1 - q0) * j / n, float(times[k - 1] + (times[k] - times[k - 1]) * j / n))
++                         for j in range(1, n + 1)]
++            for q, t in cands:
++                if pred(q.tolist()):
++                    return t
++        return None
++
++    def _fruit_firm_at(self, items, q, detected):
++        """At one configuration q: (touched, firm) for fruit `items` [(i, o)] under the contact rule (the
++        same test as the executed checks: depth > stem, or backed (N12); Q20 detected fruit: the depth the
++        position error causes)."""
++        cs = [o["true_pos"] for _, o in items]
++        dep, near = self._fruit_depths([q, q], cs)
++        if detected:
++            dr, _ = self._fruit_depths([q, q], [o["pos"] for _, o in items])
++            dep = np.maximum(0.0, dep) - np.maximum(0.0, dr)
++        touched = firm = False
++        for k, ((i, o), d) in enumerate(zip(items, dep)):
++            if not d > 0:
++                continue
++            touched = True
++            stem = float(o.get("stem", self.FIRM_DEPTH_DEFAULT))
++            if self.CONTACT_RULE != "severity" or d > stem or (
++                    self.BACKED_FRUIT and self._backing(i, o, near[k], float(d))["backed"]):
++                firm = True
++                break
++        return touched, firm
++
++    def _contact_stop(self, ex, path, n_standoff, kind, items=None, segs=None, t_touch=None, t_stop=None):
++        """R120 / 6-R121 (user 2026-11-29: "Reverse out, then map", stopping "where it becomes firm"): the
++        attempt ended in a FIRM contact. The arm stops at the first configuration where the contact BECOMES
++        FIRM -- wood: the first touch; fruit: where the depth first exceeds the stem, or the backing gap
++        (the same firm test as the contact rule); the grasp envelope: the end of the straight-in. Charged:
++        the motion to that point plus the same motion back (exec_s, approach timing). The simulated arm
++        (which ran the whole path: fruit and wood are visual-only here) is reversed along the executed path
++        to the attempt's start BEFORE the caller maps the touched object. The reverse is not scored.
++        Logged per contact (percept contact_stop_log): t_first_touch, t_stop, traj_s, charged and simulated
++        reverse time. Stopping distance and protective-stop recovery are left out (PROVISIONAL)."""
++        times = self._path_times(ex, n_standoff, len(path) - n_standoff)
++        end = float(times[-1]) if times else float(ex.get("traj_s", 0.0))
++        if not self.REVERSE_AFTER_CONTACT:
++            ex["exec_s"] = ex.get("traj_s", 0.0)
++            return
++        if t_stop is not None:                         # precomputed by _scan_first_firm (the path)
++            pass
++        elif kind == "wood":
++            touch = lambda q: bool((self._wood_hits([q, q])[segs] > 0).any())
++            t_touch = self._first_time(path, times, touch)
++            t_stop = t_touch
++        elif kind in ("fruit", "detected"):
++            det = kind == "detected"
++            t_touch = self._first_time(path, times, lambda q: self._fruit_firm_at(items, q, det)[0])
++            t_stop = self._first_time(path, times, lambda q: self._fruit_firm_at(items, q, det)[1])
++        else:                                          # grasp envelope: at the end of the straight-in
++            t_touch = t_stop = end
++        t_stop = end if t_stop is None else float(t_stop)
++        ex["exec_s"] = 2.0 * t_stop
++        ex["contact_t"] = t_stop
++        rec = dict(kind=kind, t_first_touch=None if t_touch is None else round(float(t_touch), 3),
++                   t_stop=round(t_stop, 3), traj_s=round(float(ex.get("traj_s", 0.0)), 3),
++                   charged_s=round(2.0 * t_stop, 3), sim_reverse_s=None, reverse_ok=None)
++        self.percept.setdefault("contact_stop_log", []).append(rec)
++        from rclpy.node import Node
++        if not isinstance(getattr(self, "_node", None), Node) or len(path) < 2:
++            return                                     # offline checks (stub node): no simulator to move
++        ok_r, t_r, reached = self._retrace_once(path, times, partial=False)
++        rec.update(sim_reverse_s=round(float(t_r or 0.0), 3), reverse_ok=bool(ok_r and reached))
++        key = "contact_reverse_ok" if (ok_r and reached) else "contact_reverse_failed"
++        self.percept[key] = self.percept.get(key, 0) + 1
++        self._spawn_stat(key)
++
++    def _scan_first_firm(self, path, times, unk, det, max_step=0.025):
++        """R120, PURE: along the executed path (re-sampled every <= max_step rad), the first configuration
++        at which ANY contact becomes FIRM -- unseen wood touched, a hidden fruit or a detected fruit (Q20)
++        firm by the contact rule. Returns None if none, else dict(t_stop, t_first_touch, cut (the path up to
++        and including the stop configuration), wood (segments touched there), fruit / detected (indices firm
++        there)). The arm stops at the EARLIEST of them; nothing after it happens."""
++        if not path:
++            return None
++        wood_on = self._hidden_wood_on()
++        t_touch = None
++        # Q20 depth is defined over the path so far: max(0, C - min d_true) - max(0, C - min d_reported) ->
++        # running maxima of the per-configuration depths (true and reported), not their per-configuration difference
++        run_t = np.full(len(det), -np.inf); run_r = np.full(len(det), -np.inf)
++        for k in range(len(path)):
++            if k == 0:
++                cands = [(0, np.asarray(path[0], float), float(times[0]))]
++            else:
++                q0, q1 = np.asarray(path[k - 1], float), np.asarray(path[k], float)
++                n = max(1, int(np.ceil(np.max(np.abs(q1 - q0)) / max_step)))
++                cands = [(j, q0 + (q1 - q0) * j / n, float(times[k - 1] + (times[k] - times[k - 1]) * j / n))
++                         for j in range(1, n + 1)]
++            for j, q, t in cands:
++                ql = q.tolist()
++                wood = []
++                if wood_on:
++                    wood = [int(x) for x in np.where((self._wood_hits([ql, ql]) > 0) & ~self._wseg["known"])[0]]
++                fr = [i for i, o in unk if self._fruit_firm_at([(i, o)], ql, False)[1]] if unk else []
++                dt, det_touch = [], False
++                if det:
++                    d_t, near = self._fruit_depths([ql, ql], [o["true_pos"] for _, o in det])
++                    d_r, _ = self._fruit_depths([ql, ql], [o["pos"] for _, o in det])
++                    run_t, run_r = np.maximum(run_t, d_t), np.maximum(run_r, d_r)
++                    dep = np.maximum(0.0, run_t) - np.maximum(0.0, run_r)
++                    for m_, ((i, o), d) in enumerate(zip(det, dep)):
++                        if not d > 0:
++                            continue
++                        det_touch = True
++                        stem = float(o.get("stem", self.FIRM_DEPTH_DEFAULT))
++                        if self.CONTACT_RULE != "severity" or d > stem or (
++                                self.BACKED_FRUIT and self._backing(i, o, near[m_], float(d))["backed"]):
++                            dt.append(i)
++                if t_touch is None and (wood or (unk and self._fruit_firm_at(unk, ql, False)[0]) or det_touch):
++                    t_touch = t
++                if wood or fr or dt:
++                    cut = [list(map(float, p)) for p in path[:k]] + [ql] if k else [ql, ql]
++                    return dict(t_stop=t, t_first_touch=t if t_touch is None else t_touch, cut=cut,
++                                wood=wood, fruit=fr, detected=dt)
++        return None
++
+     def _execute_approach(self, pose):
+         self._last_cart_path = None                    # N11: this attempt's straight-in path only
+         ok, collision = super()._execute_approach(pose)
+         ex = self._last_exec or {}
+         if ex.get("error_code") != 1:                  # nothing was executed
+             return ok, collision
+-        # 0. N11: did the executed path (stand-off move + straight-in) run into wood the planner did
+-        #    not know about? Wood does not swing aside: always FIRM; the touched segments are felt.
++        # 0-1a. R120 / 6-R121: the executed path (stand-off move + straight-in) against what the planner did
++        #    not know -- unseen wood (N11, always firm), hidden fruit (Q17), the TRUE surface of detected fruit
++        #    (Q20). The arm stops at the EARLIEST configuration where any contact becomes firm (nothing after it
++        #    happens: brushes and touches are counted only up to there), reverses out, and only then are the
++        #    touched objects mapped.
+         path = list(ex.get("path") or []) + list(getattr(self, "_last_cart_path", None) or [])
+-        if self._hidden_wood_on():
+-            hit = self._wood_contact(path, "approach", pose=pose if ok else None)
++        n_so = len(ex.get("path") or [])
++        unk = self._unknown_fruit()
++        det = self._detected_fruit(exclude=self.target_idx) if self.DETECTED_CONTACTS else []
++        times = self._path_times(ex, n_so, len(path) - n_so)
++        st = self._scan_first_firm(path, times, unk, det) if path else None
++        if st is not None:
++            cut = st["cut"]
++            hit = self._wood_contact(cut, "approach") if self._hidden_wood_on() else []   # touched up to the stop
++            firm_f, _b = self._classify_contacts(cut, unk) if unk else ([], [])           # brushes up to the stop
++            firm_d, _b = self._classify_detected(cut, det) if det else ([], [])
++            hit = sorted(set(hit) | set(st["wood"]))
++            firm_f = sorted(set(firm_f) | set(st["fruit"]))
++            firm_d = sorted(set(firm_d) | set(st["detected"]))
++            self.percept["contacts"] += 1
+             if hit:
+-                self.percept["contacts"] += 1
+                 self.percept["wood_contacts"] = self.percept.get("wood_contacts", 0) + 1
+-                ex["exec_s"] = ex.get("traj_s", 0.0)   # the motion happened: charge its time
+-                self._discover_wood(hit)
+-                return False, True                     # the attempt ends as a CONTACT
+-        # 1. did the executed path touch a fruit the planner did not know about?
+-        unk = self._unknown_fruit()
+-        if unk and path:                               # 6-R119: stand-off move + straight-in
+-            firm, _brush = self._classify_contacts(path, unk)   # brushes: counted, no effect
+-            if firm:
+-                self.percept["contacts"] += 1
+-                self._last_contact = firm
+-                ex["exec_s"] = ex.get("traj_s", 0.0)   # the motion happened: charge its time
+-                self._discover_by_touch(firm)          # ...and the contact was felt (Q17)
+-                return False, True                     # the attempt ends as a CONTACT
+-        # 1a. Q20: ...or the TRUE surface of a fruit the planner knew only at its camera estimate?
+-        det = self._detected_fruit(exclude=self.target_idx)
++            if firm_f:
++                self._last_contact = firm_f
++            if firm_d:
++                self._count_detected_contact(firm_d)
++            kind = "wood" if st["wood"] else ("fruit" if st["fruit"] else "detected")
++            self._contact_stop(ex, path, n_so, kind, t_touch=st["t_first_touch"], t_stop=st["t_stop"])
++            if hit:
++                self._discover_wood(hit)               # mapped AFTER reversing out (R120)
++            if firm_f:
++                self._discover_by_touch(firm_f)        # felt (Q17); mapped AFTER reversing out
++            return False, True                         # the attempt ends as a CONTACT
++        # no firm contact on the path: brushes along the whole path count (bruising), as before
++        if unk and path:
++            self._classify_contacts(path, unk)
+         if det and path:
+-            firm, _brush = self._classify_detected(path, det)
+-            if firm:
++            self._classify_detected(path, det)
++        if self._hidden_wood_on() and path:
++            self._wood_contact(path, "approach")       # nothing unseen touched; known-wood proxy check only
++        # 0b. N11: the grasp envelope (fingers) against unseen wood, at the end of the straight-in
++        if ok and self._hidden_wood_on() and getattr(self, "GRIPPER_ENVELOPE", False):
++            hit = self._wood_contact(None, "envelope", pose=pose)
++            if hit:
+                 self.percept["contacts"] += 1
+-                self._count_detected_contact(firm)
+-                ex["exec_s"] = ex.get("traj_s", 0.0)
++                self.percept["wood_contacts"] = self.percept.get("wood_contacts", 0) + 1
++                self.percept["grasp_contacts"] = self.percept.get("grasp_contacts", 0) + 1
++                self._contact_stop(ex, path, n_so, "envelope")
++                self._discover_wood(hit)
+                 return False, True
+         # 1b. R56: the grasp itself -- the gripper envelope (body + fingers closing around the
+         #     target) against fruit the camera has not seen, e.g. the hidden half of a cluster
+@@ -987,7 +1159,7 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+                 self.percept["contacts"] += 1
+                 self.percept["grasp_contacts"] = self.percept.get("grasp_contacts", 0) + 1
+                 self._last_contact = firm
+-                ex["exec_s"] = ex.get("traj_s", 0.0)
++                self._contact_stop(ex, path, n_so, "envelope")   # the grasp: at the end of the straight-in
+                 self._discover_by_touch(firm)
+                 return False, True
+         det = self._detected_fruit(exclude=self.target_idx)          # Q20, the grasp envelope
+@@ -997,7 +1169,7 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+                 self.percept["contacts"] += 1
+                 self.percept["grasp_contacts"] = self.percept.get("grasp_contacts", 0) + 1
+                 self._count_detected_contact(firm)
+-                ex["exec_s"] = ex.get("traj_s", 0.0)
++                self._contact_stop(ex, path, n_so, "envelope")   # the grasp: at the end of the straight-in
+                 return False, True
+         # 2. the gripper is at the REPORTED position: is the fruit actually there?
+         if ok and self.target_idx is not None:
+diff --git orange_rl/cluster_orange_approach_env.py orange_rl/cluster_orange_approach_env.py
+index 56ebfad..7ccd49b 100644
+--- orange_rl/cluster_orange_approach_env.py
++++ orange_rl/cluster_orange_approach_env.py
+@@ -76,6 +76,9 @@ from builtin_interfaces.msg import Duration
+ from tf2_ros import Buffer, TransformListener
+ 
+ import time
++import sys
++import os
++import json
+ 
+ 
+ class GazeboLinkLost(RuntimeError):
+@@ -173,6 +176,15 @@ class ClusterOrangeApproachEnv(gym.Env):
+         for i, name in enumerate(self.JOINT_NAMES):
+             if name in msg.name:
+                 self._joint_positions[i] = msg.position[msg.name.index(name)]
++        # R122 safety net: a short history of the arm's joint states (wall time, positions)
++        h = getattr(self, "_jhist", None)
++        if h is None:
++            from collections import deque
++            h = self._jhist = deque(maxlen=400)
++        h.append((time.time(), np.asarray(self._joint_positions, dtype=float).copy()))
++        self._n_js = getattr(self, "_n_js", 0) + 1
++        if self.SHAKE_DIAG and self._n_js % 10 == 0:
++            self._shake_onset_check()
+ 
+     def _spin_once(self):
+         rclpy.spin_once(self._node, timeout_sec=0.1)
+@@ -542,6 +554,7 @@ class ClusterOrangeApproachEnv(gym.Env):
+         stopped processing -- the Gazebo wedge (2026-10-15, v6r seed 0 limped from 00:30 to
+         10:40 with every spawn rejected this way). Any other reply -- accepted, or a genuine
+         rejection such as 'already exists' -- proves Gazebo works and resets the count."""
++        self._journal("spawn")
+         rclpy.spin_until_future_complete(self._node, future, timeout_sec=self.SPAWN_REPLY_S)
+         res = future.result()
+         if res is None:
+@@ -567,6 +580,144 @@ class ClusterOrangeApproachEnv(gym.Env):
+     EXEC_START_REJECT_S = 0.75
+     CONTROL_FAILED = -4
+ 
++    # ── R122 SAFETY NET (user 2026-11-29 "Yes, add it"; ledger R121 / R122): the SIMULATED arm sometimes
++    # oscillates while it should hold still (a simulator artefact: up to 17.9 rad/s, 3-17 s episodes;
++    # suspected trigger Gazebo spawn / delete), and then MoveIt rejects the start ("start point deviates
++    # more than 0.01") or finds the start in collision. Before every plan / execution the arm must be
++    # STILL: if the latest SETTLE_WIN_S of joint states moved less than SETTLE_V * SETTLE_WIN_S on every
++    # joint it goes at once (no fixed wait); else wait up to SETTLE_MAX_S, re-send a hold at the recent
++    # median position, wait again. WALL TIME ONLY: nothing is added to the modelled time (a real UR5e
++    # does not shake). Counters settle_checks / settle_waits / settle_wait_ms / settle_rehold /
++    # settle_failed (spawn stats, per run).
++    SETTLE_NET = True
++    SETTLE_V = 0.01            # rad/s
++    SETTLE_WIN_S = 0.1
++    SETTLE_MAX_S = 3.0
++
++    # ── R124 DIAGNOSTIC (user 2026-11-29: "can we add a diagnostic ... to try and find out what it is"): catch the
++    # ONSET of the oscillation and record what the simulation was sent just before. A journal of every command to the
++    # simulator (MoveIt goals and results, executed trajectories, hold / reset commands, spawns, deletes, planning-scene
++    # updates) is kept; while the arm should be HOLDING (no motion running, >= SHAKE_IDLE_S after the last one ended),
++    # the joint-state callback checks the last 0.1 s; motion above SHAKE_PTP on any joint = an onset -> one JSON line
++    # in <results>/shake_onsets.jsonl: the journal of the last SHAKE_JOURNAL_S, per-joint motion over 0.1 s / 1 s, the
++    # pose, the time since the last motion ended, the process. Recording only: behaviour and modelled time unchanged.
++    SHAKE_DIAG = True
++    SHAKE_IDLE_S = 0.5
++    SHAKE_PTP = 0.005          # rad within 0.1 s (~0.05 rad/s): clearly moving
++    SHAKE_JOURNAL_S = 10.0
++    SHAKE_COOLDOWN_S = 5.0
++
++    def _journal(self, kind, **detail):
++        j = getattr(self, "_jrnl", None)
++        if j is None:
++            from collections import deque
++            j = self._jrnl = deque(maxlen=400)
++        j.append((time.time(), str(kind), {k: (v if isinstance(v, (int, float, str, bool, type(None))) else str(v))
++                                            for k, v in detail.items()}))
++
++    def _motion(self, busy):
++        """Mark a commanded motion as running (busy True) or ended (busy False) for the onset detector."""
++        self._moving = bool(busy)
++        if not busy:
++            self._last_motion_end = time.time()
++
++    def _shake_onset_check(self):
++        h = self._jhist
++        if getattr(self, "_moving", False) or len(h) < 20:
++            return
++        t_now = h[-1][0]
++        if t_now - getattr(self, "_last_motion_end", 0.0) < self.SHAKE_IDLE_S:
++            return
++        if t_now - getattr(self, "_last_onset", -1e9) < self.SHAKE_COOLDOWN_S:
++            return
++        Q = np.asarray([q for t, q in h if t >= t_now - 0.1], dtype=float)
++        if len(Q) < 2:
++            return
++        ptp = Q.max(0) - Q.min(0)
++        if not np.max(ptp) > self.SHAKE_PTP:
++            return
++        self._last_onset = t_now
++        Q1 = np.asarray([q for t, q in h if t >= t_now - 1.0], dtype=float)
++        jr = [dict(dt=round(t - t_now, 3), kind=k, **d) for t, k, d in list(getattr(self, "_jrnl", []) or [])
++              if t >= t_now - self.SHAKE_JOURNAL_S]
++        rec = dict(t=round(t_now, 3), pid=os.getpid(), argv=" ".join(sys.argv[1:])[:300],
++                   topology=getattr(self, "TOPOLOGY", None), target=getattr(self, "target_idx", None),
++                   since_motion_end=round(t_now - getattr(self, "_last_motion_end", 0.0), 3),
++                   ptp_100ms=[round(float(x), 4) for x in ptp], ptp_1s=[round(float(x), 4) for x in (Q1.max(0) - Q1.min(0))],
++                   q=[round(float(x), 4) for x in Q[-1]], journal=jr)
++        stat = getattr(self, "_spawn_stat", None)
++        if stat:
++            stat("shake_onsets")
++        try:
++            from orange_rl import paths as _paths
++            with open(os.path.join(_paths.results_root(), "shake_onsets.jsonl"), "a") as fh:
++                fh.write(json.dumps(rec) + "\n")
++        except Exception:
++            pass
++
++    def _arm_still(self):
++        """True if the joint-state history of the last SETTLE_WIN_S shows less than SETTLE_V motion."""
++        h = getattr(self, "_jhist", None)
++        if not h:
++            return True                                # no history (offline / no stream): do not block
++        t_now = h[-1][0]
++        rec = [q for t, q in h if t >= t_now - self.SETTLE_WIN_S]
++        if len(rec) < 2 or (t_now - min(t for t, _ in h if t >= t_now - self.SETTLE_WIN_S)) < 0.5 * self.SETTLE_WIN_S:
++            return True                                # too few samples to judge
++        Q = np.asarray(rec, dtype=float)
++        return bool(np.max(Q.max(0) - Q.min(0)) < self.SETTLE_V * self.SETTLE_WIN_S)
++
++    def _hold_here(self):
++        """Re-send a hold at the median of the recent joint states (the controller's reference while
++        it oscillates around it), 0.5 s."""
++        h = getattr(self, "_jhist", None)
++        if not h:
++            return
++        Q = np.asarray([q for _, q in list(h)[-200:]], dtype=float)
++        msg = JointTrajectory()
++        msg.joint_names = list(self.JOINT_NAMES)
++        pt = JointTrajectoryPoint()
++        pt.positions = [float(v) for v in np.median(Q, axis=0)]
++        pt.time_from_start = Duration(sec=0, nanosec=500_000_000)
++        msg.points.append(pt)
++        self._journal("rehold")
++        self._joint_traj_pub.publish(msg)
++
++    def _ensure_still(self):
++        """The R122 safety net (see above). Returns the wall seconds waited."""
++        if not self.SETTLE_NET or not getattr(self, "_jhist", None):
++            return 0.0                                 # no joint-state stream (offline stubs): nothing to wait for
++        stat = getattr(self, "_spawn_stat", None)
++        from rclpy.node import Node
++        if isinstance(getattr(self, "_node", None), Node):
++            rclpy.spin_once(self._node, timeout_sec=0.0)
++        if stat:
++            stat("settle_checks")
++        if self._arm_still():
++            return 0.0
++        if stat:
++            stat("settle_waits")
++        t0 = time.time()
++        for rehold in (False, True):
++            if rehold:
++                if stat:
++                    stat("settle_rehold")
++                self._hold_here()
++            t_end = time.time() + self.SETTLE_MAX_S
++            while time.time() < t_end:
++                rclpy.spin_once(self._node, timeout_sec=0.02)
++                if self._arm_still():
++                    w = time.time() - t0
++                    if stat:
++                        stat("settle_wait_ms", int(round(1000 * w)))
++                    return w
++        w = time.time() - t0
++        if stat:
++            stat("settle_failed")
++            stat("settle_wait_ms", int(round(1000 * w)))
++        self._log_start_state("arm not still after the settle wait and a re-hold (R122)")
++        return w
++
+     def _settle(self, seconds):
+         t_end = time.time() + seconds
+         while time.time() < t_end:
+@@ -586,17 +737,28 @@ class ClusterOrangeApproachEnv(gym.Env):
+         result in time (as before). Start-state rejections are retried (see above)."""
+         retries = 0
+         while True:
++            self._ensure_still()                       # R122 safety net (wall time only)
+             t0 = time.time()
++            plan_only = bool(getattr(getattr(goal, "planning_options", None), "plan_only", False))
++            self._journal("movegroup_send", plan_only=plan_only, retry=retries)
++            if not plan_only:
++                self._motion(True)
+             future = self._move_client.send_goal_async(goal)
+             rclpy.spin_until_future_complete(self._node, future, timeout_sec=send_timeout)
+             gh = future.result()
+             if gh is None or not gh.accepted:
++                self._motion(False)
++                self._journal("movegroup_result", code=None, note="not accepted")
+                 return None, retries
+             rf = gh.get_result_async()
+             rclpy.spin_until_future_complete(self._node, rf, timeout_sec=result_timeout)
+             if rf.result() is None:
++                self._motion(False)
++                self._journal("movegroup_result", code=None, note="no result in time")
+                 return None, retries
+             result = rf.result().result
++            self._motion(False)
++            self._journal("movegroup_result", code=int(result.error_code.val), wall_s=round(time.time() - t0, 3))
+             after_plan = (time.time() - t0) - float(getattr(result, "planning_time", 0.0) or 0.0)
+             rejected_at_start = (int(result.error_code.val) == self.CONTROL_FAILED
+                                  and after_plan < self.EXEC_START_REJECT_S)
+@@ -614,9 +776,11 @@ class ClusterOrangeApproachEnv(gym.Env):
+                     stat("exec_start_retry_gave_up")
+                 return result, retries
+             retries += 1
+-            self._settle(self.EXEC_SETTLE_S)
++            if not self.SETTLE_NET:
++                self._settle(self.EXEC_SETTLE_S)       # with the net, the next loop pass waits until still
+ 
+     def _delete_entity(self, name):
++        self._journal("delete", name=name)
+         if not self._delete_client.wait_for_service(timeout_sec=3.0):
+             return False
+         req = DeleteEntity.Request()
+@@ -632,6 +796,7 @@ class ClusterOrangeApproachEnv(gym.Env):
+ 
+     # ── Planning scene: ALL remaining oranges + gripper ──────────
+     def _update_planning_scene(self):
++        self._journal("scene_update")
+         time.sleep(0.1)
+         scene = PlanningScene()
+         scene.is_diff = True
+@@ -907,6 +1072,8 @@ class ClusterOrangeApproachEnv(gym.Env):
+             return False, False    # planning failed
+ 
+     def _hard_reset_to_home(self):
++        self._journal("hard_reset_home")
++        self._motion(True)
+         time.sleep(0.3)
+         msg = JointTrajectory()
+         msg.joint_names = list(self.JOINT_NAMES)
+@@ -916,6 +1083,7 @@ class ClusterOrangeApproachEnv(gym.Env):
+         msg.points.append(pt)
+         self._joint_traj_pub.publish(msg)
+         time.sleep(2.3)
++        self._motion(False)
+ 
+     # ── Workspace / masking (unchanged logic) ────────────────────
+     def _is_in_workspace(self, pos):
+diff --git orange_rl/env_revision.py orange_rl/env_revision.py
+index d8a329c..d81ccf1 100644
+--- orange_rl/env_revision.py
++++ orange_rl/env_revision.py
+@@ -19,9 +19,21 @@ History: 6-R46 (65 mm) -> R50 (spacing) -> R56 (clusters) -> R58 (obs 329) -> R5
+    the path is a firm contact; wood is visual-only in Gazebo there) and N12 backed fruit (a fruit with
+    wood behind it, directly or through one neighbour, is a firm contact; PROVISIONAL estimates of
+    2026-11-23); user decisions 2026-11-19 / 11-23, approved 2026-11-27).
++-> R124 (2026-11-29, BOTH conditions; user decisions 2026-11-29): (1) camera: after a FIRM contact the arm stops
++   where the contact becomes firm (the earliest along the path), reverses along its executed path to the
++   attempt's start (time = to the stop + the same back), and only then does the touched object enter the
++   planner's map (R120; before, it entered with the arm against it and every next plan failed); (2) both:
++   the SAFETY NET -- before every plan / execution the simulated arm must be still (it sometimes oscillates
++   while holding, a simulator artefact, R121-R123), wall time only, the time model unchanged; the Cartesian
++   request plans from the actual state. No 6-R119 result was kept (its first run was stopped after 3 trees).
+ """
+-ENV_REVISION = "6-R119"
++ENV_REVISION = "6-R124"
+ # Revisions whose FULL-KNOWLEDGE definition is identical to the current one (R119 changed only the camera
+ # environment; check_hidden_wood_backed proves the full-knowledge modules unchanged). A pose selector
+ # trained under full knowledge in one of these may be used with --ll-revision <rev> (and nothing else).
+-FULL_KNOWLEDGE_SAME_AS = ("6-R88",)
++FULL_KNOWLEDGE_SAME_AS = ()        # R124 changes the full-knowledge simulation too (the safety net)
++# R124 (user 2026-11-29: "Re-evaluate, don't retrain"): revisions whose trained POLICIES (pose selectors and
++# sequencers, all trained under full knowledge) may be EVALUATED in the current revision with
++# --policies-from <rev> -- never trained on or resumed. The fix removed a simulator artefact, not part of
++# the task. Recorded in each evaluation's META (policies_from).
++POLICIES_VALID_FROM = ("6-R88",)
+diff --git orange_rl/run_hier_eval_only.py orange_rl/run_hier_eval_only.py
+index 61e5b1f..c55e7c7 100644
+--- orange_rl/run_hier_eval_only.py
++++ orange_rl/run_hier_eval_only.py
+@@ -97,6 +97,8 @@ from orange_rl.run_hier_experiments import (
+     SELECTION_TREES,
+ )
+ from orange_rl import throughput as TP
++import orange_rl.run_hier_experiments as _rh_mod
++_rh_mod.EVAL_ONLY = True          # R124: --policies-from is allowed here (evaluation), never in the trainer
+ # NOTE: run with --smoke to evaluate the smoke model on 3 episodes per arm (the
+ # imported run_hier_experiments reads --smoke from sys.argv too).
+ 
+@@ -232,8 +234,19 @@ def finished_seeds(prefix):
+     if not os.path.exists(path):
+         return set()
+     import csv
++    from orange_rl.run_hier_experiments import policy_revision_ok
++    out = set()
+     with open(path) as fh:
+-        return {int(r['seed']) for r in csv.DictReader(fh)}
++        for r in csv.DictReader(fh):
++            # R124: a seed trained in ANOTHER recorded revision is evaluated only under --policies-from (refused
++            # otherwise); a row with no revision recorded behaves as before this check (warned)
++            rev = r.get('env_revision') or None
++            if rev is None:
++                print(f'[env revision] {prefix} seed {r["seed"]}: no revision recorded in results_{prefix}.csv')
++            else:
++                policy_revision_ok(rev, f'{prefix} seed {r["seed"]}')
++            out.add(int(r['seed']))
++    return out
+ # EVAL_VERSION 2 (2026-10-18, results ledger R20): start-state rejections are retried in the
+ # env, so results before and after are not comparable. v2 results go to their own files; the
+ # v1 files (eval_baselines_partial*.json, eval_curves*.json) stay untouched on disk.
+@@ -284,6 +297,8 @@ if TEST_TREES:   # only on the test trees: validation records (written without t
+     META['trees'] = 'test'
+ if SELECTION_TREES:   # only on the selection trees: validation and test records stay valid
+     META['trees'] = 'selection'
++if '--policies-from' in sys.argv:   # R124: policies trained in an earlier revision, EVALUATED here
++    META['policies_from'] = sys.argv[sys.argv.index('--policies-from') + 1]
+ if '--ll-revision' in sys.argv:   # 6-R119: a full-knowledge selector from an identical full-knowledge revision
+     META['low_level_revision'] = sys.argv[sys.argv.index('--ll-revision') + 1]
+ if POSE_RULE != 'learned':   # only for a heuristic pose rule: learned-pose records stay valid
+@@ -532,6 +547,13 @@ def _require_revision(ckpt):
+     import re
+     m = re.match(r'^(.*?)_(?:final_|snap_)?seed(\d+)', os.path.basename(ckpt))
+     stem = os.path.join(os.path.dirname(ckpt), f'{m.group(1)}_seed{m.group(2)}') if m else ckpt
++    # R124 (user 2026-11-29 "Re-evaluate, don't retrain"): a seed of the revision named by --policies-from is
++    # EVALUATED here (policy_revision_ok: evaluation only, listed in env_revision.POLICIES_VALID_FROM)
++    rev = (_prov.read(stem) or {}).get('env_revision')
++    if rev is not None and _prov.mismatch(rev) is not None and _rh_mod.POLICIES_FROM is not None \
++            and rev == _rh_mod.POLICIES_FROM:
++        _rh_mod.policy_revision_ok(rev, f'model {os.path.basename(ckpt)}')
++        return False
+     return _prov.require(stem, f'model {os.path.basename(ckpt)}') is None
+ 
+ 
+diff --git orange_rl/run_hier_experiments.py orange_rl/run_hier_experiments.py
+index 1f00b44..4e12ae2 100644
+--- orange_rl/run_hier_experiments.py
++++ orange_rl/run_hier_experiments.py
+@@ -359,6 +359,29 @@ def load_low_level(path):
+ # env_revision.FULL_KNOWLEDGE_SAME_AS (its full-knowledge definition is the current one) and the selector
+ # was trained under FULL knowledge (no perception / hidden input in its meta). Recorded in the META.
+ LL_REVISION = sys.argv[sys.argv.index('--ll-revision') + 1] if '--ll-revision' in sys.argv else None
++# --policies-from REV (R124, user 2026-11-29 "Re-evaluate, don't retrain"): EVALUATE policies trained in
++# revision REV (env_revision.POLICIES_VALID_FROM) in the current revision. Evaluation only: EVAL_ONLY is
++# set by run_hier_eval_only.py; the trainer refuses it.
++POLICIES_FROM = sys.argv[sys.argv.index('--policies-from') + 1] if '--policies-from' in sys.argv else None
++EVAL_ONLY = False
++
++
++def policy_revision_ok(rev, what):
++    """True if `rev` (a policy's training revision) may be EVALUATED here under --policies-from; False if it
++    is the current revision; SystemExit if refused."""
++    from orange_rl import env_revision as _er
++    if rev == _er.ENV_REVISION:
++        return False
++    if POLICIES_FROM is None or rev != POLICIES_FROM:
++        raise SystemExit(f'[env revision] {what}: made in {rev}, current {_er.ENV_REVISION}'
++                         f'{"" if POLICIES_FROM is None else f"; --policies-from is {POLICIES_FROM}"}')
++    if POLICIES_FROM not in getattr(_er, 'POLICIES_VALID_FROM', ()):
++        raise SystemExit(f'[--policies-from] {POLICIES_FROM} is not in env_revision.POLICIES_VALID_FROM')
++    if not EVAL_ONLY:
++        raise SystemExit('[--policies-from] is for EVALUATION only (run_hier_eval_only.py), never training or resuming')
++    print(f'[--policies-from] {what} from {rev} EVALUATED in {_er.ENV_REVISION} (env_revision.POLICIES_VALID_FROM)',
++          flush=True)
++    return True
+ 
+ 
+ def _ll_revision_ok(meta):
+@@ -387,9 +410,13 @@ def make_env(seed, ll_model, perception=None):
+         Env = ClusterFullTreeHierEnv
+     meta = low_level_meta()                  # R54: run the pose selector as it was trained
+     from orange_rl import provenance         # R59: trained in THIS env definition -- checked
+-    if not _ll_revision_ok(meta):
+-        provenance.require(meta.get('env_revision'), f'pose selector {os.path.basename(LOW_LEVEL_CKPT)}',
+-                           is_revision=True)     # before anything (ROS, Gazebo) is set up
++    _what = f'pose selector {os.path.basename(LOW_LEVEL_CKPT)}'
++    if POLICIES_FROM is not None and meta.get('env_revision') == POLICIES_FROM:
++        if meta.get('perception') or meta.get('hidden_input'):
++            raise SystemExit('[--policies-from] only pose selectors trained under FULL knowledge')
++        policy_revision_ok(meta.get('env_revision'), _what)
++    elif not _ll_revision_ok(meta):
++        provenance.require(meta.get('env_revision'), _what, is_revision=True)   # before ROS / Gazebo
+     env = Env(
+         use_ik_mask=True, with_foliage=True,
+         low_level_model=ll_model, reachability=REACHABILITY)

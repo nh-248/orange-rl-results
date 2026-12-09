@@ -1,0 +1,2 @@
+occlusion_lambda,n_seeds,clearance_mean,clearance_std,reachable_clearance_mean,reachable_clearance_std,fully_cleared_mean,ep_len_mean,skips_per_episode_mean,collisions_per_episode_mean
+0.0,3,0.6546296296296297,0.017728144686417906,0.6738888888888889,0.01976716319406351,0.3666666666666667,6.555555555555556,1.2444444444444445,0.0

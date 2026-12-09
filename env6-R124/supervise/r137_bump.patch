@@ -1,0 +1,181 @@
+diff --git a/offline_checks/check_catch_net.py b/offline_checks/check_catch_net.py
+index 870f7a0..90b1273 100644
+--- a/offline_checks/check_catch_net.py
++++ b/offline_checks/check_catch_net.py
+@@ -16,7 +16,7 @@ def show(msg, cond):
+ e = object.__new__(C)
+ (c, s) = e.catch_net_box()
+ top = C.CATCH_NET_TOP + C.CATCH_NET_MARGIN
+-show(f"revision {ENV_REVISION} (net R79, release + stepped net R85, gripper-aware validity R88; R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R119", "6-R121", "6-R124"))
++show(f"revision {ENV_REVISION} (net R79, release + stepped net R85, gripper-aware validity R88; R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R119", "6-R121", "6-R124", "6-R137"))
+ show(f"net on by default; real top {C.CATCH_NET_TOP} m + margin {C.CATCH_NET_MARGIN} m -> MoveIt box from z 0 to {top:.2f} m",
+      C.CATCH_NET and np.isclose(c[2] - s[2] / 2, 0.0) and np.isclose(c[2] + s[2] / 2, 0.25))
+ show(f"footprint x {C.CATCH_NET_X}, y {C.CATCH_NET_Y}: in front of the robot base (column radius {C.ROBOT_COLUMN_RADIUS} m)",
+diff --git a/offline_checks/check_contact_reverse.py b/offline_checks/check_contact_reverse.py
+index 8cdb6b1..2118f0a 100644
+--- a/offline_checks/check_contact_reverse.py
++++ b/offline_checks/check_contact_reverse.py
+@@ -238,7 +238,8 @@ show("offline (stub node): the time rule applies, nothing is moved",
+ show("on by default", PEnv.REVERSE_AFTER_CONTACT is True)
+ from orange_rl.env_revision import ENV_REVISION, FULL_KNOWLEDGE_SAME_AS, POLICIES_VALID_FROM
+ show(f"revision {ENV_REVISION}; full-knowledge-identical {FULL_KNOWLEDGE_SAME_AS}; policies evaluable from {POLICIES_VALID_FROM}",
+-     ENV_REVISION == "6-R124" and FULL_KNOWLEDGE_SAME_AS == () and POLICIES_VALID_FROM == ("6-R88",))
++     ((ENV_REVISION == "6-R124" and FULL_KNOWLEDGE_SAME_AS == ()) or (ENV_REVISION == "6-R137" and FULL_KNOWLEDGE_SAME_AS == ("6-R124",)))
++     and POLICIES_VALID_FROM == ("6-R88",))
+ 
+ print("\nALL CHECKS PASSED" if ok_all else "\nSOME CHECKS FAILED")
+ sys.exit(0 if ok_all else 1)
+diff --git a/offline_checks/check_hidden_wood_backed.py b/offline_checks/check_hidden_wood_backed.py
+index 2c38e69..5cdc852 100644
+--- a/offline_checks/check_hidden_wood_backed.py
++++ b/offline_checks/check_hidden_wood_backed.py
+@@ -588,7 +588,7 @@ show("... and not counted without the held fruit (approach geometry: the box end
+      m._wood_hits(STAND).max() <= 0)
+ 
+ # ───────────── F. revision + provenance ─────────────
+-show(f"ENV_REVISION is 6-R119 or later (6-R121, R120; bumped from 6-R88): {ENV_REVISION}", ENV_REVISION in ("6-R119", "6-R121", "6-R124")
++show(f"ENV_REVISION is 6-R119 or later (6-R121, R120; bumped from 6-R88): {ENV_REVISION}", ENV_REVISION in ("6-R119", "6-R121", "6-R124", "6-R137")
+      and 'ENV_REVISION = "6-R88"' in (git_show(REF, 'orange_rl/env_revision.py') or ''))
+ argv = sys.argv[:]
+ sys.argv = [a for a in sys.argv if a != '--cross-version']
+diff --git a/offline_checks/check_no_carry_down.py b/offline_checks/check_no_carry_down.py
+index f50b5aa..a0941ee 100644
+--- a/offline_checks/check_no_carry_down.py
++++ b/offline_checks/check_no_carry_down.py
+@@ -56,7 +56,7 @@ def env(fruit_xyz, carry_down=None):
+     return e
+ 
+ 
+-show(f"revision {ENV_REVISION}: the switch is off by default, no bump of its own (6-R88; 6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119", "6-R121", "6-R124"))
++show(f"revision {ENV_REVISION}: the switch is off by default, no bump of its own (6-R88; 6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119", "6-R121", "6-R124", "6-R137"))
+ show("CARRY_DOWN defaults to True (the R85 rule)", E.CARRY_DOWN is True)
+ 
+ z = E.CATCH_NET_TOP + E.ORANGE_RADIUS + 0.45
+diff --git a/offline_checks/check_policies_from.py b/offline_checks/check_policies_from.py
+index 935e294..3f18ad7 100644
+--- a/offline_checks/check_policies_from.py
++++ b/offline_checks/check_policies_from.py
+@@ -34,7 +34,8 @@ def refused(rev, flag, eval_only):
+ 
+ 
+ show(f"revision {er.ENV_REVISION}; POLICIES_VALID_FROM {er.POLICIES_VALID_FROM}; FULL_KNOWLEDGE_SAME_AS {er.FULL_KNOWLEDGE_SAME_AS}",
+-     er.ENV_REVISION == "6-R124" and er.POLICIES_VALID_FROM == ("6-R88",) and er.FULL_KNOWLEDGE_SAME_AS == ())
++     er.POLICIES_VALID_FROM == ("6-R88",) and ((er.ENV_REVISION == "6-R124" and er.FULL_KNOWLEDGE_SAME_AS == ())
++     or (er.ENV_REVISION == "6-R137" and er.FULL_KNOWLEDGE_SAME_AS == ("6-R124",))))
+ show("evaluation + --policies-from 6-R88 + a 6-R88 policy -> accepted", refused("6-R88", "6-R88", True) == ('ok', True))
+ show("the current revision needs nothing (returns False = not a cross-revision policy)",
+      refused(er.ENV_REVISION, None, True) == ('ok', False) and refused(er.ENV_REVISION, None, False) == ('ok', False))
+diff --git a/offline_checks/check_release_direct.py b/offline_checks/check_release_direct.py
+index 1b305c6..ec542ce 100644
+--- a/offline_checks/check_release_direct.py
++++ b/offline_checks/check_release_direct.py
+@@ -54,7 +54,7 @@ def env(fruit_xyz, valid=lambda dz: True, carry_ok=True, topology="direct"):
+     return e
+ 
+ 
+-show(f"revision {ENV_REVISION} (R85 release; then 6-R88; current 6-R119 = N11 + N12, camera only); MAX_DROP 0.30 m", ENV_REVISION in ("6-R85", "6-R88", "6-R119", "6-R121", "6-R124") and E.MAX_DROP == 0.30)
++show(f"revision {ENV_REVISION} (R85 release; then 6-R88; current 6-R119 = N11 + N12, camera only); MAX_DROP 0.30 m", ENV_REVISION in ("6-R85", "6-R88", "6-R119", "6-R121", "6-R124", "6-R137") and E.MAX_DROP == 0.30)
+ 
+ # held fruit geometry
+ e = env([0.0, 0.6, 0.70])
+diff --git a/offline_checks/check_step_away_bump.py b/offline_checks/check_step_away_bump.py
+new file mode 100644
+index 0000000..43abd06
+--- /dev/null
++++ b/offline_checks/check_step_away_bump.py
+@@ -0,0 +1,55 @@
++#!/usr/bin/env python3
++"""check_step_away_bump.py -- revision 6-R137 (user decision 2026-12-03, R135: the step away from a mapped fruit,
++camera environment only). Checks the revision stamp and that the FULL-KNOWLEDGE definition is identical to 6-R124,
++which is what FULL_KNOWLEDGE_SAME_AS = ("6-R124",) claims:
++  1. ENV_REVISION 6-R137, FULL_KNOWLEDGE_SAME_AS ("6-R124",), POLICIES_VALID_FROM ("6-R88",);
++  2. every full-knowledge module (and the shared vision / pose modules) is byte-identical to the commit that
++     introduced 6-R124 (found by git, the OLDEST commit adding 'ENV_REVISION = "6-R124"');
++  3. the camera module changed, and its STEP_AWAY switch is on; the full-knowledge env classes have no STEP_AWAY.
++(A later change to a full-knowledge module must bump the revision AND update FULL_KNOWLEDGE_SAME_AS; this check
++then fails on purpose.)"""
++import os
++import subprocess
++import sys
++
++REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, REPO)
++ok_all = True
++
++
++def show(msg, cond):
++    global ok_all
++    print(f"{'PASS' if cond else 'FAIL'}  {msg}")
++    ok_all &= bool(cond)
++
++
++def git(*a):
++    r = subprocess.run(['git', '-C', REPO, *a], capture_output=True, text=True)
++    return r.stdout if r.returncode == 0 else None
++
++
++from orange_rl import env_revision as er
++show(f"ENV_REVISION {er.ENV_REVISION}, FULL_KNOWLEDGE_SAME_AS {er.FULL_KNOWLEDGE_SAME_AS}, POLICIES_VALID_FROM {er.POLICIES_VALID_FROM}",
++     er.ENV_REVISION == "6-R137" and er.FULL_KNOWLEDGE_SAME_AS == ("6-R124",) and er.POLICIES_VALID_FROM == ("6-R88",))
++log = git('log', '--reverse', '--format=%H', '-S', 'ENV_REVISION = "6-R124"', '--', 'orange_rl/env_revision.py')
++h124 = (log or '').split()[0] if (log or '').split() else None
++show(f"the 6-R124 commit found by git: {h124}", h124 is not None)
++FK = ['cluster_orange_approach_env.py', 'cluster_foliage_env.py', 'cluster_full_tree_env.py',
++      'cluster_full_tree_seqbias_env.py', 'cluster_full_tree_hier_env.py', 'vision_model.py', 'pose_rules.py',
++      'gripper_model.py']
++same = []
++for f in FK:
++    old = git('show', f'{h124}:orange_rl/{f}') if h124 else None
++    new = open(os.path.join(REPO, 'orange_rl', f)).read()
++    same.append(old is not None and old == new)
++show(f"full-knowledge and shared modules byte-identical to 6-R124 ({', '.join(FK)})", all(same))
++oldp = git('show', f'{h124}:orange_rl/cluster_full_tree_perception_env.py') if h124 else None
++newp = open(os.path.join(REPO, 'orange_rl', 'cluster_full_tree_perception_env.py')).read()
++show("the camera module changed (the step away)", oldp is not None and oldp != newp and "def _step_away(" in newp)
++from orange_rl.cluster_full_tree_perception_env import ClusterFullTreePerceptionEnv as P
++from orange_rl.cluster_full_tree_hier_env import ClusterFullTreeHierEnv as Hh
++show(f"STEP_AWAY on in the camera env ({P.STEP_AWAY}; dists {P.STEP_AWAY_DISTS} m, joint guard {P.STEP_AWAY_MAX_JOINT} rad, PROVISIONAL)",
++     P.STEP_AWAY is True and tuple(P.STEP_AWAY_DISTS) == (0.02, 0.04, 0.06) and P.STEP_AWAY_MAX_JOINT == 0.35)
++show("the full-knowledge env has no step away", not hasattr(Hh, "STEP_AWAY") and not hasattr(Hh, "_step_away"))
++print("\nALL CHECKS PASSED" if ok_all else "\nSOME CHECKS FAILED")
++sys.exit(0 if ok_all else 1)
+diff --git a/offline_checks/check_validity_gripper.py b/offline_checks/check_validity_gripper.py
+index b0fc8fc..dbf5889 100644
+--- a/offline_checks/check_validity_gripper.py
++++ b/offline_checks/check_validity_gripper.py
+@@ -38,7 +38,7 @@ e = object.__new__(E)
+ e._state_validity_client = Client()
+ e._node = types.SimpleNamespace(get_logger=lambda: types.SimpleNamespace(warn=lambda m: None, info=lambda m: None))
+ 
+-show(f"revision {ENV_REVISION}: the gripper-aware check from 6-R88 on (6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119", "6-R121", "6-R124"))
++show(f"revision {ENV_REVISION}: the gripper-aware check from 6-R88 on (6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119", "6-R121", "6-R124", "6-R137"))
+ q = [0.2556, -1.3185, 2.5226, -3.9064, 1.3385, -0.1077]
+ e._goal_config_valid(q)
+ r = sent[-1]
+diff --git a/orange_rl/env_revision.py b/orange_rl/env_revision.py
+index d81ccf1..b8f325c 100644
+--- a/orange_rl/env_revision.py
++++ b/orange_rl/env_revision.py
+@@ -26,12 +26,20 @@ History: 6-R46 (65 mm) -> R50 (spacing) -> R56 (clusters) -> R58 (obs 329) -> R5
+    the SAFETY NET -- before every plan / execution the simulated arm must be still (it sometimes oscillates
+    while holding, a simulator artefact, R121-R123), wall time only, the time model unchanged; the Cartesian
+    request plans from the actual state. No 6-R119 result was kept (its first run was stopped after 3 trees).
++-> R137 (2026-12-03, CAMERA environment only; the full-knowledge code path is unchanged: user decision 2026-12-03,
++   R135): the STEP AWAY -- after every change of the planner's fruit map (a touch, a look, the first look), if MoveIt
++   finds the arm's current state in collision with MAPPED FRUIT, tool0 steps straight away from them (only those
++   fruit exempt along the step, the end fully valid, wood never exempt, time charged). Before, a fruit mapped
++   against the arm (after a touch in the canopy, tree 9006; or a camera estimate + FRUIT_MARGIN, tree 9054) made
++   every plan fail for the rest of the tree. PROVISIONAL constants: STEP_AWAY_DISTS (0.02, 0.04, 0.06) m,
++   STEP_AWAY_MAX_JOINT 0.35 rad. The tree generator is unchanged (its home / park check already uses the true
++   fruit). Camera results of 6-R124 (R134-R136) stay 6-R124; the camera pose runs are re-run in 6-R137.
+ """
+-ENV_REVISION = "6-R124"
++ENV_REVISION = "6-R137"
+ # Revisions whose FULL-KNOWLEDGE definition is identical to the current one (R119 changed only the camera
+ # environment; check_hidden_wood_backed proves the full-knowledge modules unchanged). A pose selector
+ # trained under full knowledge in one of these may be used with --ll-revision <rev> (and nothing else).
+-FULL_KNOWLEDGE_SAME_AS = ()        # R124 changes the full-knowledge simulation too (the safety net)
++FULL_KNOWLEDGE_SAME_AS = ("6-R124",)   # R137 changes the camera environment only (check_step_away_bump)
+ # R124 (user 2026-11-29: "Re-evaluate, don't retrain"): revisions whose trained POLICIES (pose selectors and
+ # sequencers, all trained under full knowledge) may be EVALUATED in the current revision with
+ # --policies-from <rev> -- never trained on or resumed. The fix removed a simulator artefact, not part of

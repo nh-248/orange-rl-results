@@ -1,0 +1,4 @@
+2026-11-30 12:50:50 waiting for chain_fk_r124 done + handoff/fk_d_s1.ok (pid 2229170)
+2026-12-01 09:53:54 START confirm_end_b_s0
+2026-12-01 12:05:56 END confirm_end_b_s0: supervise exit code 0
+2026-12-01 12:05:56 chain_confirm_r124 done (log the reading first; the camera block waits for its own decision)

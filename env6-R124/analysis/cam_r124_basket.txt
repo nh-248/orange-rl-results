@@ -1,0 +1,35 @@
+== [camera] [basket] 6-R124, 60 trees 9000-9059, low level lowlevel_v4_lambda0.0_seed0_selected, policies_from 6-R88, contact rule severity
+(1) rule - nearest-first, fruit/h at tau 30 s, paired over trees
+rule      fruit/h picks/tree  rule - nearest (95%)
+nearest     139.8       3.90  
+quickest    135.2       3.77    -4.6 ( -10.7 to   +1.2)
+easiest     141.0       3.87    +1.2 (  -6.0 to   +8.3)
+lam0.5      138.6       3.70    -1.1 (  -7.9 to   +5.6)
+lam1.0      144.2       3.78    +4.4 (  -1.7 to  +10.3)
+keystone    139.7       3.75    -0.1 (  -7.1 to   +6.8)
+random      139.9       3.77    +0.1 (  -6.9 to   +6.6)
+best deterministic rule: lam1.0 144.2
+(2) the camera cost in 6-R124: [camera] - [full knowledge], same rule, trees 9000-9029 (fk_*_s0 records)
+  nearest   camera  142.0  full knowledge  167.4  difference  -25.4 ( -39.1 to  -12.1)  (-15%); picks/tree 4.10 vs 5.10
+  quickest  camera  132.8  full knowledge  164.8  difference  -32.0 ( -46.1 to  -18.4)  (-19%); picks/tree 3.80 vs 5.13
+  easiest   camera  144.0  full knowledge  164.3  difference  -20.2 ( -32.3 to   -9.9)  (-12%); picks/tree 4.07 vs 5.07
+  lam0.5    camera  138.0  full knowledge  169.7  difference  -31.6 ( -47.5 to  -16.3)  (-19%); picks/tree 3.83 vs 5.17
+  lam1.0    camera  144.8  full knowledge  169.1  difference  -24.3 ( -38.7 to  -11.2)  (-14%); picks/tree 3.83 vs 5.17
+  keystone  camera  138.5  full knowledge  168.8  difference  -30.3 ( -42.1 to  -18.4)  (-18%); picks/tree 4.07 vs 5.23
+  random    camera  143.4  full knowledge  163.6  difference  -20.2 ( -34.0 to   -7.6)  (-12%); picks/tree 3.83 vs 5.33
+(3) contacts per arm, sums over the trees (PROVISIONAL thresholds): firm fruit contacts (outcome), wood contacts, brushes, brushes per pick, fruit brushed / then picked; reverse-out stops (ok), mean charged s per stop; detected share of reachable fruit
+  nearest   picks  234 | firm  16  wood  79  brushes  153 (0.65/pick)  brushed fruit  83 then picked  21 | stops  70 (ok 70) {'wood': 47, 'fruit': 22, 'envelope': 1} mean charged 3.39 s | plan_fail  47 dropped  7 | detected 70% of reachable
+  quickest  picks  226 | firm  22  wood  93  brushes  166 (0.73/pick)  brushed fruit  96 then picked  24 | stops  92 (ok 92) {'wood': 61, 'fruit': 23, 'detected': 4, 'envelope': 4} mean charged 3.05 s | plan_fail  63 dropped  5 | detected 69% of reachable
+  easiest   picks  232 | firm  20  wood  74  brushes  159 (0.69/pick)  brushed fruit  82 then picked  24 | stops  62 (ok 62) {'wood': 36, 'envelope': 8, 'fruit': 18} mean charged 3.83 s | plan_fail  44 dropped 10 | detected 69% of reachable
+  lam0.5    picks  222 | firm  25  wood  75  brushes  162 (0.73/pick)  brushed fruit  87 then picked  24 | stops  81 (ok 81) {'wood': 40, 'fruit': 18, 'detected': 17, 'envelope': 6} mean charged 3.04 s | plan_fail  48 dropped  6 | detected 69% of reachable
+  lam1.0    picks  227 | firm  17  wood  64  brushes  126 (0.56/pick)  brushed fruit  73 then picked  20 | stops  54 (ok 54) {'wood': 27, 'fruit': 21, 'detected': 1, 'envelope': 5} mean charged 3.49 s | plan_fail  45 dropped  4 | detected 71% of reachable
+  keystone  picks  225 | firm  27  wood  69  brushes  186 (0.83/pick)  brushed fruit  92 then picked  16 | stops  65 (ok 65) {'wood': 34, 'fruit': 20, 'envelope': 7, 'detected': 4} mean charged 3.53 s | plan_fail  41 dropped 10 | detected 70% of reachable
+  random    picks  226 | firm  16  wood  66  brushes  167 (0.74/pick)  brushed fruit  82 then picked  23 | stops  60 (ok 60) {'wood': 41, 'fruit': 14, 'envelope': 5} mean charged 3.64 s | plan_fail  62 dropped  6 | detected 69% of reachable
+(4) health per arm, sums: start-state failures (plan_fail_instant + exec_start_retry_gave_up), settle waits / wait s / re-holds / failed, retreats failed, onsets
+  nearest   start-state   4 | settle  217   10.5 s   0  0 | retreat failed   5 | onsets   0
+  quickest  start-state   6 | settle  213   10.8 s   0  0 | retreat failed   8 | onsets   0
+  easiest   start-state  11 | settle  215   10.4 s   0  0 | retreat failed   6 | onsets   0
+  lam0.5    start-state   2 | settle  210   10.4 s   0  0 | retreat failed  12 | onsets   0
+  lam1.0    start-state   9 | settle  209   10.5 s   0  0 | retreat failed   9 | onsets   0
+  keystone  start-state   7 | settle  205   10.3 s   0  0 | retreat failed  10 | onsets   0
+  random    start-state   7 | settle  207   10.2 s   0  0 | retreat failed   8 | onsets   0

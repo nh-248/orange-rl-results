@@ -1,0 +1,19 @@
+== c1_rules_d [camera] [direct] 6-R137; file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_poseshortest_llv4d_ft_contact/eval_curves_v6_perception_touch_direct_poseshortest_llv4d_ft_contact.json
+   meta: low level lowlevel_v4d_ft_lambda0.0_seed0_selected, pose rule shortest, policies_from 6-R88
+   nearest   fruit/h  163.2  picks/tree 3.93
+             ended-by-contact 17  wood 55  brushes 91  stops 63 (reversed ok 63)  plan_fail 39 | instant plan failures 9  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+   quickest  fruit/h  157.0  picks/tree 3.87
+             ended-by-contact 23  wood 75  brushes 129  stops 89 (reversed ok 89)  plan_fail 40 | instant plan failures 11  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   easiest   fruit/h  152.6  picks/tree 3.92
+             ended-by-contact 19  wood 79  brushes 132  stops 91 (reversed ok 91)  plan_fail 48 | instant plan failures 16  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   lam0.5    fruit/h  166.6  picks/tree 4.08
+             ended-by-contact 15  wood 58  brushes 110  stops 70 (reversed ok 70)  plan_fail 39 | instant plan failures 8  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   lam1.0    fruit/h  168.7  picks/tree 3.95
+             ended-by-contact 17  wood 44  brushes 104  stops 55 (reversed ok 55)  plan_fail 30 | instant plan failures 8  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   keystone  fruit/h  163.7  picks/tree 3.95
+             ended-by-contact 18  wood 55  brushes 104  stops 71 (reversed ok 71)  plan_fail 42 | instant plan failures 12  settle failed 0  fallbacks 0  zero-pick trees 3  onsets 0
+   random    fruit/h  166.0  picks/tree 4.12
+             ended-by-contact 13  wood 56  brushes 123  stops 66 (reversed ok 66)  plan_fail 42 | instant plan failures 14  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+   tsp       fruit/h  157.2  picks/tree 3.63
+             ended-by-contact 22  wood 59  brushes 115  stops 68 (reversed ok 68)  plan_fail 43 | instant plan failures 7  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+HEALTH LIMITS: PASS

@@ -1,0 +1,14 @@
+== cycle lead under the camera vs full knowledge (fruit to fruit - basket)
+  nearest   lead camera  +10.5  full knowledge  +35.6  change  -25.1 (-39.7 to -10.5)
+  quickest  lead camera  +30.6  full knowledge  +32.5  change   -1.9 (-23.7 to +19.9)
+  easiest   lead camera  +18.9  full knowledge  +34.2  change  -15.3 (-33.3 to +3.7)
+  lam0.5    lead camera  +13.6  full knowledge  +35.1  change  -21.5 (-37.7 to -4.3)
+  lam1.0    lead camera  +19.6  full knowledge  +32.2  change  -12.6 (-24.8 to +0.9)
+  keystone  lead camera  +19.6  full knowledge  +36.6  change  -17.0 (-33.4 to -0.3)
+  random    lead camera   +3.3  full knowledge  +20.2  change  -16.8 (-34.9 to +6.1)
+  best vs best: camera quickest-lam0.5 +18.9; full knowledge tsp-lam1.0 +33.2; change -14.3 (-31.8 to +3.1)
+  camera cost [direct] best quickest 160.2 - best tsp 203.2: -43.0 (-63.2 to -24.2)  (-21%)
+  camera cost [basket] best lam0.5 141.3 - best lam1.0 170.0: -28.7 (-40.9 to -18.3)  (-17%)
+== descriptive pooled effect over the six deterministic rules (NOT a pre-set test)
+  V1h - V1 [basket]          mean of six +5.8 (+1.6 to +9.2);  tree time per pick change -0.76 s
+  S1 - V2 re-run [direct]    mean of six +0.8 (-3.3 to +4.6);  tree time per pick change -0.10 s

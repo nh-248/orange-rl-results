@@ -1,0 +1,14 @@
+onsets: 798; runs: [('--direct --low-level /home/eue/agri_ws/experiment_results/en', 460), ('--models hier_v9if --seeds 0 --snapshots --snapshot-steps 30', 261), ('--models hier_v9if --seeds 1 --snapshots --snapshot-steps 40', 77)]
+phase:
+  tree reset (wood deleted within 10 s)     327 (41%)
+  after a motion only                       216 (27%)
+  fruit deleted within 3 s (pick)           198 (25%)
+  no command in the last 10 s                29 (4%)
+  spawn within 10 s (no wood delete)         28 (4%)
+arm at HOME (all joints within 0.1 rad): 388 (49%)
+last command before the onset: [('delete', 274), ('spawn', 239), ('rehold', 121), ('scene_update', 78), ('movegroup_result', 55), ('cartesian_exec_end', 28), ('joint_path_exec_end', 3)]
+time from the last command to the onset: median 0.02 s, 90% < 2.80 s
+time since the last motion ended: median 17.0 s
+joint moving most: [('shoulder_pan', 338), ('elbow', 161), ('shoulder_lift', 126), ('wrist_2', 75), ('wrist_1', 58), ('wrist_3', 40)]
+peak motion within 0.1 s: median 0.032 rad, max 7.677
+tree-reset onsets: last command [('spawn', 239), ('delete', 88)]

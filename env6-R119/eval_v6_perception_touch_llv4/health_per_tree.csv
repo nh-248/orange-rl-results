@@ -1,0 +1,5 @@
+arm,seed,n_reach,picked,clear_budget,failed_plans,start_rejected,retry_ok,retry_gave_up,deposit_failed,tree_fallback,failed_option_frac,wall_s,counters
+nearest,9000,5,3,0.4,4,0,0,0,0,0,0.4,51.6,"{""episodes"": 1, ""trees"": 1, ""scene_objects_purged"": 31, ""retreat_ok"": 3, ""deposit_ok"": 3, ""plan_fail_code_-2"": 4, ""plan_fail_instant"": 4, ""tree_fallback"": 0}"
+nearest,9001,4,0,0.0,10,0,0,0,0,0,1.0,34.4,"{""episodes"": 1, ""trees"": 1, ""census_deadlock_fruit"": 2, ""scene_objects_purged"": 56, ""plan_fail_code_-2"": 10, ""plan_fail_instant"": 10, ""tree_fallback"": 0}"
+nearest,9002,6,1,0.167,0,0,0,0,0,0,0.5,39.3,"{""episodes"": 1, ""trees"": 1, ""scene_objects_purged"": 58, ""retreat_ok"": 1, ""deposit_ok"": 1, ""tree_fallback"": 0}"
+nearest,9003,7,2,0.286,7,0,0,0,0,0,0.6,66.5,"{""episodes"": 1, ""trees"": 1, ""scene_objects_purged"": 80, ""retreat_ok"": 2, ""deposit_ok"": 2, ""plan_fail_code_-2"": 7, ""plan_fail_instant"": 7, ""reject_home_collision"": 1, ""tree_fallback"": 0}"

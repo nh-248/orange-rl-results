@@ -1,0 +1,26 @@
+2026-12-04 15:24:28 chain started (pid 2771041)
+2026-12-04 15:26:28 START smoke_ll4pt: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh smoke_ll4pt python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_pose_selector_camera.py --smoke --seeds 0
+2026-12-04 15:34:02 END smoke_ll4pt: supervise exit code 1
+2026-12-04 15:34:02 HOLD: smoke_ll4pt failed (agri-ws-17 / the user decides)
+2026-12-04 15:58:09 chain started (pid 2780969)
+2026-12-04 16:00:09 START smoke_ll4pt: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh smoke_ll4pt python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_pose_selector_camera.py --smoke --seeds 0
+2026-12-04 17:09:13 END smoke_ll4pt: supervise exit code 0
+2026-12-04 17:11:13 START smoke_ll4dpt: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh smoke_ll4dpt python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_pose_selector_camera.py --direct --smoke --seeds 0
+2026-12-04 18:16:16 END smoke_ll4dpt: supervise exit code 0
+meta /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_smoke_v4pt_lambda0.0_seed0_final_meta.json: hidden_input True travel_input True env_revision 6-R137
+meta /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_smoke_v4dpt_lambda0.0_seed0_final_meta.json: hidden_input True travel_input True env_revision 6-R137
+2026-12-04 18:16:16 smokes PASS
+2026-12-04 18:18:16 START train_ll4pt_s0: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_ll4pt_s0 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_pose_selector_camera.py --seeds 0
+2026-12-05 12:54:59 END train_ll4pt_s0: supervise exit code 0
+2026-12-05 12:56:59 START train_ll4dpt_s0: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_ll4dpt_s0 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_pose_selector_camera.py --direct --seeds 0
+2026-12-06 07:20:43 END train_ll4dpt_s0: supervise exit code 0
+meta /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4pt_lambda0.0_seed0_final_meta.json: hidden_input True travel_input True env_revision 6-R137
+meta /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_lambda0.0_seed0_final_meta.json: hidden_input True travel_input True env_revision 6-R137
+2026-12-06 07:20:43 training PASS (END models present, inputs on, 6-R137)
+2026-12-06 07:22:43 START n5_c_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh n5_c_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --perception --trees 60 --arms nearest --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4pt_lambda0.0_seed0_final
+2026-12-06 08:44:46 END n5_c_b: supervise exit code 0
+2026-12-06 08:44:47 health limits PASS n5_c_b (env6-R137/analysis/auto_n5_c_b.txt)
+2026-12-06 08:46:47 START n5_c_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh n5_c_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --perception --trees 60 --arms nearest --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_lambda0.0_seed0_final
+2026-12-06 10:02:18 END n5_c_d: supervise exit code 0
+2026-12-06 10:02:18 health limits PASS n5_c_d (env6-R137/analysis/auto_n5_c_d.txt)
+2026-12-06 10:02:18 chain_n5_r137 done: C evaluated in both cycles -> STOP; the L1p reading (frozen script) is logged before any follow-up

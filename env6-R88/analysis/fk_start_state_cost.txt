@@ -1,0 +1,161 @@
+
+==================== [basket] [full knowledge] 6-R88 ====================
+(1) per arm: trees with >= 1 failure, failures per tree, charged time (upper bound) / episode time
+                                          nearest                                      trees   0%  per tree 0.00  time 0.00%
+                                          quickest                                     trees   3%  per tree 0.03  time 0.06%
+                                          easiest                                      trees  10%  per tree 1.93  time 3.57%
+                                          lam0.5                                       trees  10%  per tree 0.10  time 0.19%
+                                          lam1.0                                       trees  10%  per tree 0.13  time 0.25%
+                                          keystone                                     trees   7%  per tree 0.07  time 0.12%
+                                          random                                       trees   7%  per tree 0.10  time 0.18%
+                                          model:hier_v9if_seed0.zip:1795196432         trees   3%  per tree 0.07  time 0.13%
+                                          model:hier_v9if_final_seed0.zip:1795200181   trees   3%  per tree 0.07  time 0.13%
+                                          model:hier_v9if_snap_seed0_step2500.zip:1795 trees   3%  per tree 0.03  time 0.07%
+                                          model:hier_v9if_seed1.zip:1795473336         trees   0%  per tree 0.00  time 0.00%
+                                          model:hier_v9if_final_seed1.zip:1795505310   trees  13%  per tree 0.13  time 0.25%
+                                          model:hier_v9if_snap_seed1_step2500.zip:1795 trees   3%  per tree 0.03  time 0.07%
+                                          model:hier_v9if_snap_seed0_step3000.zip:1795 trees   3%  per tree 0.03  time 0.06%
+                                          model:hier_v9if_snap_seed1_step4000.zip:1795 trees   0%  per tree 0.00  time 0.00%
+   armsnearest                            nearest                                      trees   7%  per tree 0.10  time 0.19%
+   armsnearest-learned_sel                nearest                                      trees   7%  per tree 0.17  time 0.30%
+   armsnearest-learned_sel                model:hier_v9if_seed0.zip:1795196432         trees   0%  per tree 0.00  time 0.00%
+   armsnearest-learned_sel                model:hier_v9if_seed1.zip:1795473336         trees  10%  per tree 0.67  time 1.26%
+   armsnearest-learned_sel                model:hier_v9if_final_seed0.zip:1795200181   trees  17%  per tree 1.13  time 2.11%
+   armsnearest-learned_sel                model:hier_v9if_final_seed1.zip:1795505310   trees   7%  per tree 1.83  time 3.16%
+   armsnearest-learned_sel                model:hier_v9if_snap_seed0_step1000.zip:1795 trees  10%  per tree 0.57  time 1.06%
+   armsnearest-learned_sel                model:hier_v9if_snap_seed0_step2000.zip:1795 trees  13%  per tree 1.40  time 2.69%
+   armsnearest-learned_sel                model:hier_v9if_snap_seed0_step3000.zip:1795 trees   7%  per tree 0.37  time 0.67%
+   armsnearest-learned_sel                model:hier_v9if_snap_seed0_step4000.zip:1795 trees  13%  per tree 1.47  time 2.64%
+   armsnearest-learned_sel                model:hier_v9if_snap_seed0_step5000.zip:1795 trees  13%  per tree 0.83  time 1.53%
+   armsnearest-learned_sel                model:hier_v9if_snap_seed1_step1000.zip:1795 trees  10%  per tree 0.57  time 0.99%
+   armsnearest-learned_sel                model:hier_v9if_snap_seed1_step2000.zip:1795 trees   0%  per tree 0.00  time 0.00%
+   armsnearest-learned_sel                model:hier_v9if_snap_seed1_step3000.zip:1795 trees  10%  per tree 0.20  time 0.39%
+   armsnearest-learned_sel                model:hier_v9if_snap_seed1_step4000.zip:1795 trees   3%  per tree 0.03  time 0.06%
+   armsnearest-learned_sel                model:hier_v9if_snap_seed1_step5000.zip:1795 trees  10%  per tree 1.10  time 2.09%
+   -> largest charged-time share 3.57% (rule: < 1%)
+(2) identical-policy pairs: 4 pairs, 120 tree pairs, 17 differ in failures
+     :nearest  vs  armsnearest:nearest
+     armsnearest-learned_sel:model:hier_v9if_seed1.zip:1795473336  vs  armsnearest-learned_sel:model:hier_v9if_snap_seed1_step3000.zip:
+     armsnearest-learned_sel:model:hier_v9if_final_seed0.zip:17952001  vs  armsnearest-learned_sel:model:hier_v9if_snap_seed0_step5000.zip:
+     armsnearest-learned_sel:model:hier_v9if_final_seed1.zip:17955053  vs  armsnearest-learned_sel:model:hier_v9if_snap_seed1_step5000.zip:
+   cost per failure (per-tree fruit/h): -2.79 (-5.71 to -2.11)
+   per-arm cost = slope x failures per tree (fruit/h):
+                                            nearest                                        -0.0 (-0.0 to -0.0)   fruit/h  166.6
+                                            quickest                                       -0.1 (-0.2 to -0.1)   fruit/h  166.8
+                                            easiest                                        -5.4 (-11.0 to -4.1)   fruit/h  159.6
+                                            lam0.5                                         -0.3 (-0.6 to -0.2)   fruit/h  165.8
+                                            lam1.0                                         -0.4 (-0.8 to -0.3)   fruit/h  170.0
+                                            keystone                                       -0.2 (-0.4 to -0.1)   fruit/h  162.8
+                                            random                                         -0.3 (-0.6 to -0.2)   fruit/h  166.2
+                                            model:hier_v9if_seed0.zip:1795196432           -0.2 (-0.4 to -0.1)   fruit/h  168.7
+                                            model:hier_v9if_final_seed0.zip:1795200181     -0.2 (-0.4 to -0.1)   fruit/h  165.5
+                                            model:hier_v9if_snap_seed0_step2500.zip:1795   -0.1 (-0.2 to -0.1)   fruit/h  167.3
+                                            model:hier_v9if_seed1.zip:1795473336           -0.0 (-0.0 to -0.0)   fruit/h  169.5
+                                            model:hier_v9if_final_seed1.zip:1795505310     -0.4 (-0.8 to -0.3)   fruit/h  169.5
+                                            model:hier_v9if_snap_seed1_step2500.zip:1795   -0.1 (-0.2 to -0.1)   fruit/h  168.1
+                                            model:hier_v9if_snap_seed0_step3000.zip:1795   -0.1 (-0.2 to -0.1)   fruit/h  164.7
+                                            model:hier_v9if_snap_seed1_step4000.zip:1795   -0.0 (-0.0 to -0.0)   fruit/h  167.8
+     armsnearest                            nearest                                        -0.3 (-0.6 to -0.2)   fruit/h  166.9
+     armsnearest-learned_sel                nearest                                        -0.5 (-1.0 to -0.4)   fruit/h  164.3
+     armsnearest-learned_sel                model:hier_v9if_seed0.zip:1795196432           -0.0 (-0.0 to -0.0)   fruit/h  162.8
+     armsnearest-learned_sel                model:hier_v9if_seed1.zip:1795473336           -1.9 (-3.8 to -1.4)   fruit/h  166.7
+     armsnearest-learned_sel                model:hier_v9if_final_seed0.zip:1795200181     -3.2 (-6.5 to -2.4)   fruit/h  160.7
+     armsnearest-learned_sel                model:hier_v9if_final_seed1.zip:1795505310     -5.1 (-10.5 to -3.9)   fruit/h  155.8
+     armsnearest-learned_sel                model:hier_v9if_snap_seed0_step1000.zip:1795   -1.6 (-3.2 to -1.2)   fruit/h  163.4
+     armsnearest-learned_sel                model:hier_v9if_snap_seed0_step2000.zip:1795   -3.9 (-8.0 to -3.0)   fruit/h  160.8
+     armsnearest-learned_sel                model:hier_v9if_snap_seed0_step3000.zip:1795   -1.0 (-2.1 to -0.8)   fruit/h  165.5
+     armsnearest-learned_sel                model:hier_v9if_snap_seed0_step4000.zip:1795   -4.1 (-8.4 to -3.1)   fruit/h  158.8
+     armsnearest-learned_sel                model:hier_v9if_snap_seed0_step5000.zip:1795   -2.3 (-4.8 to -1.8)   fruit/h  158.7
+     armsnearest-learned_sel                model:hier_v9if_snap_seed1_step1000.zip:1795   -1.6 (-3.2 to -1.2)   fruit/h  168.0
+     armsnearest-learned_sel                model:hier_v9if_snap_seed1_step2000.zip:1795   -0.0 (-0.0 to -0.0)   fruit/h  166.0
+     armsnearest-learned_sel                model:hier_v9if_snap_seed1_step3000.zip:1795   -0.6 (-1.1 to -0.4)   fruit/h  168.2
+     armsnearest-learned_sel                model:hier_v9if_snap_seed1_step4000.zip:1795   -0.1 (-0.2 to -0.1)   fruit/h  168.6
+     armsnearest-learned_sel                model:hier_v9if_snap_seed1_step5000.zip:1795   -3.1 (-6.3 to -2.3)   fruit/h  162.9
+   -> spread of the cost between arms 5.4 fruit/h (rule: within +-6.7)
+   RULE [basket]: (1) FAIL  (2) PASS
+
+==================== [fruit to fruit] [full knowledge] 6-R88 ====================
+(1) per arm: trees with >= 1 failure, failures per tree, charged time (upper bound) / episode time
+   direct_llv4d_ft                        nearest                                      trees   7%  per tree 0.10  time 0.22%
+   direct_llv4d_ft                        quickest                                     trees  13%  per tree 0.13  time 0.30%
+   direct_llv4d_ft                        easiest                                      trees   7%  per tree 0.07  time 0.15%
+   direct_llv4d_ft                        lam0.5                                       trees   0%  per tree 0.00  time 0.00%
+   direct_llv4d_ft                        lam1.0                                       trees   3%  per tree 0.03  time 0.08%
+   direct_llv4d_ft                        keystone                                     trees   0%  per tree 0.00  time 0.00%
+   direct_llv4d_ft                        random                                       trees   7%  per tree 1.47  time 2.89%
+   direct_llv4d_ft                        tsp                                          trees   3%  per tree 0.20  time 0.47%
+   direct_llv4d_ft                        model:hier_v9ifd_seed0.zip:1795287214        trees  13%  per tree 1.50  time 3.31%
+   direct_llv4d_ft                        model:hier_v9ifd_final_seed0.zip:1795359937  trees   7%  per tree 0.27  time 0.64%
+   direct_llv4d_ft                        model:hier_v9ifd_snap_seed0_step2500.zip:179 trees   3%  per tree 0.07  time 0.15%
+   direct_llv4d_ft                        model:hier_v9ifd_seed1.zip:1795545237        trees   0%  per tree 0.00  time 0.00%
+   direct_llv4d_ft                        model:hier_v9ifd_final_seed1.zip:1795591860  trees   3%  per tree 0.10  time 0.23%
+   direct_llv4d_ft                        model:hier_v9ifd_snap_seed1_step2500.zip:179 trees   0%  per tree 0.00  time 0.00%
+   direct_llv4d_ft                        model:hier_v9ifd_snap_seed0_step1000.zip:179 trees   0%  per tree 0.00  time 0.00%
+   direct_llv4d_ft                        model:hier_v9ifd_snap_seed1_step3000.zip:179 trees   7%  per tree 0.23  time 0.56%
+   direct_llv4d_ft_armsnearest            nearest                                      trees   7%  per tree 0.40  time 0.90%
+   direct_llv4d_ft_armsnearest-learned_sel nearest                                      trees  13%  per tree 0.20  time 0.45%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_seed0.zip:1795287214        trees   0%  per tree 0.00  time 0.00%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_seed1.zip:1795545237        trees  10%  per tree 1.10  time 2.42%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_final_seed0.zip:1795359937  trees  17%  per tree 0.40  time 0.86%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_final_seed1.zip:1795591860  trees  13%  per tree 1.40  time 3.12%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step1000.zip:179 trees  10%  per tree 0.27  time 0.60%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step2000.zip:179 trees  10%  per tree 0.93  time 2.17%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step3000.zip:179 trees  13%  per tree 0.47  time 1.03%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step4000.zip:179 trees   3%  per tree 0.10  time 0.22%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step5000.zip:179 trees   7%  per tree 0.13  time 0.31%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step6000.zip:179 trees   3%  per tree 0.03  time 0.08%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step7000.zip:179 trees  10%  per tree 0.33  time 0.71%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step8000.zip:179 trees   7%  per tree 0.07  time 0.15%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step9000.zip:179 trees   7%  per tree 0.43  time 0.98%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step10000.zip:17 trees  13%  per tree 1.60  time 3.74%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed1_step1000.zip:179 trees  13%  per tree 0.30  time 0.69%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed1_step2000.zip:179 trees  13%  per tree 0.87  time 1.90%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed1_step3000.zip:179 trees   7%  per tree 0.30  time 0.69%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed1_step4000.zip:179 trees  13%  per tree 1.00  time 2.33%
+   direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed1_step5000.zip:179 trees   7%  per tree 0.07  time 0.15%
+   -> largest charged-time share 3.74% (rule: < 1%)
+(2) identical-policy pairs: 3 pairs, 90 tree pairs, 14 differ in failures
+     direct_llv4d_ft:nearest  vs  direct_llv4d_ft_armsnearest:nearest
+     direct_llv4d_ft_armsnearest-learned_sel:model:hier_v9ifd_final_seed0.zip:1795359  vs  direct_llv4d_ft_armsnearest-learned_sel:model:hier_v9ifd_snap_seed0_step10000.zi
+     direct_llv4d_ft_armsnearest-learned_sel:model:hier_v9ifd_final_seed1.zip:1795591  vs  direct_llv4d_ft_armsnearest-learned_sel:model:hier_v9ifd_snap_seed1_step5000.zip
+   cost per failure (per-tree fruit/h): -4.47 (-7.73 to -3.75)
+   per-arm cost = slope x failures per tree (fruit/h):
+     direct_llv4d_ft                        nearest                                        -0.4 (-0.8 to -0.4)   fruit/h  202.2
+     direct_llv4d_ft                        quickest                                       -0.6 (-1.0 to -0.5)   fruit/h  199.3
+     direct_llv4d_ft                        easiest                                        -0.3 (-0.5 to -0.3)   fruit/h  193.8
+     direct_llv4d_ft                        lam0.5                                         -0.0 (-0.0 to -0.0)   fruit/h  200.9
+     direct_llv4d_ft                        lam1.0                                         -0.1 (-0.3 to -0.1)   fruit/h  202.2
+     direct_llv4d_ft                        keystone                                       -0.0 (-0.0 to -0.0)   fruit/h  199.3
+     direct_llv4d_ft                        random                                         -6.6 (-11.3 to -5.5)   fruit/h  186.4
+     direct_llv4d_ft                        tsp                                            -0.9 (-1.5 to -0.8)   fruit/h  203.2
+     direct_llv4d_ft                        model:hier_v9ifd_seed0.zip:1795287214          -6.7 (-11.6 to -5.6)   fruit/h  183.7
+     direct_llv4d_ft                        model:hier_v9ifd_final_seed0.zip:1795359937    -1.2 (-2.1 to -1.0)   fruit/h  200.8
+     direct_llv4d_ft                        model:hier_v9ifd_snap_seed0_step2500.zip:179   -0.3 (-0.5 to -0.3)   fruit/h  198.1
+     direct_llv4d_ft                        model:hier_v9ifd_seed1.zip:1795545237          -0.0 (-0.0 to -0.0)   fruit/h  197.2
+     direct_llv4d_ft                        model:hier_v9ifd_final_seed1.zip:1795591860    -0.4 (-0.8 to -0.4)   fruit/h  192.9
+     direct_llv4d_ft                        model:hier_v9ifd_snap_seed1_step2500.zip:179   -0.0 (-0.0 to -0.0)   fruit/h  197.6
+     direct_llv4d_ft                        model:hier_v9ifd_snap_seed0_step1000.zip:179   -0.0 (-0.0 to -0.0)   fruit/h  199.3
+     direct_llv4d_ft                        model:hier_v9ifd_snap_seed1_step3000.zip:179   -1.0 (-1.8 to -0.9)   fruit/h  197.9
+     direct_llv4d_ft_armsnearest            nearest                                        -1.8 (-3.1 to -1.5)   fruit/h  200.9
+     direct_llv4d_ft_armsnearest-learned_sel nearest                                        -0.9 (-1.5 to -0.8)   fruit/h  198.5
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_seed0.zip:1795287214          -0.0 (-0.0 to -0.0)   fruit/h  194.1
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_seed1.zip:1795545237          -4.9 (-8.5 to -4.1)   fruit/h  182.2
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_final_seed0.zip:1795359937    -1.8 (-3.1 to -1.5)   fruit/h  188.7
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_final_seed1.zip:1795591860    -6.3 (-10.8 to -5.3)   fruit/h  187.6
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step1000.zip:179   -1.2 (-2.1 to -1.0)   fruit/h  199.7
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step2000.zip:179   -4.2 (-7.2 to -3.5)   fruit/h  187.7
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step3000.zip:179   -2.1 (-3.6 to -1.8)   fruit/h  185.4
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step4000.zip:179   -0.4 (-0.8 to -0.4)   fruit/h  194.6
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step5000.zip:179   -0.6 (-1.0 to -0.5)   fruit/h  195.3
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step6000.zip:179   -0.1 (-0.3 to -0.1)   fruit/h  197.6
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step7000.zip:179   -1.5 (-2.6 to -1.3)   fruit/h  190.9
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step8000.zip:179   -0.3 (-0.5 to -0.3)   fruit/h  190.5
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step9000.zip:179   -1.9 (-3.3 to -1.6)   fruit/h  194.7
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed0_step10000.zip:17   -7.2 (-12.4 to -6.0)   fruit/h  188.8
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed1_step1000.zip:179   -1.3 (-2.3 to -1.1)   fruit/h  189.6
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed1_step2000.zip:179   -3.9 (-6.7 to -3.3)   fruit/h  187.8
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed1_step3000.zip:179   -1.3 (-2.3 to -1.1)   fruit/h  193.8
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed1_step4000.zip:179   -4.5 (-7.7 to -3.8)   fruit/h  185.7
+     direct_llv4d_ft_armsnearest-learned_sel model:hier_v9ifd_snap_seed1_step5000.zip:179   -0.3 (-0.5 to -0.3)   fruit/h  188.0
+   -> spread of the cost between arms 7.2 fruit/h (rule: within +-10.8)
+   RULE [fruit to fruit]: (1) FAIL  (2) PASS

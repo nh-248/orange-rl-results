@@ -1,0 +1,65 @@
+2026-11-17 14:37:06 chain started (pid 794837); waiting for the V1 chain (pid 655935)
+2026-11-17 14:39:30 chain stopped by agri-ws-17 to add the commit step and stop-on-failure (agri-ws-e1); restarting
+2026-11-17 14:39:30 chain started (pid 795193); waiting for the V1 chain (pid 655935)
+2026-11-17 15:49:31 V1 chain ended
+checking file orange_rl/cluster_full_tree_env.py
+checking file orange_rl/run_hier_eval_only.py
+patching file orange_rl/cluster_full_tree_env.py
+patching file orange_rl/run_hier_eval_only.py
+2026-11-17 15:51:31 S1 patch applied
+PASS  revision 6-R88 unchanged (6-R88): the switch is off by default, no bump
+PASS  CARRY_DOWN defaults to True (the R85 rule)
+PASS  default: over the net, drop 0.45 m -> descent 0.16 m, charged (as check_release_direct)
+PASS  CARRY_DOWN False: drop 0.45 m released in place, nothing planned or charged
+PASS  ... counted release_high_drop and release_on_net, no carry-down counters
+PASS  CARRY_DOWN False, drop 0.25 m: same as default (no high drop)
+PASS  CARRY_DOWN False, nothing below: still carried to the basket
+PASS  _after_pick, CARRY_DOWN False: retreat time only (1.0 s), plan 0.1 s
+PASS  eval script: --no-carry-down refused without --direct
+PASS  eval script: own folder tag _nocarrydown and META carry_down False (default records stay valid)
+PASS  eval script: sets env.unwrapped.CARRY_DOWN = False and flags the run NOT FOR TRAINING
+PASS  nothing else turns the carry-down off (none)
+
+ALL PASS
+PASS  revision 6-R88 (R85 release; current 6-R88); MAX_DROP 0.30 m
+PASS  held fruit centre = tool0 + tool z * (gripper length + radius + inset) (gripper down -> below the flange)
+PASS  over the net, drop 0.25 m: released in place, no descent
+PASS  over the net, drop 0.45 m: straight descent of 0.16 m (to 0.29 m), time charged
+PASS  full descent blocked, half (0.08 m) valid: drop 0.37 m, counted as a high drop
+PASS  both descents blocked: released from where it is (0.45 m), carry_down_failed + high drop
+PASS  over the apron (real top 0.05 m), drop 0.35 m: descent 0.06 m, released on the apron
+PASS  over the basket's footprint: lands in the basket, drop measured to its floor
+PASS  no catching surface below (y 0.05 m, in front of the base): carried to the basket
+PASS  ... carry fails: counted release_to_basket_failed (as the basket cycle's failed delivery)
+PASS  _after_pick (direct): retreat 1.0 s + descent 1.5 s in retreat_s, plans 0.1 + 0.2 s, no carry
+PASS  _after_pick (direct), nothing below: the carry is charged like the basket's (traj_s at DEPOSIT_VEL)
+PASS  basket cycle: carried to the deposit pose as before, no release logic
+PASS  basket: held fruit bottom 22.1 cm, 22.1 cm above the empty floor (<= 30)
+
+ALL PASS
+PASS  revision 6-R88 == 6-R88
+PASS  _goal_config_valid: is_diff True (keeps the attached gripper), joints overridden
+PASS  ... and it does not send its own attached objects (the scene's gripper is kept as is)
+PASS  _home_state_valid: is_diff True as well
+PASS  every GetStateValidity request in the env sets is_diff True (2 requests)
+PASS  no other module builds its own validity request (none)
+
+ALL PASS
+2026-11-17 15:51:32 offline checks ALL PASS
+2026-11-17 15:51:32 S1 patch committed: e2ff225 S1 switch: CARRY_DOWN (default True, no bump) + run_hier_eval_only.py --no-carry-down
+Starting >>> orange_rl
+Finished <<< orange_rl [0.89s]
+
+Summary: 1 package finished [1.71s]
+2026-11-17 15:51:34 rebuilt; src == install
+2026-11-17 15:53:35 START ll_random: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh ll_random python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --baseline random
+2026-11-17 16:42:36 END ll_random: supervise exit code 0
+2026-11-17 16:44:37 START ll_random_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh ll_random_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --direct --baseline random
+2026-11-17 17:31:38 END ll_random_d: supervise exit code 0
+2026-11-17 17:33:38 START ll_shortest: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh ll_shortest python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --baseline shortest
+2026-11-17 18:21:40 END ll_shortest: supervise exit code 0
+2026-11-17 18:23:40 START ll_shortest_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh ll_shortest_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --direct --baseline shortest
+2026-11-17 19:10:42 END ll_shortest_d: supervise exit code 0
+2026-11-17 19:12:42 START rules_v6d_nocarrydown: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh rules_v6d_nocarrydown python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --no-carry-down --arms nearest,quickest
+2026-11-17 20:35:13 END rules_v6d_nocarrydown: supervise exit code 0
+2026-11-17 20:35:13 chain done

@@ -1,0 +1,68 @@
+== hier_v9if seed 0: 852 demonstration states, 686 with >= 3 legal actions
+  step     0: agree with nearest 0.99, LEAVE 0.00
+  step   250: agree with nearest 0.95, LEAVE 0.01, changed since previous snapshot 0.04
+  step   500: agree with nearest 0.86, LEAVE 0.00, changed since previous snapshot 0.13
+  step   750: agree with nearest 0.76, LEAVE 0.03, changed since previous snapshot 0.16
+  step  1000: agree with nearest 0.78, LEAVE 0.05, changed since previous snapshot 0.14
+  step  1250: agree with nearest 0.74, LEAVE 0.05, changed since previous snapshot 0.14
+  step  1500: agree with nearest 0.70, LEAVE 0.07, changed since previous snapshot 0.17
+  step  1750: agree with nearest 0.73, LEAVE 0.07, changed since previous snapshot 0.16
+  step  2000: agree with nearest 0.60, LEAVE 0.05, changed since previous snapshot 0.21
+  step  2250: agree with nearest 0.58, LEAVE 0.08, changed since previous snapshot 0.19
+  step  2500: agree with nearest 0.58, LEAVE 0.09, changed since previous snapshot 0.22
+  step  2750: agree with nearest 0.54, LEAVE 0.07, changed since previous snapshot 0.23
+  step  3000: agree with nearest 0.51, LEAVE 0.08, changed since previous snapshot 0.20
+  step  3250: agree with nearest 0.50, LEAVE 0.06, changed since previous snapshot 0.20
+  step  3500: agree with nearest 0.58, LEAVE 0.09, changed since previous snapshot 0.20
+  step  3750: agree with nearest 0.49, LEAVE 0.06, changed since previous snapshot 0.23
+  step  4000: agree with nearest 0.55, LEAVE 0.04, changed since previous snapshot 0.21
+  step  4250: agree with nearest 0.57, LEAVE 0.04, changed since previous snapshot 0.21
+  step  4500: agree with nearest 0.54, LEAVE 0.10, changed since previous snapshot 0.22
+  step  4750: agree with nearest 0.51, LEAVE 0.06, changed since previous snapshot 0.28
+  step  5000: agree with nearest 0.51, LEAVE 0.07, changed since previous snapshot 0.25
+  save-best: agree with nearest 0.51, differs from final 0.25
+  final: agree with nearest 0.52, differs from final 0.00
+== hier_v9ifd seed 0: 841 demonstration states, 671 with >= 3 legal actions
+  step     0: agree with nearest 0.99, LEAVE 0.00
+  step   250: agree with nearest 0.92, LEAVE 0.06, changed since previous snapshot 0.08
+  step   500: agree with nearest 0.90, LEAVE 0.03, changed since previous snapshot 0.09
+  step   750: agree with nearest 0.82, LEAVE 0.04, changed since previous snapshot 0.11
+  step  1000: agree with nearest 0.76, LEAVE 0.03, changed since previous snapshot 0.13
+  step  1250: agree with nearest 0.68, LEAVE 0.02, changed since previous snapshot 0.18
+  step  1500: agree with nearest 0.69, LEAVE 0.03, changed since previous snapshot 0.17
+  step  1750: agree with nearest 0.62, LEAVE 0.03, changed since previous snapshot 0.19
+  step  2000: agree with nearest 0.62, LEAVE 0.04, changed since previous snapshot 0.22
+  step  2250: agree with nearest 0.64, LEAVE 0.05, changed since previous snapshot 0.19
+  step  2500: agree with nearest 0.61, LEAVE 0.05, changed since previous snapshot 0.20
+  step  2750: agree with nearest 0.59, LEAVE 0.04, changed since previous snapshot 0.21
+  step  3000: agree with nearest 0.60, LEAVE 0.05, changed since previous snapshot 0.20
+  step  3250: agree with nearest 0.59, LEAVE 0.05, changed since previous snapshot 0.17
+  step  3500: agree with nearest 0.57, LEAVE 0.03, changed since previous snapshot 0.21
+  step  3750: agree with nearest 0.59, LEAVE 0.03, changed since previous snapshot 0.21
+  step  4000: agree with nearest 0.54, LEAVE 0.03, changed since previous snapshot 0.19
+  step  4250: agree with nearest 0.64, LEAVE 0.04, changed since previous snapshot 0.22
+  step  4500: agree with nearest 0.56, LEAVE 0.04, changed since previous snapshot 0.21
+  step  4750: agree with nearest 0.56, LEAVE 0.03, changed since previous snapshot 0.18
+  step  5000: agree with nearest 0.62, LEAVE 0.04, changed since previous snapshot 0.21
+  step  5250: agree with nearest 0.60, LEAVE 0.04, changed since previous snapshot 0.19
+  step  5500: agree with nearest 0.62, LEAVE 0.03, changed since previous snapshot 0.18
+  step  5750: agree with nearest 0.60, LEAVE 0.04, changed since previous snapshot 0.19
+  step  6000: agree with nearest 0.63, LEAVE 0.04, changed since previous snapshot 0.16
+  step  6250: agree with nearest 0.62, LEAVE 0.04, changed since previous snapshot 0.17
+  step  6500: agree with nearest 0.60, LEAVE 0.04, changed since previous snapshot 0.20
+  step  6750: agree with nearest 0.62, LEAVE 0.03, changed since previous snapshot 0.21
+  step  7000: agree with nearest 0.62, LEAVE 0.03, changed since previous snapshot 0.20
+  step  7250: agree with nearest 0.63, LEAVE 0.03, changed since previous snapshot 0.18
+  step  7500: agree with nearest 0.58, LEAVE 0.03, changed since previous snapshot 0.19
+  step  7750: agree with nearest 0.59, LEAVE 0.04, changed since previous snapshot 0.19
+  step  8000: agree with nearest 0.60, LEAVE 0.04, changed since previous snapshot 0.16
+  step  8250: agree with nearest 0.59, LEAVE 0.03, changed since previous snapshot 0.22
+  step  8500: agree with nearest 0.57, LEAVE 0.03, changed since previous snapshot 0.20
+  step  8750: agree with nearest 0.59, LEAVE 0.04, changed since previous snapshot 0.18
+  step  9000: agree with nearest 0.62, LEAVE 0.04, changed since previous snapshot 0.18
+  step  9250: agree with nearest 0.56, LEAVE 0.04, changed since previous snapshot 0.21
+  step  9500: agree with nearest 0.61, LEAVE 0.03, changed since previous snapshot 0.24
+  step  9750: agree with nearest 0.58, LEAVE 0.04, changed since previous snapshot 0.20
+  step 10000: agree with nearest 0.59, LEAVE 0.03, changed since previous snapshot 0.22
+  save-best: agree with nearest 0.60, differs from final 0.31
+  final: agree with nearest 0.60, differs from final 0.00

@@ -1,0 +1,265 @@
+--- orange_rl/pose_rules.py
++++ orange_rl/pose_rules.py
+@@ -17,6 +17,19 @@
+             The order is fitted on the validation trees, which favours the rule (conservative
+             for the learned selector); test-tree runs reuse the same order.
+ 
++  oracle    NOT a deployable rule (N9, user 2026-11-18: "add it to the queue"): the headroom
++            bound. At every decision it PLANS (MoveIt plan_only, the arm does not move) the
++            free-space stand-off move of EVERY legal pose from the current posture, with the same
++            planner settings and speed as the real approach, scores each as planning time +
++            planned trajectory time (the clock model of ClusterFullTreeEnv._primitive_dt), and
++            takes the cheapest. The probes run before env.step, so they are NOT charged to the
++            tree's time (tree time = sum of info["dt"]); the chosen pose is then executed as usual
++            (a fresh plan, so the executed time does not inherit the probe's luck). No probe
++            succeeds -> the shortest rule's choice (logged as a fallback). The straight-in
++            (Cartesian) second stage is not probed. Every decision is logged (legal poses, each
++            probe's cost, the oracle's and the shortest rule's choice) in info['decisions'], so the
++            other rules' choices can be scored against the best at the same decision.
++
+ Skip (drop the fruit) is chosen by a rule only when no pose is legal; the learned selector may
+ also drop voluntarily. PASSIVE for the environment: a rule only reads the state (the shortest
+ rule asks MoveIt for IK solutions, which changes nothing), so no environment revision is needed.
+@@ -31,6 +44,7 @@
+ 
+ POSE_RULES = ('learned', 'random', 'shortest', 'fixed')
+ HEURISTIC_RULES = ('random', 'shortest', 'fixed')
++ORACLE_RULES = ('oracle',)          # eval-only bounds (run_fulltree_diagnostic.py --baseline), not --pose-rule
+ 
+ 
+ def goal_distance(u, i):
+@@ -51,6 +65,51 @@
+     return float(np.abs(q - q_now).sum())
+ 
+ 
++def plan_only_cost(u, i):
++    """(cost_s, plan_s, traj_s, ok) of pose i's free-space stand-off move, PLANNED from the
++    current posture and NOT executed (MoveIt plan_only), with the settings of
++    ClusterFullTreeEnv._move_to_joints at the approach speed. cost = plan_s + traj_s x
++    REAL_TRAJ_SCALE (the clock model); inf when IK finds no valid stand-off goal or the plan
++    fails. Changes nothing in the world."""
++    from moveit_msgs.action import MoveGroup
++    from moveit_msgs.msg import Constraints, JointConstraint
++    import time
++    pose = u._get_candidate_pose(i)
++    qx, qy, qz, qw = u._get_approach_orientation(pose)
++    stand = u._standoff_point(pose) if getattr(u, 'TWO_STAGE', False) else pose
++    sol = u._solve_ik_seeded(stand, qx, qy, qz, qw, timeout_sec=0.6, log_debug=False)
++    if sol is None or (hasattr(u, '_goal_config_valid') and not u._goal_config_valid(sol)):
++        return np.inf, 0.0, 0.0, False
++    vel = float(getattr(u, 'APPROACH_VEL', 1.0))
++    goal = MoveGroup.Goal()
++    goal.request.group_name = 'ur_manipulator'
++    goal.request.planner_id = u.PLANNER_ID
++    goal.request.num_planning_attempts = u.PLANNING_ATTEMPTS
++    goal.request.allowed_planning_time = u.PLANNING_TIME
++    goal.request.max_velocity_scaling_factor = vel
++    goal.request.max_acceleration_scaling_factor = vel
++    goal.planning_options.plan_only = True
++    cs = Constraints()
++    for name, q in zip(u.JOINT_NAMES, sol):
++        jc = JointConstraint()
++        jc.joint_name, jc.position = name, float(q)
++        jc.tolerance_above = jc.tolerance_below = 0.05
++        jc.weight = 1.0
++        cs.joint_constraints.append(jc)
++    goal.request.goal_constraints.append(cs)
++    t0 = time.time()
++    result, _ = u._move_group_result(goal)
++    if result is None or int(result.error_code.val) != 1:
++        return np.inf, (time.time() - t0), 0.0, False
++    plan_s = float(getattr(result, 'planning_time', 0.0) or (time.time() - t0))
++    traj_s = 0.0
++    pts = result.planned_trajectory.joint_trajectory.points
++    if pts:
++        tfs = pts[-1].time_from_start
++        traj_s = float(tfs.sec) + 1e-9 * float(tfs.nanosec)
++    return plan_s + traj_s * float(getattr(u, 'REAL_TRAJ_SCALE', 1.0)), plan_s, traj_s, True
++
++
+ def preference_order(topology, results_root=None):
+     """(order, table) for the fixed rule: pose indices sorted by smoothed success in the
+     random-pose evaluation of this condition (results_lowlevel_baselines.json in the current
+@@ -115,4 +174,27 @@
+             return int(min(poses, key=lambda p: rank.get(int(p), 99)))
+         return act, (info or dict(order=list(order))) | dict(rule='fixed')
+ 
+-    raise SystemExit(f'unknown pose rule {name!r}; choose from {", ".join(HEURISTIC_RULES)}')
++    if name == 'oracle':
++        decisions = []
++
++        def act(obs, mask):
++            m, poses = legal(mask)
++            if not len(poses):
++                return int(len(m) - 1)
++            costs = [plan_only_cost(u, int(i)) for i in poses]
++            c = np.array([x[0] for x in costs], dtype=float)
++            d = [goal_distance(u, int(i)) for i in poses]
++            short = int(poses[int(np.argmin(d))])
++            fallback = not np.isfinite(c).any()
++            choice = short if fallback else int(poses[int(np.argmin(c))])
++            decisions.append(dict(
++                target=None if getattr(u, 'target_idx', None) is None else int(u.target_idx),
++                legal=[int(i) for i in poses], cost_s=[None if not np.isfinite(x) else round(float(x), 3) for x in c],
++                plan_s=[round(float(x[1]), 3) for x in costs], traj_s=[round(float(x[2]), 3) for x in costs],
++                goal_dist=[None if not np.isfinite(x) else round(float(x), 3) for x in d],
++                oracle=choice, shortest=short, fallback=bool(fallback)))
++            return choice
++        return act, dict(rule='oracle', probe='plan_only stand-off move, cost = plan_s + traj_s',
++                         decisions=decisions)
++
++    raise SystemExit(f'unknown pose rule {name!r}; choose from {", ".join(HEURISTIC_RULES + ORACLE_RULES)}')
+--- orange_rl/run_fulltree_diagnostic.py
++++ orange_rl/run_fulltree_diagnostic.py
+@@ -69,6 +69,8 @@
+       python3 run_fulltree_diagnostic.py --baseline shortest        (legal pose with the shortest joint move)
+       python3 run_fulltree_diagnostic.py --baseline fixed           (fixed pose preference, fitted on the
+                                                                      random-pose run of the same condition)
++      python3 run_fulltree_diagnostic.py --baseline oracle          (N9 headroom bound, NOT deployable: plans every
++                                                                     legal pose, executes the cheapest; probes off the clock)
+       ... --occlusion-lambda 1.0   any eval-only run with the lam1.0 fruit order instead of nearest-first
+                                    (L1-RQ1o; '_lam1' in the result name). Heuristics: pose_rules.py
+       python3 run_fulltree_diagnostic.py --eval-model ~/agri_ws/experiment_results/lowlevel_v3_lambda0.0_seed0_final.zip
+@@ -810,13 +812,16 @@
+     if kind == 'random':
+         act, name = random_policy(), ('random_legal_pose' + ('_direct' if DIRECT else '') + ('_v4env' if a else '')
+                                       + lam_tag + ('_test' if TEST_TREES else ''))
+-    elif kind in ('shortest', 'fixed'):  # heuristic pose rules (pose_rules.py, L1-RQ1h)
++    elif kind in ('shortest', 'fixed', 'oracle'):  # heuristic pose rules (pose_rules.py, L1-RQ1h); oracle = N9 bound
+         from orange_rl.pose_rules import make_pose_rule
+         act, rule_info = make_pose_rule(kind, env, topology='direct' if DIRECT else 'basket')
+         name = (f'{kind}_pose' + ('_direct' if DIRECT else '') + ('_v4env' if a else '')
+                 + lam_tag + ('_test' if TEST_TREES else ''))
+         if kind == 'fixed':
+             print(f'[pose rule fixed] preference order {rule_info["order"]} (from {rule_info.get("source")})')
++        if kind == 'oracle':
++            print('[pose oracle] N9 headroom bound, NOT a deployable rule: every legal pose is planned (plan only) '
++                  'before each attempt, the cheapest is executed; the probes are not charged to the tree time')
+     else:
+         path = os.path.expanduser(model_path)
+         from orange_rl import provenance   # R59: a pose selector of THIS env definition (its meta)
+@@ -869,8 +874,8 @@
+     os.makedirs(TB_DIR, exist_ok=True)
+     if '--baseline' in sys.argv or '--eval-model' in sys.argv:
+         kind = _arg('--baseline', None)
+-        if kind not in (None, 'random', 'shortest', 'fixed'):
+-            sys.exit('--baseline supports: random, shortest, fixed (pose_rules.py)')
++        if kind not in (None, 'random', 'shortest', 'fixed', 'oracle'):
++            sys.exit('--baseline supports: random, shortest, fixed, oracle (pose_rules.py)')
+         return eval_only(kind if kind else 'model', _arg('--eval-model', None))
+     rclpy.init()
+     results = [] if SMOKE else load_existing_rows()
+--- offline_checks/check_pose_oracle.py
++++ offline_checks/check_pose_oracle.py
+@@ -0,0 +1,111 @@
++#!/usr/bin/env python3
++"""check_pose_oracle.py -- N9 (user, 2026-11-18: "agree on this, add it to the queue please"): the pose
++oracle (pose_rules.make_pose_rule('oracle'), run_fulltree_diagnostic.py --baseline oracle). Real
++pose_rules code against a stub env (no Gazebo / MoveIt): the oracle plans every legal pose with
++plan_only, never moves the arm while probing, takes the cheapest (plan + trajectory time), falls back
++to the shortest rule when no probe succeeds, skips when nothing is legal, logs every decision; the other
++rules are unchanged. ORANGE_RL_SRC overrides the source tree (to test the patch before it is applied)."""
++import os, sys, types
++SRC = os.environ.get('ORANGE_RL_SRC', '/home/eue/agri_ws/src/orange_rl')
++sys.path.insert(0, SRC)
++import numpy as np
++from orange_rl import pose_rules as P
++ok_all = True
++
++
++def show(msg, cond):
++    global ok_all
++    print(f"{'PASS' if cond else 'FAIL'}  {msg}")
++    ok_all &= bool(cond)
++
++
++class Res:
++    def __init__(self, ok, plan_s, traj_s):
++        self.error_code = types.SimpleNamespace(val=1 if ok else -2)
++        self.planning_time = plan_s
++        sec = int(traj_s); ns = int(round((traj_s - sec) * 1e9))
++        pt = types.SimpleNamespace(time_from_start=types.SimpleNamespace(sec=sec, nanosec=ns))
++        self.planned_trajectory = types.SimpleNamespace(joint_trajectory=types.SimpleNamespace(points=[pt] if ok else []))
++
++
++class Stub:
++    """Pose i's stand-off goal = joint vector [i]*6; plan time / trajectory time per pose from tables."""
++    TWO_STAGE = True; APPROACH_VEL = 1.0; REAL_TRAJ_SCALE = 1.0
++    PLANNER_ID = 'RRTConnect'; PLANNING_ATTEMPTS = 1; PLANNING_TIME = 1.0
++    JOINT_NAMES = [f'j{k}' for k in range(6)]
++
++    def __init__(self, plan, traj, fail=(), noik=(), dist=None):
++        self.plan, self.traj, self.fail, self.noik = plan, traj, set(fail), set(noik)
++        self.dist = dist or {}
++        self._joint_positions = np.zeros(6); self.target_idx = 3
++        self.goals = []; self.moves = 0; self._cur = None
++
++    def _get_candidate_pose(self, i): return ('pose', i)
++    def _get_approach_orientation(self, pose): return (0, 0, 0, 1)
++    def _standoff_point(self, pose): return ('stand', pose[1])
++
++    def _solve_ik_seeded(self, pose, *q, **kw):
++        i = pose[1]
++        if i in self.noik: return None
++        if pose[0] == 'pose':                     # goal_distance (shortest rule): distance table
++            return np.full(6, self.dist.get(i, float(i)) / 6.0)
++        self._cur = i; return [float(i)] * 6
++
++    def _goal_config_valid(self, sol): return True
++    def _move_to_joints(self, *a, **k): self.moves += 1; raise AssertionError('oracle must not execute')
++
++    def _move_group_result(self, goal):
++        self.goals.append(goal)
++        i = int(goal.request.goal_constraints[0].joint_constraints[0].position)
++        return Res(i not in self.fail, self.plan[i], self.traj[i]), 0
++
++
++def mask(legal):
++    m = np.zeros(13, bool); m[list(legal)] = True; m[12] = True; return m
++
++
++plan = {i: 0.2 for i in range(12)}; traj = {i: 3.0 for i in range(12)}
++traj[5] = 1.0; traj[7] = 1.5; plan[7] = 0.1
++u = Stub(plan, traj)
++act, info = P.make_pose_rule('oracle', u)
++a = act(None, mask([2, 5, 7, 9]))
++show(f"cheapest legal pose taken: pose 5 (0.2 + 1.0 s) over 7 (1.6 s) and 2, 9 (3.2 s) -> {a}", a == 5)
++show(f"every legal pose probed once, plan_only=True on every goal ({len(u.goals)} goals)",
++     len(u.goals) == 4 and all(g.planning_options.plan_only for g in u.goals))
++show("probes use the env's planner settings and approach speed",
++     all(g.request.planner_id == 'RRTConnect' and g.request.max_velocity_scaling_factor == 1.0 for g in u.goals))
++show("the arm is never moved while probing (_move_to_joints not called)", u.moves == 0)
++dd = info['decisions'][-1]
++show(f"decision logged: legal, costs, choice, shortest's choice ({dd})",
++     dd['legal'] == [2, 5, 7, 9] and dd['oracle'] == 5 and dd['cost_s'][1] == 1.2 and dd['fallback'] is False
++     and dd['shortest'] == 2 and dd['target'] == 3)
++
++u2 = Stub(plan, traj, fail={5}, noik={7})
++act2, info2 = P.make_pose_rule('oracle', u2)
++a2 = act2(None, mask([2, 5, 7, 9]))
++show(f"a failing plan (5) and a pose without IK (7) cost inf; cheapest of the rest (2 = lowest of the tie) -> {a2}",
++     a2 == 2 and info2['decisions'][-1]['cost_s'][1] is None and info2['decisions'][-1]['cost_s'][2] is None)
++
++u3 = Stub(plan, traj, fail={2, 5, 9}, noik={7}, dist={2: 5.0, 5: 1.0, 9: 3.0})
++act3, info3 = P.make_pose_rule('oracle', u3)
++a3 = act3(None, mask([2, 5, 9]))
++show(f"no probe succeeds -> the shortest rule's choice (5, smallest joint move), flagged as fallback -> {a3}",
++     a3 == 5 and info3['decisions'][-1]['fallback'] is True)
++a4 = act3(None, mask([]))
++show(f"nothing legal -> skip (12), no decision logged -> {a4}", a4 == 12 and len(info3['decisions']) == 1)
++
++us = Stub(plan, traj, dist={2: 5.0, 5: 1.0, 9: 3.0})
++acts, infos = P.make_pose_rule('shortest', us)
++show("shortest rule unchanged: smallest joint move (5), no planning calls", acts(None, mask([2, 5, 9])) == 5 and not us.goals)
++show("POSE_RULES (the --pose-rule choices of the system runs) unchanged; oracle only in ORACLE_RULES",
++     P.POSE_RULES == ('learned', 'random', 'shortest', 'fixed') and P.ORACLE_RULES == ('oracle',))
++
++src = open(os.path.join(SRC, 'orange_rl', 'run_fulltree_diagnostic.py')).read()
++show("trainer: --baseline oracle accepted, built through make_pose_rule, named <kind>_pose[_direct]_v4env",
++     "kind not in (None, 'random', 'shortest', 'fixed', 'oracle')" in src
++     and "elif kind in ('shortest', 'fixed', 'oracle'):" in src and "name = (f'{kind}_pose'" in src)
++show("tree time is the sum of info['dt'] (the probes run in act(), before env.step, so off the clock)",
++     't += float(info.get("dt", 0.0))' in src)
++
++print("\nALL PASS" if ok_all else "\nSOME CHECKS FAILED")
++sys.exit(0 if ok_all else 1)

@@ -1,0 +1,47 @@
+{'low_level': 'lowlevel_v4_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88'}
+arm        fruit/h  picks  time/tree  s/pick
+nearest     166.6   157    83.1  15.88
+quickest    166.8   157    82.9  15.84
+easiest     159.6   148    81.3  16.48
+lam0.5      165.8   151    79.3  15.75
+lam1.0      170.0   158    81.5  15.48
+keystone    162.8   157    85.7  16.38
+random      166.2   159    84.8  16.00
+learned0    168.7   152    78.1  15.42
+s0@2500     167.3   147    75.4  15.39
+final0      165.5   151    79.5  15.80
+--- learned0 - each rule (tau 30 s)
+  learned0 - nearest     +2.2 (  -3.6 to   +7.7)  P(>0) 0.763
+  learned0 - quickest    +1.9 (  -2.5 to   +6.4)  P(>0) 0.787
+  learned0 - easiest     +9.2 (  +0.2 to  +19.3)  P(>0) 0.979
+  learned0 - lam0.5      +2.9 (  -3.3 to   +8.7)  P(>0) 0.821
+  learned0 - lam1.0      -1.3 (  -7.0 to   +4.2)  P(>0) 0.312
+  learned0 - keystone    +5.9 (  +0.3 to  +11.4)  P(>0) 0.979
+  learned0 - random      +2.5 (  -3.7 to   +8.0)  P(>0) 0.796
+--- s0@2500 - each rule (tau 30 s)
+  s0@2500 - nearest     +0.8 (  -4.3 to   +5.5)  P(>0) 0.616
+  s0@2500 - quickest    +0.5 (  -3.8 to   +4.6)  P(>0) 0.592
+  s0@2500 - easiest     +7.8 (  -0.3 to  +16.6)  P(>0) 0.969
+  s0@2500 - lam0.5      +1.6 (  -3.7 to   +6.2)  P(>0) 0.725
+  s0@2500 - lam1.0      -2.7 (  -7.8 to   +2.1)  P(>0) 0.137
+  s0@2500 - keystone    +4.6 (  -0.4 to   +9.8)  P(>0) 0.964
+  s0@2500 - random      +1.1 (  -4.0 to   +5.8)  P(>0) 0.676
+--- final0 - each rule (tau 30 s)
+  final0 - nearest     -1.1 (  -6.8 to   +4.2)  P(>0) 0.345
+  final0 - quickest    -1.4 (  -6.7 to   +4.0)  P(>0) 0.302
+  final0 - easiest     +5.9 (  -3.4 to  +16.1)  P(>0) 0.877
+  final0 - lam0.5      -0.3 (  -6.5 to   +5.3)  P(>0) 0.455
+  final0 - lam1.0      -4.6 ( -10.7 to   +1.2)  P(>0) 0.064
+  final0 - keystone    +2.7 (  -3.6 to   +9.0)  P(>0) 0.795
+  final0 - random      -0.7 (  -6.6 to   +4.4)  P(>0) 0.399
+--- tau sweep, learned0 - nearest / - lam1.0
+  tau   0: - nearest  +6.9 ( -2.4 to +15.8) | - lam1.0  +0.9 ( -6.5 to  +8.9)
+  tau  15: - nearest  +3.9 ( -2.9 to +10.6) | - lam1.0  -0.6 ( -6.6 to  +5.6)
+  tau  30: - nearest  +2.2 ( -3.6 to  +7.7) | - lam1.0  -1.3 ( -7.0 to  +4.2)
+  tau  60: - nearest  +0.4 ( -4.4 to  +4.8) | - lam1.0  -1.9 ( -7.4 to  +3.0)
+  tau 120: - nearest  -0.7 ( -4.6 to  +2.7) | - lam1.0  -2.0 ( -6.8 to  +2.1)
+  tau 180: - nearest  -0.9 ( -4.2 to  +1.8) | - lam1.0  -1.8 ( -6.0 to  +1.7)
+lam1.0 - nearest +3.5 (-2.0 to +9.6)
+stuck-arm trees: {'nearest': 0, 'quickest': 0, 'easiest': 2, 'lam0.5': 0, 'lam1.0': 0, 'keystone': 0, 'random': 0, 'learned0': 0, 's0@2500': 0, 'final0': 0}
+health keys example: ['deposit_ok', 'episodes', 'retreat_ok', 'retreat_skipped', 'scene_objects_purged', 'tree_fallback', 'trees', 'wall_s']
+per-tree learned0 - nearest: better/worse/equal 16 14 0  identical picks+time trees: 0

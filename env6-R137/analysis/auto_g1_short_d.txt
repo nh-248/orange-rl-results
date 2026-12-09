@@ -1,0 +1,5 @@
+== g1_short_d [camera] [direct] 6-R137; file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_poseshortest_llv4d_ft_armsnearest/eval_curves_v6_perception_touch_direct_poseshortest_llv4d_ft_armsnearest.json
+   meta: low level lowlevel_v4d_ft_lambda0.0_seed0_selected, pose rule shortest, policies_from 6-R88
+   nearest   fruit/h  165.2  picks/tree 4.00
+             firm 20  wood 57  brushes 107  stops 75 (reversed ok 75)  plan_fail 36 | instant plan failures 13  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+HEALTH LIMITS: PASS

@@ -1,0 +1,5 @@
+== g1_rand_d [camera] [direct] 6-R137; file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_poserandom_llv4d_ft_armsnearest/eval_curves_v6_perception_touch_direct_poserandom_llv4d_ft_armsnearest.json
+   meta: low level lowlevel_v4d_ft_lambda0.0_seed0_selected, pose rule random, policies_from 6-R88
+   nearest   fruit/h  148.7  picks/tree 3.78
+             firm 15  wood 72  brushes 130  stops 82 (reversed ok 82)  plan_fail 43 | instant plan failures 13  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+HEALTH LIMITS: PASS

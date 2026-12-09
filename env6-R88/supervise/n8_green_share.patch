@@ -1,0 +1,232 @@
+diff --git offline_checks/check_green_share.py offline_checks/check_green_share.py
+new file mode 100644
+index 0000000..4cd3d52
+--- /dev/null
++++ offline_checks/check_green_share.py
+@@ -0,0 +1,90 @@
++#!/usr/bin/env python3
++"""check_green_share.py -- N8 (user 2026-11-18: "grade the tree overall in difficulty level ... how much
++'green' is there in front of it"), 6-R119: green_share = leaf pixels / crown pixels at the first look.
++  1. synthetic scenes: a wall of leaves in front of a branch -> ~1; no leaves -> 0; the arm is not crown;
++     background (nothing hit, or beyond the depth window) is not crown.
++  2. the ray grid is the D435i colour image (848 x 480, every 8 px), inside the camera's field of view.
++  3. real offline trees: values in (0, 1), deterministic, ~0.5 s per tree.
++  4. output only: _first_look_green writes percept keys and nothing else; no decision reads them.
++Real code, no ROS services."""
++import ast
++import os
++import sys
++import time
++
++REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, REPO)
++sys.path.insert(0, os.path.join(REPO, 'offline_checks'))
++import numpy as np
++from orange_rl import vision_model as vm
++
++ok_all = True
++
++
++def show(msg, cond):
++    global ok_all
++    print(f"{'PASS' if cond else 'FAIL'}  {msg}")
++    ok_all &= bool(cond)
++
++
++cam = vm.GlobalCamera(position=(0.0, 0.0, 0.5), tilt_deg=0.0, pan_deg=0.0)       # looks along +y
++R = 0.0325
++# a vertical trunk 1 m ahead, a big fruit beside it
++wood = (np.array([[0.0, 1.0, 0.0]]), np.array([[0.0, 1.0, 1.0]]), np.array([0.05]))
++fruit = np.array([[0.15, 1.0, 0.5]])
++g0 = cam.green_share(wood, None, fruit, R)
++show(f"no leaves: green share 0 (crown rays {g0['crown_rays']}: wood {g0['wood_rays']}, fruit {g0['fruit_rays']})",
++     g0["green_share"] == 0.0 and g0["crown_rays"] > 0 and g0["wood_rays"] > 0 and g0["fruit_rays"] > 0)
++# a dense grid of leaves 0.5 m ahead covering the whole view
++xs, zs = np.meshgrid(np.arange(-1.0, 1.01, 0.05), np.arange(-0.5, 1.51, 0.03))
++n = xs.size
++fol = vm.Foliage(centre=np.stack([xs.ravel(), np.full(n, 0.6), zs.ravel()], 1),
++                 normal=np.tile([0.0, 1.0, 0.0], (n, 1)), major=np.tile([1.0, 0.0, 0.0], (n, 1)), a=0.05, b=0.025)
++g1 = cam.green_share(wood, fol, fruit, R)
++show(f"a wall of leaves in front: green share {g1['green_share']:.2f} (> 0.95)", g1["green_share"] > 0.95)
++arm = np.array([[0.0, 0.3, 0.3], [0.0, 0.3, 0.5]])                               # a short link 0.3 m ahead, lower half
++g2 = cam.green_share(wood, None, fruit, R, arm=arm, arm_radius=0.07)
++show(f"the arm in front is not crown ({g2['arm_rays']} arm rays; crown {g2['crown_rays']} < {g0['crown_rays']})",
++     g2["arm_rays"] > 0 and g2["crown_rays"] < g0["crown_rays"] and g2["green_share"] == 0.0)
++far = (np.array([[0.0, 4.0, 0.0]]), np.array([[0.0, 4.0, 1.0]]), np.array([0.05]))
++g3 = cam.green_share(far, None, None, R)
++show("wood beyond the depth window (4 m > 3 m) is background: no crown, share undefined (nan)",
++     g3["crown_rays"] == 0 and np.isnan(g3["green_share"]))
++show(f"ray grid = D435i colour image {vm.GlobalCamera.IMAGE_WH} every 8 px -> {g0['rays']} rays",
++     vm.GlobalCamera.IMAGE_WH == (848, 480) and g0["rays"] == 106 * 60)
++# every ray inside the field of view
++c2 = vm.GlobalCamera()
++W, H = c2.IMAGE_WH
++u = np.array([4, W - 4]); v = np.array([4, H - 4])
++x = np.tan(c2.hfov / 2) * (2 * u / W - 1); y = np.tan(c2.vfov / 2) * (2 * v / H - 1)
++corner = c2.c + 2.0 * (c2.forward + x[1] * c2.right + y[1] * c2.down)
++show("corner pixel rays fall inside the field of view", c2.in_view(corner[None])[0])
++
++from sample_tree_distribution import make_env
++vals, t0 = [], time.time()
++for sd in (9000, 9001, 9002, 9003, 9004, 9005):
++    e = make_env(sd); e._spawn_cluster()
++    g = vm.tree_geometry(e)
++    fo = vm.generate_foliage(g["laterals"], g["scaffolds"], g["fruit"], R, sd)
++    arm = vm.ur5e_skeleton(np.array(e.HOME_JOINTS, float))
++    a = vm.GlobalCamera().green_share(g["wood"], fo, g["fruit"], R, arm=arm)
++    b = vm.GlobalCamera().green_share(g["wood"], fo, g["fruit"], R, arm=arm)
++    vals.append((a["green_share"], a == b))
++dt = (time.time() - t0) / 12
++show(f"6 real trees: green share {', '.join(f'{v:.2f}' for v, _ in vals)} in (0, 1), deterministic, {dt:.2f} s per call",
++     all(0 < v < 1 and same for v, same in vals) and dt < 3)
++
++src = open(os.path.join(REPO, 'orange_rl/cluster_full_tree_perception_env.py')).read()
++fn = [n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef) and n.name == '_first_look_green'][0]
++writes = [t for n in ast.walk(fn) if isinstance(n, (ast.Assign, ast.AugAssign)) for t in
++          (n.targets if isinstance(n, ast.Assign) else [n.target])]
++attrs = [w for w in writes if isinstance(w, ast.Attribute)]
++calls = {n.func.attr for n in ast.walk(fn) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
++show("_first_look_green assigns no attribute and only updates percept (output only)",
++     not attrs and 'update' in calls and 'percept' in ast.dump(fn))
++reads = [l for l in src.splitlines() if 'green_share' in l and 'percept' in l and 'update' not in l
++         and not l.strip().startswith('#')]
++show("no decision code reads green_share", not reads)
++
++print("\nALL CHECKS PASSED" if ok_all else "\nSOME CHECKS FAILED")
++sys.exit(0 if ok_all else 1)
+diff --git orange_rl/cluster_full_tree_perception_env.py orange_rl/cluster_full_tree_perception_env.py
+index 730e361..0bfe265 100644
+--- orange_rl/cluster_full_tree_perception_env.py
++++ orange_rl/cluster_full_tree_perception_env.py
+@@ -156,6 +156,11 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+     # level). Backed contacts are always FIRM; free-hanging ones keep the stem rule. Every contact is
+     # logged with its depth and gaps (percept contact_log).
+     BACKED_FRUIT = True
++    # N8 (2026-11-27, user 2026-11-18): the occlusion grade's measure, recorded once per tree at the
++    # first look (output only: no decision reads it). green_share = leaf pixels / crown pixels on the
++    # D435i colour grid (GlobalCamera.green_share). The grade (light / medium / dense) is assigned in
++    # the analysis from the tertiles of green_share over the evaluation's trees (fixed before outcomes).
++    GREEN_SHARE = True
+     SCENE_TREE_PREFIXES = ClusterFullTreeHierEnv.SCENE_TREE_PREFIXES + ("col_wseg_",)
+ 
+     # ── lifecycle ────────────────────────────────────────────────
+@@ -209,6 +214,7 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+             self.percept.update(backed_contacts=0, contact_log=[])
+         for o in self.oranges:
+             o["brushes"], o["brush_max"] = 0, 0.0
++        self._first_look_green()                      # N8: the first look's view, arm where it is
+         self._observe()
+         self.percept["detected_at_start"] = self.percept["detected"]
+         if self._wseg is not None:
+@@ -217,6 +223,18 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+         self._access_key = None
+ 
+     # ── sensing ──────────────────────────────────────────────────
++    def _first_look_green(self):
++        """N8: how much green the camera sees in front of the tree at the first look (output only)."""
++        if not self.GREEN_SHARE or not self.oranges:
++            return
++        truth = np.array([o["true_pos"] for o in self.oranges], dtype=float)
++        arm = vm.ur5e_skeleton(np.asarray(self._joint_positions, dtype=float))
++        g = self._camera.green_share(self._wood, self._foliage, truth, self.ORANGE_RADIUS, arm=arm,
++                                     arm_radius=self.ARM_VIEW_RADIUS)
++        self.percept.update(green_share=(None if not np.isfinite(g["green_share"]) else round(float(g["green_share"]), 4)),
++                            green_crown_rays=g["crown_rays"], green_leaf_rays=g["leaf_rays"],
++                            green_arm_rays=g["arm_rays"], green_rays=g["rays"])
++
+     def _observe(self):
+         """One look from the global camera with the arm where it is now. Fruit detected
+         for the first time join the fruit map; a fruit seen better than before gets its
+diff --git orange_rl/run_hier_experiments.py orange_rl/run_hier_experiments.py
+index 6ed373c..1f00b44 100644
+--- orange_rl/run_hier_experiments.py
++++ orange_rl/run_hier_experiments.py
+@@ -847,6 +847,7 @@ def _percept_summary(curves):
+         wood_touch_discovered_per_tree=_mean_key(pc, "wood_touch_discovered"),
+         known_wood_proxy_hits_per_tree=_mean_key(pc, "known_wood_proxy_hits"),
+         backed_contacts_per_tree=_mean_key(pc, "backed_contacts"),
++        green_share_mean=_mean_key([p for p in pc if p.get("green_share") is not None], "green_share"),   # N8
+     )
+ 
+ 
+diff --git orange_rl/vision_model.py orange_rl/vision_model.py
+index 1a9ba74..caaa3f5 100644
+--- orange_rl/vision_model.py
++++ orange_rl/vision_model.py
+@@ -394,6 +394,76 @@ class GlobalCamera:
+         blocked |= leaves_block(self.c, s, foliage)
+         return 1.0 - blocked.reshape(S, len(T)).mean(1)
+ 
++    # N8 (2026-11-27, user 2026-11-18: "how much 'green' is there in front of it"): the share of
++    # the crown's pixels in the colour image whose first hit is a leaf. Rays on the D435i colour
++    # pixel grid (848 x 480, every `step` pixels); first hit among leaves (ellipses), wood
++    # (cylinders), fruit (spheres) and the arm, inside the depth window. Crown pixels = first hit
++    # on a leaf, wood or fruit (the rig: pixels inside the tree's depth window); arm pixels and
++    # background are not crown. On the rig: leaf pixels (vegetation index) / crown pixels.
++    IMAGE_WH = (848, 480)
++
++    def green_share(self, wood=None, foliage=None, fruit=None, fruit_radius=0.0, alive=None,
++                    arm=None, arm_radius=0.07, step=8, chunk=600):
++        W, H = self.IMAGE_WH
++        us = np.arange(step / 2, W, step); vs = np.arange(step / 2, H, step)
++        uu, vv = np.meshgrid(us, vs)
++        x = np.tan(self.hfov / 2) * (2 * uu.ravel() / W - 1)
++        y = np.tan(self.vfov / 2) * (2 * vv.ravel() / H - 1)
++        D = self.forward[None] + x[:, None] * self.right[None] + y[:, None] * self.down[None]
++        D = D / np.linalg.norm(D, axis=1, keepdims=True)
++        near, far = self.depth
++        f = None if fruit is None else np.asarray(fruit, float).reshape(-1, 3)
++        if f is not None and alive is not None:
++            f = f[np.asarray(alive, dtype=bool)]
++        kinds = np.full(len(D), -1)                     # -1 none, 0 leaf, 1 wood, 2 fruit, 3 arm
++        for a in range(0, len(D), chunk):
++            d = D[a:a + chunk]
++            best = np.full((len(d), 4), np.inf)
++            if foliage is not None and len(foliage):
++                den = d @ foliage.normal.T
++                num = np.sum((foliage.centre - self.c) * foliage.normal, 1)[None]
++                ok = np.abs(den) > 1e-9
++                t = np.where(ok, num / np.where(ok, den, 1.0), np.inf)
++                rel = self.c[None, None] + d[:, None] * t[..., None] - foliage.centre[None]
++                u_ = np.sum(rel * foliage.major[None], -1) / foliage.a
++                v_ = np.sum(rel * foliage.minor[None], -1) / foliage.b
++                t = np.where((t > 0) & (u_ * u_ + v_ * v_ < 1.0), t, np.inf)
++                best[:, 0] = t.min(1)
++            caps = []
++            if wood is not None and len(wood[0]):
++                caps.append((1, wood[0], wood[1], wood[2]))
++            if arm is not None and len(arm) > 1:
++                caps.append((3, arm[:-1], arm[1:], np.full(len(arm) - 1, arm_radius)))
++            for col, q0, q1, rad in caps:
++                # ray (as a segment of length `far`) vs capsule: closest approach, then back off
++                e = self.c[None] + d * far
++                dist = segs_dist(np.repeat(self.c[None], len(d), 0), e, q0, q1)       # (n, m)
++                w0 = self.c[None, None] - np.asarray(q0)[None]                         # (1, m, 3)
++                ax = (np.asarray(q1) - np.asarray(q0))[None]
++                # parameter along the ray of the closest approach (infinite-line approximation)
++                aa = 1.0; bb = np.sum(d[:, None] * ax, -1); cc = np.sum(ax * ax, -1)
++                dd = np.sum(d[:, None] * w0, -1); ee = np.sum(ax * w0, -1)
++                den = aa * cc - bb * bb
++                with np.errstate(divide="ignore", invalid="ignore"):
++                    sc = np.where(den > 1e-12, (bb * ee - cc * dd) / den, -dd)
++                rad = np.asarray(rad, float)[None]
++                t = sc - np.sqrt(np.maximum(rad * rad - dist * dist, 0.0))
++                best[:, col] = np.where(dist < rad, np.maximum(t, 0.0), np.inf).min(1)
++            if f is not None and len(f):
++                w = f[None] - self.c[None, None]
++                b = np.sum(w * d[:, None], -1)
++                disc = b * b - (np.sum(w * w, -1) - fruit_radius ** 2)
++                t = np.where(disc >= 0, b - np.sqrt(np.maximum(disc, 0.0)), np.inf)
++                best[:, 2] = np.where(t > 0, t, np.inf).min(1)
++            tmin = best.min(1)
++            k = best.argmin(1)
++            kinds[a:a + chunk] = np.where((tmin > near) & (tmin < far), k, -1)
++        crown = np.isin(kinds, (0, 1, 2))
++        n_crown, n_leaf = int(crown.sum()), int((kinds == 0).sum())
++        return dict(green_share=(n_leaf / n_crown) if n_crown else float("nan"), crown_rays=n_crown,
++                    leaf_rays=n_leaf, wood_rays=int((kinds == 1).sum()), fruit_rays=int((kinds == 2).sum()),
++                    arm_rays=int((kinds == 3).sum()), rays=len(D), step_px=int(step))
++
+ 
+ # ───────────────────────────────── detection ────────────────────────────────
+ # Probability that the detector reports a fruit, by its visible share. PROVISIONAL shape

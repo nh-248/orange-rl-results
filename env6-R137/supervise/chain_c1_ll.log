@@ -1,0 +1,7 @@
+2026-12-07 10:10:40 chain started (pid 3149340); waiting for chain_c1_evals
+2026-12-08 01:52:44 START train_c1_ll_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_c1_ll_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_pose_selector_contact.py --seeds 0
+2026-12-08 16:33:49 RELAUNCH after the machine crash at ~16:25 (user go 2026-12-08, via agri-ws-54); train_c1_ll_b resumes from its checkpoint (t 4003/5000)
+2026-12-08 16:33:50 chain started (pid 6630); waiting for chain_c1_evals
+2026-12-08 16:35:50 START train_c1_ll_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_c1_ll_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_pose_selector_contact.py --seeds 0
+2026-12-08 21:19:24 END train_c1_ll_b: supervise exit code 0
+2026-12-08 21:21:24 START train_c1_ll_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_c1_ll_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_pose_selector_contact.py --direct --seeds 0

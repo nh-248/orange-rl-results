@@ -1,0 +1,10 @@
+== C1 pose arms [camera] [basket] 6-R137, objective C1 (weights {'firm': 0.3, 'wood': 0.125, 'brush': 0.025}), order nearest, 60 trees 9000-9059
+arm      fruit/h mkt f/h  harv | F/100 W/100 B/100 ended/100 | m/pick rad/pick s/pick | arm-shortest fruit/h (95%) | marketable (95%)
+shortest   142.7   118.9 0.694 |  40.8  20.6  74.4   7.6 |  2.27  19.04  6.42 |   [c1_rules_b, pose_rule shortest]
+         file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_poseshortest_contact/eval_curves_v6_perception_touch_poseshortest_contact.json
+rand       137.6   119.2 0.679 |  30.9  20.2  63.1   6.9 |  2.40  20.88  6.72 |   -5.1 (-11.4 to +1.6) |   +0.3 (-7.6 to +8.5)   [c1_rand_b, pose_rule random]
+         file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_poserandom_armsnearest_contact/eval_curves_v6_perception_touch_poserandom_armsnearest_contact.json
+sel        140.3   121.4 0.665 |  32.5  18.0  61.0   7.0 |  2.23  19.45  6.46 |   -2.4 (-10.0 to +5.3) |   +2.4 (-6.8 to +11.6)   [c1_sel_b, pose_rule None]
+         file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_armsnearest_contact/eval_curves_v6_perception_touch_armsnearest_contact.json
+oracle     147.2   127.6 0.676 |  31.5  15.9  75.9   6.9 |  2.10  17.98  5.94 |   +4.5 (-3.0 to +11.7) |   +8.6 (-1.2 to +17.5)   [c1_oracle_b, pose_rule oracle]
+         file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_poseoracle_armsnearest_contact/eval_curves_v6_perception_touch_poseoracle_armsnearest_contact.json

@@ -1,0 +1,2 @@
+[basket] [camera] 6-R124 cam_oracle_b: 158 decisions on 54 trees; random = oracle 40% (expected), selector = oracle 28%, shortest = oracle 54%
+[fruit to fruit] [camera] 6-R124 cam_oracle_d: 177 decisions on 57 trees; random = oracle 35% (expected), selector = oracle 27%, shortest = oracle 69%

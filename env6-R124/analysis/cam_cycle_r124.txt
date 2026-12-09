@@ -1,0 +1,16 @@
+== [camera] 6-R124, 60 trees: fruit to fruit - basket
+  best vs best: lam0.5 163.3 - lam1.0 144.2 = +19.1 (+9.2 to +28.9), +13%
+  nearest    158.5 -  139.8 =  +18.7 (  +8.8 to  +28.7), +13%
+  quickest   155.8 -  135.2 =  +20.6 (  +9.5 to  +31.6), +15%
+  easiest    150.6 -  141.0 =   +9.6 (  +1.1 to  +18.3), +7%
+  lam0.5     163.3 -  138.6 =  +24.6 ( +14.7 to  +34.7), +18%
+  lam1.0     155.6 -  144.2 =  +11.4 (  +2.4 to  +20.4), +8%
+  keystone   154.6 -  139.7 =  +14.9 (  +4.7 to  +24.3), +11%
+  random     147.0 -  139.9 =   +7.1 (  -2.0 to  +16.8), +5%
+== change of the cycle lead, [camera] - [full knowledge], 6-R124, trees 9000-9029 (paired)
+  best vs best: camera lead +16.8 (lam0.5 - lam1.0); full knowledge lead +30.2 (tsp - lam0.5); change -13.4 (-31.4 to +3.2)
+  nearest vs nearest: camera lead +23.4 (nearest - nearest); full knowledge lead +29.6 (nearest - nearest); change -6.2 (-19.6 to +7.2)
+== sensitivity: [direct] [camera] random - nearest
+  without []: -11.5 (-22.0 to -0.8)
+  without [9006]: -10.5 (-21.2 to +0.2)
+  without [9006, 9054]: -10.7 (-21.4 to +0.2)

@@ -1,0 +1,14 @@
+{
+ "model": "lowlevel_v4d_lambda0.0_seed0_selected",
+ "objective": "average_reward",
+ "free_skip": true,
+ "topology": "direct",
+ "rho_fruit_per_h": 185.91688745946587,
+ "rho0_fruit_per_h": 160.0,
+ "nominal_tau": 30.0,
+ "rho_window": 30,
+ "env_version": 6,
+ "env_revision": "6-R61",
+ "selected_from": "lowlevel_v4d_lambda0.0_seed0",
+ "fruit_per_hour_validation": 189.6184675772642
+}

@@ -1,0 +1,10 @@
+{
+ "env_revision": "6-R137",
+ "written": "2026-12-04 18:19:00",
+ "prefix": "lowlevel_v4pt",
+ "seed": 0,
+ "direct": false,
+ "perception": true,
+ "hidden_input": true,
+ "travel_input": true
+}

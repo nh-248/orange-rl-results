@@ -1,0 +1,32 @@
+== [basket] [camera] 6-R137, trees 9000-9059, nearest-first; C = n5_c_b (END model, seed 0)
+  [all 60 trees] C 145.1  sel 138.5  short 141.1  rand 137.4  oracle 144.6
+    C - sel      +6.7 (  +0.0 to  +13.2)
+    C - short    +4.1 (  -2.1 to  +10.2) <- BEST other arm
+    C - rand     +7.8 (  +1.3 to  +13.8)
+    C - oracle   +0.5 (  -7.9 to   +9.3) [oracle] bound
+  L1p READING [basket]: C - BEST (short) +4.1 (-2.1 to +10.2) -> NO WIN: the low level in this cycle becomes SHORTEST
+  [without 9054] C 146.1  sel 139.3  short 141.9  rand 138.1  oracle 145.5
+    C - sel      +6.8 (  +0.1 to  +13.3)
+    C - short    +4.2 (  -2.0 to  +10.4) <- BEST other arm
+    C - rand     +8.0 (  +1.6 to  +14.1)
+    C - oracle   +0.6 (  -7.9 to   +9.2) [oracle] bound
+    contacts C      firm fruit  15  wood  80  brushes/pick 0.61
+    contacts sel    firm fruit  22  wood  84  brushes/pick 0.81
+    contacts short  firm fruit  22  wood  95  brushes/pick 0.68
+    contacts rand   firm fruit  15  wood  80  brushes/pick 0.60
+== [fruit to fruit] [camera] 6-R137, trees 9000-9059, nearest-first; C = n5_c_d (END model, seed 0)
+  [all 60 trees] C 155.8  sel 154.0  short 165.2  rand 148.7  oracle 170.1
+    C - sel      +1.8 (  -9.4 to  +11.9)
+    C - short    -9.3 ( -20.3 to   +0.9) <- BEST other arm
+    C - rand     +7.2 (  -3.4 to  +17.2)
+    C - oracle  -14.3 ( -25.9 to   -3.2) [oracle] bound
+  L1p READING [fruit to fruit]: C - BEST (short) -9.3 (-20.3 to +0.9) -> NO WIN: the low level in this cycle becomes SHORTEST
+  [without 9054] C 157.0  sel 155.1  short 166.4  rand 149.6  oracle 171.4
+    C - sel      +1.9 (  -9.2 to  +12.2)
+    C - short    -9.3 ( -20.4 to   +1.3) <- BEST other arm
+    C - rand     +7.4 (  -3.2 to  +17.6)
+    C - oracle  -14.4 ( -26.0 to   -3.2) [oracle] bound
+    contacts C      firm fruit  20  wood  53  brushes/pick 0.52
+    contacts sel    firm fruit  19  wood  64  brushes/pick 0.56
+    contacts short  firm fruit  20  wood  57  brushes/pick 0.45
+    contacts rand   firm fruit  15  wood  72  brushes/pick 0.57

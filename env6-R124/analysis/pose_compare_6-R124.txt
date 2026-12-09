@@ -1,0 +1,37 @@
+[camera] POSE LEVEL, revision 6-R124, validation trees 9000-9059, nearest-first; fruit/h at tau 30 s; 95% paired bootstrap (20,000)
+
+== [basket] [camera] 6-R124
+  sel     137.2 fruit/h, picks/tree 3.88   (eval_v6_perception_touch_armsnearest/eval_curves_v6_perception_touch_armsnearest.json)
+  short   141.9 fruit/h, picks/tree 3.85   (eval_v6_perception_touch_poseshortest_armsnearest/eval_curves_v6_perception_touch_poseshortest_armsnearest.json)
+  rand    136.6 fruit/h, picks/tree 3.95   (eval_v6_perception_touch_poserandom_armsnearest/eval_curves_v6_perception_touch_poserandom_armsnearest.json)
+  oracle  143.4 fruit/h, picks/tree 3.98   (eval_v6_perception_touch_poseoracle_armsnearest/eval_curves_v6_perception_touch_poseoracle_armsnearest.json)
+  LEARNED vs HEURISTIC  selector - shortest    -4.7 ( -11.1 to   +1.9) n.s.   | without [9054, 9006]:   -3.9 ( -10.4 to   +2.7) n.s.
+                        selector - random      +0.6 (  -5.9 to   +7.2) n.s.   | without [9054, 9006]:   +0.5 (  -6.2 to   +7.2) n.s.
+                        shortest - random      +5.2 (  -1.4 to  +12.0) n.s.
+  CEILING [oracle]      oracle - shortest      +1.5 (  -5.7 to   +8.7) n.s.   | without [9054, 9006]:   +2.3 (  -5.0 to   +9.6) n.s.
+                        oracle - selector      +6.2 (  -0.4 to  +12.5) n.s.
+                        no measurable ceiling (oracle - shortest interval not above 0)
+  oracle log: 158 decisions with >= 2 eligible poses; selector = oracle 28%, shortest = oracle 54%
+  run-to-run: selector cam_rep_b - cam_rules_b nearest row    -2.5 (  -8.2 to   +3.0) n.s.
+  contacts sel    firm fruit 22, wood 91, brushes/pick 0.68, reverse-out stops 80
+  contacts short  firm fruit 19, wood 81, brushes/pick 0.80, reverse-out stops 74
+  contacts rand   firm fruit 21, wood 84, brushes/pick 0.66, reverse-out stops 88
+  contacts oracle firm fruit 25, wood 72, brushes/pick 0.71, reverse-out stops 71
+
+== [fruit to fruit] [camera] 6-R124
+  sel     156.6 fruit/h, picks/tree 3.93   (eval_v6_perception_touch_direct_llv4d_ft_armsnearest/eval_curves_v6_perception_touch_direct_llv4d_ft_armsnearest.json)
+  short   155.9 fruit/h, picks/tree 3.82   (eval_v6_perception_touch_direct_poseshortest_llv4d_ft_armsnearest/eval_curves_v6_perception_touch_direct_poseshortest_llv4d_ft_armsnearest.json)
+  rand    151.2 fruit/h, picks/tree 3.92   (eval_v6_perception_touch_direct_poserandom_llv4d_ft_armsnearest/eval_curves_v6_perception_touch_direct_poserandom_llv4d_ft_armsnearest.json)
+  oracle  166.4 fruit/h, picks/tree 3.97   (eval_v6_perception_touch_direct_poseoracle_llv4d_ft_armsnearest/eval_curves_v6_perception_touch_direct_poseoracle_llv4d_ft_armsnearest.json)
+  LEARNED vs HEURISTIC  selector - shortest    +0.8 ( -10.4 to  +11.7) n.s.   | without [9054, 9006]:   +0.6 ( -10.6 to  +11.8) n.s.
+                        selector - random      +5.4 (  -3.4 to  +14.2) n.s.   | without [9054, 9006]:   +5.9 (  -3.3 to  +15.0) n.s.
+                        shortest - random      +4.7 (  -7.6 to  +16.5) n.s.
+  CEILING [oracle]      oracle - shortest     +10.6 (  -0.0 to  +20.8) n.s.   | without [9054, 9006]:  +10.7 (  -0.2 to  +21.3) n.s.
+                        oracle - selector      +9.8 (  +0.2 to  +19.6) above 0
+                        no measurable ceiling (oracle - shortest interval not above 0)
+  oracle log: 177 decisions with >= 2 eligible poses; selector = oracle 27%, shortest = oracle 69%
+  run-to-run: selector cam_rep_d - cam_rules_d nearest row    -1.9 ( -10.8 to   +7.3) n.s.
+  contacts sel    firm fruit 14, wood 60, brushes/pick 0.50, reverse-out stops 74
+  contacts short  firm fruit 18, wood 51, brushes/pick 0.55, reverse-out stops 75
+  contacts rand   firm fruit 18, wood 59, brushes/pick 0.46, reverse-out stops 79
+  contacts oracle firm fruit 20, wood 59, brushes/pick 0.58, reverse-out stops 61

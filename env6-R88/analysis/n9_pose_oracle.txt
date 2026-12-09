@@ -1,0 +1,26 @@
+== [basket] [full knowledge] 6-R88, pose level (nearest-first, until done), tau 30 s, 30 validation trees
+  pose oracle (N9)      165.3  picks 176/190  time/tree  97.8 s  attempts 205  plan success 0.859  plan fails/tree 2.97
+  shortest joint move   161.9  picks 170/190  time/tree  96.0 s  attempts 210  plan success 0.810  plan fails/tree 3.20
+  random legal pose     160.2  picks 176/190  time/tree 101.9 s  attempts 178  plan success 0.989  plan fails/tree 2.63
+  selector (R90)        162.1  picks 173/190  time/tree  98.1 s  attempts 174  plan success 0.994  plan fails/tree 2.30
+  H = oracle - shortest   +3.4 (-6.6 to +13.4) P(>0) 0.753  picks W/T/L 6/19/5  -> rule: INCONCLUSIVE at 30 trees
+  oracle - random               +5.1 (-4.5 to +13.1) P(>0) 0.867  picks W/T/L 7/18/5
+  oracle - selector (R90)       +3.2 (-5.1 to +10.1) P(>0) 0.806  picks W/T/L 7/19/4
+  decisions 265 (legal poses per decision 2.5); fallback (no probe planned) 52 (20%); only one legal pose 57; contested 156
+  contested: shortest picked the oracle's pose 106/156 (68%); shortest's pose failed to plan 21 (13%); extra stand-off time when it planned: mean 0.23 s, median 0.00 s, 90th pct 0.89 s
+  contested, a random legal pose: fails to plan 31% of the time; extra stand-off time when it plans: mean 0.95 s
+
+== [direct] [full knowledge] 6-R88, pose level (nearest-first, until done), tau 30 s, 30 validation trees
+  pose oracle (N9)      182.0  picks 173/190  time/tree  84.1 s  attempts 186  plan success 0.930  plan fails/tree 1.87
+  shortest joint move   182.1  picks 180/190  time/tree  88.6 s  attempts 187  plan success 0.963  plan fails/tree 1.83
+  random legal pose     175.8  picks 176/190  time/tree  90.1 s  attempts 180  plan success 0.978  plan fails/tree 2.23
+  selector (R90)        180.8  picks 178/190  time/tree  88.1 s  attempts 179  plan success 0.994  plan fails/tree 1.83
+  fine-tuned (R98)      178.3  picks 177/190  time/tree  89.2 s  attempts 190  plan success 0.932  plan fails/tree 2.27
+  H = oracle - shortest   -0.1 (-4.9 to +5.1) P(>0) 0.469  picks W/T/L 3/21/6  -> rule: INCONCLUSIVE at 30 trees
+  oracle - random               +6.1 (-2.4 to +13.6) P(>0) 0.928  picks W/T/L 7/16/7
+  oracle - selector (R90)       +1.1 (-4.8 to +6.6) P(>0) 0.651  picks W/T/L 4/21/5
+  oracle - fine-tuned (R98)     +3.7 (-5.9 to +14.2) P(>0) 0.762  picks W/T/L 3/20/7
+  decisions 229 (legal poses per decision 2.9); fallback (no probe planned) 34 (15%); only one legal pose 47; contested 148
+  contested: shortest picked the oracle's pose 114/148 (77%); shortest's pose failed to plan 9 (6%); extra stand-off time when it planned: mean 0.20 s, median 0.00 s, 90th pct 0.22 s
+  contested, a random legal pose: fails to plan 27% of the time; extra stand-off time when it plans: mean 0.90 s
+

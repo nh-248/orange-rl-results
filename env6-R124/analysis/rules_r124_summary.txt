@@ -1,0 +1,17 @@
+
+[basket] [full knowledge] 6-R124: nearest-first 167.4 fruit/h
+  quickest   164.8   - nearest  -2.6 ( -7.8 to  +2.6)  n.s.
+  easiest    164.3   - nearest  -3.1 ( -8.8 to  +2.4)  n.s.
+  lam0.5     169.7   - nearest  +2.2 ( -3.5 to  +8.5)  n.s.
+  lam1.0     169.1   - nearest  +1.7 ( -3.3 to  +6.6)  n.s.
+  keystone   168.8   - nearest  +1.4 ( -3.6 to  +6.4)  n.s.
+  random     163.6   - nearest  -3.8 ( -9.8 to  +2.2)  n.s.
+
+[fruit to fruit] [full knowledge] 6-R124: nearest-first 197.0 fruit/h
+  quickest   197.6   - nearest  +0.5 ( -7.7 to  +9.0)  n.s.
+  easiest    192.2   - nearest  -4.8 (-16.4 to  +5.7)  n.s.
+  lam0.5     197.2   - nearest  +0.1 (-10.8 to +11.3)  n.s.
+  lam1.0     197.7   - nearest  +0.7 ( -9.3 to +10.6)  n.s.
+  keystone   197.5   - nearest  +0.5 ( -7.2 to  +7.8)  n.s.
+  random     191.6   - nearest  -5.4 (-13.3 to  +3.7)  n.s.
+  tsp        199.8   - nearest  +2.8 ( -6.6 to +12.5)  n.s.

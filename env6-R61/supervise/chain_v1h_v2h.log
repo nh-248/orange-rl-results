@@ -1,0 +1,7 @@
+2026-11-13 15:55:44 chain started (pid 425201); waiting for net_floor
+2026-11-13 16:36:44 net_floor supervisor exited
+2026-11-13 16:39:45 START rules_v6_poseshortest: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh rules_v6_poseshortest python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --pose-rule shortest
+2026-11-13 22:18:18 END rules_v6_poseshortest: supervise exit code 0
+2026-11-13 22:21:18 START rules_v6d_poseshortest: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh rules_v6d_poseshortest python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --pose-rule shortest
+2026-11-14 04:17:51 END rules_v6d_poseshortest: supervise exit code 0
+2026-11-14 04:17:51 chain done

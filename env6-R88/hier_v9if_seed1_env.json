@@ -1,0 +1,10 @@
+{
+ "env_revision": "6-R88",
+ "written": "2026-11-23 10:11:38",
+ "prefix": "hier_v9if",
+ "seed": 1,
+ "objective": "average_reward",
+ "low_level": "lowlevel_v4_lambda0.0_seed0_selected",
+ "obs_dim": 329,
+ "n_actions": 21
+}

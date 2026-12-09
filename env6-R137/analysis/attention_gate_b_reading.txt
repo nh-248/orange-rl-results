@@ -1,0 +1,6 @@
+== attention gate (b) [camera] [fruit to fruit] 6-R137 C1, 60 trees
+   file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_poseshortest_llv4d_ft_contact/eval_curves_v6_perception_touch_direct_poseshortest_llv4d_ft_contact.json
+nearest: marketable 150.6, fruit/h 163.2 | tsp: marketable 143.5, fruit/h 157.2
+tsp - nearest MARKETABLE fruit/h -7.1 (95% -18.7 to +3.4)   [gate metric]
+tsp - nearest fruit/h (throughput) -6.0 (95% -15.6 to +2.9)   [reported only]
+GATE (b): FAIL (needs >= +10 marketable fruit/h and lower bound > 0) -> no route gain for a richer network to find

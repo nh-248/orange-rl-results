@@ -1,0 +1,11 @@
+2026-12-03 15:25:11 nearest tree 9001: 2 reachable fruit can never be freed (census deadlock); 60% of options failed
+2026-12-03 15:28:20 nearest tree 9004: 2 reachable fruit can never be freed (census deadlock); 50% of options failed
+2026-12-03 15:29:55 nearest tree 9005: 2 reachable fruit can never be freed (census deadlock)
+2026-12-03 15:57:24 nearest tree 9024: 3 failed plans {'episodes': 1, 'trees': 1, 'census_deadlock_fruit': 2, 'scene_objects_purged': 85, 'settle_checks': 35, 'escape_ok': 4, 'retreat_ok': 5, 'settle_waits': 3, 'settle_wait_ms': 139, 'release_carry_down': 1, 'release_in_place': 5, 'contact_reverse_ok': 4, 'release_on_net': 5, 'reject_deposit_blocked': 1, 'plan_fail_code_-2': 3, 'plan_fail_instant': 2, 'plan_fail_slow': 1, 'escape_backout_ok': 1, 'tree_fallback': 0}; 2 reachable fruit can never be freed (census deadlock)
+2026-12-03 16:00:02 nearest tree 9025: 2 reachable fruit can never be freed (census deadlock)
+2026-12-03 16:04:18 nearest tree 9028: 2 reachable fruit can never be freed (census deadlock)
+2026-12-03 16:10:12 nearest tree 9032: 4 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 48, 'settle_checks': 35, 'escape_ok': 3, 'retreat_ok': 4, 'settle_waits': 7, 'settle_wait_ms': 238, 'release_carry_down': 4, 'release_high_drop': 1, 'release_on_apron': 1, 'release_in_place': 4, 'contact_reverse_ok': 3, 'release_on_net': 3, 'final_look_ok': 1, 'plan_fail_code_-2': 4, 'plan_fail_instant': 4, 'escape_backout_ok': 1, 'tree_fallback': 0}
+2026-12-03 16:34:25 nearest tree 9052: 2 reachable fruit can never be freed (census deadlock)
+2026-12-03 16:36:18 nearest tree 9054: 6 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 62, 'settle_checks': 31, 'plan_fail_code_-2': 6, 'plan_fail_instant': 6, 'escape_failed': 3, 'final_look_failed': 1, 'end_stow_failed': 1, 'tree_fallback': 0}
+2026-12-03 16:41:50 nearest tree 9058: 2 reachable fruit can never be freed (census deadlock)
+2026-12-03 16:42:40 nearest: MoveIt log shows 0 start rejections (0.0% of 869) and 20 start states in collision -- check ~/.ros/log/move_group_*.log

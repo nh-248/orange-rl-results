@@ -1,0 +1,14 @@
+2026-11-17 17:34:04 chain started (pid 812687); waiting for chain_n3_r88 (pid 795193)
+2026-11-17 20:36:05 chain_n3_r88 ended
+checking file orange_rl/run_hier_experiments.py
+patching file orange_rl/run_hier_experiments.py
+2026-11-17 20:38:05 settings patch applied and checked (basket: budget 106 s, rho 170.2, cap 399 s, leave never)
+2026-11-17 20:38:05 settings committed: 439f7dc 6-R88 basket trainer settings from V1 (R92): TIME_BUDGET_S 106, RHO 170.2, TIME_CAP_S 399, DEMO_LEAVE never
+Starting >>> orange_rl
+Finished <<< orange_rl [0.86s]
+
+Summary: 1 package finished [1.42s]
+2026-11-17 20:38:06 rebuilt; src == install
+2026-11-17 20:40:07 START rules_v6pt: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh rules_v6pt python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --perception
+2026-11-18 01:31:09 END rules_v6pt: supervise exit code 0
+2026-11-18 01:31:09 chain done (V4; V3 held for the user's decision on the direct rho check)

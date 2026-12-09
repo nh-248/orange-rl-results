@@ -1,0 +1,15 @@
+== V7w direct [full knowledge], validation trees 9000-9029, tau 30 s
+nearest 202.2; tsp 203.2
+-- seed 0
+R111 winner s0@1000         199.3  - nearest   -2.9 ( -10.4 to   +4.8)  - tsp   -4.0 ( -15.0 to   +6.9)
+end model                   200.8  - nearest   -1.4 ( -10.0 to   +6.6)  - tsp   -2.5 ( -10.7 to   +5.1)
+save-best                   183.7  - nearest  -18.4 ( -42.0 to   -0.3)  - tsp  -19.5 ( -38.9 to   -4.2)
+   winner left 4/30 trees early
+-- seed 1
+R111 winner s1@3000         197.9  - nearest   -4.3 ( -10.3 to   +1.9)  - tsp   -5.3 ( -12.4 to   +2.7)
+end model                   192.9  - nearest   -9.3 ( -17.4 to   -1.3)  - tsp  -10.3 ( -16.8 to   -3.7)
+save-best                   197.2  - nearest   -4.9 ( -14.7 to   +4.7)  - tsp   -6.0 ( -14.5 to   +2.2)
+   winner left 7/30 trees early
+HEADLINE: mean of the R111 winners    198.6  - nearest   -3.6 (  -8.4 to   +1.7)  - tsp   -4.7 ( -12.6 to   +3.7)  gain criterion: NO GAIN
+mean of the end models                196.8  - nearest   -5.3 ( -12.2 to   +1.1)  - tsp   -6.4 ( -11.8 to   -0.7)  gain criterion: NO GAIN
+mean of save-best                     190.5  - nearest  -11.7 ( -26.0 to   +0.4)  - tsp  -12.7 ( -22.8 to   -3.6)  gain criterion: NO GAIN

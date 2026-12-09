@@ -1,0 +1,82 @@
+{
+ "git": "4ee0758",
+ "args": {
+  "trees": 3,
+  "seed_base": 9000,
+  "per_fruit": 2,
+  "max_problems_per_tree": 12,
+  "planners": "RRTConnectkConfigDefault,ESTkConfigDefault,BKPIECEkConfigDefault,RRTstarkConfigDefault",
+  "time_limits": "4.0",
+  "attempts": 3,
+  "repeats": 1,
+  "vel": 0.5,
+  "recheck_step": 0.05,
+  "fk_step": 0.1,
+  "min_clearance": 0.01,
+  "out_dir": "/home/eue/agri_ws/experiment_results",
+  "quick": true
+ },
+ "real_traj_scale": 5.0,
+ "summary": [
+  {
+   "planner": "ESTkConfigDefault",
+   "time_limit": 4.0,
+   "calls": 22,
+   "success": 0.3181818181818182,
+   "plan_s_all": 1.6019976739935302,
+   "plan_s_success": 0.06359802528571427,
+   "traj_real_s": 22.968099192857146,
+   "path_len": 6.60858389571523,
+   "collision_rate": 0.14285714285714285,
+   "clear_med": 0.008745381608296902,
+   "clear_p10": -0.06665722583016226,
+   "expected_s": 28.002949025408242,
+   "eligible": false
+  },
+  {
+   "planner": "RRTConnectkConfigDefault",
+   "time_limit": 4.0,
+   "calls": 22,
+   "success": 0.36363636363636365,
+   "plan_s_all": 1.4999517997983067,
+   "plan_s_success": 0.07313351512499999,
+   "traj_real_s": 26.843161377500003,
+   "path_len": 8.977821875365692,
+   "collision_rate": 0.125,
+   "clear_med": 0.01766594865391686,
+   "clear_p10": -0.05669830672781613,
+   "expected_s": 30.968028826945346,
+   "eligible": false
+  },
+  {
+   "planner": "RRTstarkConfigDefault",
+   "time_limit": 4.0,
+   "calls": 22,
+   "success": 0.2727272727272727,
+   "plan_s_all": 4.0237356237593,
+   "plan_s_success": 4.0124378155,
+   "traj_real_s": 17.288923946666667,
+   "path_len": 5.519585913979402,
+   "collision_rate": 0.0,
+   "clear_med": -0.00899326392121116,
+   "clear_p10": -0.04725958577789606,
+   "expected_s": 32.042621233784104,
+   "eligible": false
+  },
+  {
+   "planner": "BKPIECEkConfigDefault",
+   "time_limit": 4.0,
+   "calls": 22,
+   "success": 0.36363636363636365,
+   "plan_s_all": 1.7050298072925636,
+   "plan_s_success": 0.43406746949999997,
+   "traj_real_s": 29.888437226875,
+   "path_len": 6.379043286867752,
+   "collision_rate": 0.25,
+   "clear_med": -0.031057654723781233,
+   "clear_p10": -0.06136844232637827,
+   "expected_s": 34.57726919692955,
+   "eligible": false
+  }
+ ]
+}

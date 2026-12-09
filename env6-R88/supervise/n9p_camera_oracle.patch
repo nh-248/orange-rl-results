@@ -1,0 +1,438 @@
+diff --git offline_checks/check_camera_oracle.py offline_checks/check_camera_oracle.py
+new file mode 100644
+index 0000000..895152d
+--- /dev/null
++++ offline_checks/check_camera_oracle.py
+@@ -0,0 +1,170 @@
++#!/usr/bin/env python3
++"""check_camera_oracle.py -- N9p, the pose oracle under the CAMERA ([oracle], eval only), 6-R119.
++  1. probe_contacts scores a PROBED path against the truth with the env's rules and changes nothing:
++     hidden fruit (firm / brush), detected fruit (Q20 depth), unseen wood (N11, firm), known wood (none),
++     the straight-in segment, backed fruit (N12).
++  2. make_camera_oracle: the cheapest ELIGIBLE pose (no firm contact) is chosen; a cheaper pose with a firm
++     contact is skipped; no eligible probe -> the shortest rule (fallback flagged); every decision is
++     logged with costs, eligibility, contacts, the shortest rule's and the selector's choice (query only).
++  3. the evaluator accepts --pose-rule oracle only with --perception; N9 (full knowledge) is unchanged.
++MoveIt stubbed (as check_q20_detected_contacts.py)."""
++import os
++import sys
++import types
++
++REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, REPO)
++sys.path.insert(0, os.path.join(REPO, 'offline_checks'))
++import numpy as np
++import torch
++from orange_rl import vision_model as vm
++from orange_rl import pose_rules as pr
++import orange_rl.cluster_orange_approach_env as base
++from orange_rl.cluster_full_tree_env import ClusterFullTreeEnv
++from orange_rl.cluster_full_tree_perception_env import ClusterFullTreePerceptionEnv as PEnv
++
++ok_all = True
++
++
++def show(msg, cond):
++    global ok_all
++    print(f"{'PASS' if cond else 'FAIL'}  {msg}")
++    ok_all &= bool(cond)
++
++
++base.time.sleep = lambda s: None
++R = PEnv.ORANGE_RADIUS
++C = PEnv.CONTACT_CLEARANCE
++q0 = np.array(ClusterFullTreeEnv.DEPOSIT_JOINTS, float)
++q1 = q0 + np.array([0.9, 0.2, -0.3, 0.1, 0.0, 0.0])
++PATH = [q0.tolist(), q1.tolist()]
++tip_mid = vm.ur5e_skeleton((q0 + q1) / 2)[5]      # on the arm behind the gripper (the proxy part)
++side = np.cross(tip_mid - vm.ur5e_skeleton(q0)[5], [0, 0, 1.0]); side /= np.linalg.norm(side)
++FAR = np.array([-0.6, 0.9, 0.9])
++
++
++def at_clear(target):
++    lo, hi = 0.0, 0.5
++    for _ in range(60):
++        s = (lo + hi) / 2
++        lo, hi = (s, hi) if vm.arm_scan(PATH, [tip_mid + s * side])['d_arm'][0] < target else (lo, s)
++    return tip_mid + (lo + hi) / 2 * side
++
++
++def env(fruit, wood=None, wood_known=False):
++    m = object.__new__(PEnv)
++    m._node = types.SimpleNamespace(get_logger=lambda: types.SimpleNamespace(
++        info=lambda s: None, warn=lambda s: None, error=lambda s: None))
++    m.N_POSES, m.use_ik_mask, m.TWO_STAGE, m.GRIPPER_ENVELOPE = 12, False, False, False
++    m._scene_version, m._access_key, m._mask_config = 0, None, None
++    m._update_planning_scene = lambda: None
++    m.oranges = [dict(name=f"orange_{k}", picked=False, true_pos=np.asarray(t, np.float32),
++                      pos=np.asarray(t if r is None else r, np.float32), unknown=r is None, missed=False, stem=0.03)
++                 for k, (t, r) in enumerate(fruit)]
++    if wood:
++        m._wood = (np.array([w[0] for w in wood], float), np.array([w[1] for w in wood], float),
++                   np.array([w[2] for w in wood], float))
++        m._wseg = vm.wood_segments(m._wood, [f"feeder_{k}" for k in range(len(wood))], [2] * len(wood))
++        m._wseg["known"] = np.full(len(m._wseg["r"]), wood_known)
++    else:
++        m._wood, m._wseg = (np.zeros((0, 3)), np.zeros((0, 3)), np.zeros(0)), None
++    m.percept = dict(contacts=0, brushes=0, backed_contacts=0, contact_log=[], wood_contacts=0)
++    m.target_idx, m.orange_position = 0, np.asarray(fruit[0][0], np.float32)
++    return m
++
++
++# 1. probe_contacts
++deep, shallow = at_clear(C - 0.04), at_clear(C - 0.01)
++m = env([(FAR, FAR), (deep, None), (shallow, None)])
++before = (dict(m.percept), [dict(o) for o in m.oranges])
++pc = m.probe_contacts(PATH, None, None)
++show("hidden fruit 4 cm into the path (> stem 3 cm) -> firm; 1 cm -> brush",
++     [r[2] for r in pc["firm"]] == [1] and [r[2] for r in pc["brush"]] == [2] and pc["firm"][0][0] == "path")
++show("probe_contacts changes nothing (counters, logs, fruit)",
++     m.percept == before[0] and all(o.get("brushes") is None and o.get("unknown") == b.get("unknown")
++                                    for o, b in zip(m.oranges, before[1])))
++m = env([(FAR, FAR), (deep, None)])
++pc = m.probe_contacts(None, PATH, None)
++show("the straight-in segment is scored too (as the executed attempt, 6-R119)", [r[2] for r in pc["firm"]] == [1])
++m = env([(FAR, FAR), (shallow, shallow + 0.2 * side)])
++pc = m.probe_contacts(PATH, None, None)
++show("detected fruit reported 20 cm away, truly 1 cm into the path -> Q20 brush (error part 1 cm)",
++     [r[1] for r in pc["brush"]] == ["detected_fruit"] and not pc["firm"])
++lat = (tip_mid - [0, 0, 0.05], tip_mid + [0, 0, 0.05], 0.01)
++m = env([(FAR, FAR)], wood=[lat], wood_known=False)
++pc = m.probe_contacts(PATH, None, None)
++show("unseen wood on the path -> firm (N11)", pc["firm"] and all(r[1] == "unseen_wood" for r in pc["firm"]))
++m = env([(FAR, FAR)], wood=[lat], wood_known=True)
++show("known wood -> no contact (the planner plans around it)", not m.probe_contacts(PATH, None, None)["firm"])
++near = vm.arm_scan(PATH, [shallow])['near_arm']; u = (shallow - near[0]) / np.linalg.norm(shallow - near[0])
++perp = np.cross(u, [0, 0, 1.0]); perp /= np.linalg.norm(perp)
++mid = shallow + u * (R + 0.01 + 0.004)
++m = env([(FAR, FAR), (shallow, None)], wood=[(mid - perp * 0.1, mid + perp * 0.1, 0.01)], wood_known=True)
++pc = m.probe_contacts(PATH, None, None)
++show("1 cm push with wood 4 mm behind -> backed -> firm (N12), kind marked _backed",
++     [r[1] for r in pc["firm"]] == ["hidden_fruit_backed"])
++
++# probe == executed: the same scene, the probe's firm set vs what the executed attempt does
++def fake_exec(self, pose):
++    self._last_exec = dict(planned=True, plan_s=0.5, traj_s=3.0, error_code=1, path=PATH)
++    self._last_cart_path = None
++    return True, False
++ClusterFullTreeEnv._execute_approach = fake_exec
++agree = 0
++cases = [[(FAR, FAR), (deep, None)], [(FAR, FAR), (shallow, None)], [(FAR, FAR), (shallow, shallow + 0.2 * side)],
++         [(FAR, FAR), (at_clear(C - 0.04), at_clear(C - 0.04) + 0.2 * side)], [(FAR, FAR)]]
++for cs in cases:
++    for wd in (None, [lat]):
++        m = env(cs, wood=wd, wood_known=False)
++        pcx = m.probe_contacts(PATH, None, None)
++        m2 = env(cs, wood=wd, wood_known=False)
++        ok, coll = m2._execute_approach(None)
++        agree += (bool(pcx["firm"]) == (coll is True))
++show(f"probe == executed attempt on {2 * len(cases)} scenes (firm contact <-> the attempt ends as a contact): {agree} agree",
++     agree == 2 * len(cases))
++
++# 2. the oracle's choice
++class Q(torch.nn.Module):
++    def forward(self, x):
++        return torch.arange(13, dtype=torch.float32).unsqueeze(0).repeat(x.shape[0], 1)   # prefers high indices
++m = env([(FAR, FAR), (deep, None)])
++m._ll_model = types.SimpleNamespace(q_net=Q(), device="cpu")
++m._get_candidate_pose = lambda i: np.array([0.4, 0.1 * i, 0.8, 0, 0, 0, 1.0])
++m._joint_positions = q0.tolist()
++costs = {2: 3.0, 5: 1.0, 7: 2.0}
++paths = {2: [q0.tolist(), q0.tolist()], 5: PATH, 7: [q0.tolist(), q0.tolist()]}     # pose 5 sweeps the hidden fruit
++pr.plan_only_probe = lambda u, i: (costs[i], 0.5, costs[i] - 0.5, True, paths[i], q0.tolist())
++pr.straight_in_path = lambda u, i, q: None
++pr.goal_distance = lambda u, i: {2: 0.1, 5: 0.5, 7: 0.3}[i]
++act, info = pr.make_camera_oracle(m)
++mask = np.zeros(13, bool); mask[[2, 5, 7]] = True
++a = act(np.zeros(28, np.float32), mask)
++d = info["decisions"][0]
++show("the cheapest pose (5) sweeps a hidden fruit -> not eligible; the cheapest ELIGIBLE (7) is chosen",
++     a == 7 and d["eligible"] == [True, False, True] and d["oracle"] == 7 and not d["fallback"])
++show("the decision log holds costs, contacts, the shortest rule's choice (2) and the selector's (7, query only)",
++     d["cost_s"] == [3.0, 1.0, 2.0] and d["shortest"] == 2 and d["selector"] == 7 and d["firm"][1]
++     and d["legal"] == [2, 5, 7] and m.percept["contacts"] == 0)
++paths = {2: PATH, 5: PATH, 7: PATH}
++a = act(np.zeros(28, np.float32), mask)
++show("no eligible probe -> the shortest rule's pose, flagged as a fallback",
++     a == 2 and info["decisions"][1]["fallback"])
++mask0 = np.zeros(13, bool); mask0[12] = True
++show("no legal pose -> skip", act(np.zeros(28, np.float32), mask0) == 12)
++try:
++    pr.make_camera_oracle(types.SimpleNamespace(unwrapped=object()))
++    refused = False
++except SystemExit:
++    refused = True
++show("make_camera_oracle refuses an env without the camera's contact model", refused)
++
++# 3. evaluator wiring
++src = open(os.path.join(REPO, 'orange_rl/run_hier_eval_only.py')).read()
++show("run_hier_eval_only: --pose-rule oracle only with --perception; records carry oracle_decisions",
++     "if POSE_RULE == 'oracle' and not PERCEPTION:" in src and "rec['oracle_decisions']" in src
++     and "make_camera_oracle(env)" in src)
++show("N9's full-knowledge oracle and the other rules are untouched (ORACLE_RULES, POSE_RULES)",
++     pr.POSE_RULES == ('learned', 'random', 'shortest', 'fixed') and pr.ORACLE_RULES == ('oracle',))
++
++print("\nALL CHECKS PASSED" if ok_all else "\nSOME CHECKS FAILED")
++sys.exit(0 if ok_all else 1)
+diff --git orange_rl/cluster_full_tree_perception_env.py orange_rl/cluster_full_tree_perception_env.py
+index 0bfe265..33daa7a 100644
+--- orange_rl/cluster_full_tree_perception_env.py
++++ orange_rl/cluster_full_tree_perception_env.py
+@@ -850,6 +850,68 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+             self.percept["backed_contacts"] = self.percept.get("backed_contacts", 0) + 1
+         return bool(b["backed"])
+ 
++    # ── N9p: score a PROBED (not executed) approach against the truth, without side effects ──
++    def probe_contacts(self, path, straight, pose):
++        """What the env's contact checks would say if the arm took `path` (planned stand-off move) and
++        `straight` (the straight-in; None = not available) and then grasped at `pose`. EXACTLY the
++        executed checks of _execute_approach (6-R119 unified geometry: the arm behind the gripper as the
++        proxy, the gripper box along stand-off + straight-in, then the grasp envelope; hidden fruit, Q20
++        detected fruit, N11 unseen wood, N12 backing), through the same pure helpers, but counts nothing
++        and changes nothing. Returns dict(firm=[[check, kind, index, depth]], brush=[...])."""
++        firm, brush = [], []
++
++        def sev(check, kind, i, o, depth, near):
++            stem = float(o.get("stem", self.FIRM_DEPTH_DEFAULT))
++            b = self._backing(i, o, near, float(depth)) if self.BACKED_FRUIT else dict(backed=False)
++            rec = [check, kind + ("_backed" if b["backed"] else ""), int(i), round(float(depth), 4)]
++            (firm if (self.CONTACT_RULE != "severity" or depth > stem or b["backed"]) else brush).append(rec)
++
++        full = list(path or []) + list(straight or [])
++        unk = self._unknown_fruit()
++        det = self._detected_fruit(exclude=self.target_idx)
++        if self._hidden_wood_on():
++            w = self._wseg
++            dep = self._wood_hits(full) if full else np.full(len(w["r"]), -np.inf)
++            env_dep = (self._wood_envelope_hits(pose) if getattr(self, "GRIPPER_ENVELOPE", False)
++                       else np.full(len(w["r"]), -np.inf))
++            for j in np.where(((dep > 0) | (env_dep > 0)) & ~w["known"])[0]:
++                firm.append(["path" if dep[j] >= env_dep[j] else "envelope", "unseen_wood", int(j),
++                             round(float(max(dep[j], env_dep[j])), 4)])
++        if full and unk:
++            dk, near = self._fruit_depths(full, [o["true_pos"] for _, o in unk])
++            for k, ((i, o), d) in enumerate(zip(unk, dk)):
++                if d > 0:
++                    sev("path", "hidden_fruit", i, o, d, near[k])
++        if full and det and self.DETECTED_CONTACTS:
++            dt, near = self._fruit_depths(full, [o["true_pos"] for _, o in det])
++            dr, _ = self._fruit_depths(full, [o["pos"] for _, o in det])
++            for k, ((i, o), d) in enumerate(zip(det, np.maximum(0.0, dt) - np.maximum(0.0, dr))):
++                if d > 0:
++                    sev("path", "detected_fruit", i, o, d, near[k])
++        if getattr(self, "GRIPPER_ENVELOPE", False) and pose is not None and getattr(self, "orange_position", None) is not None:
++            from orange_rl.gripper_model import envelope_distance
++            target = np.asarray(self.orange_position, dtype=float)
++            u = target - np.asarray(pose[:3], dtype=float)
++            if np.linalg.norm(u) > 1e-9:
++                u = u / np.linalg.norm(u)
++                R = float(self.ORANGE_RADIUS)
++                kw = dict(tip_offset=R + self.GRASP_INSET, length=self.GRIPPER_LEN,
++                          standoff=(self.STANDOFF_DIST if self.TWO_STAGE else 0.0))
++                if unk:
++                    d = np.asarray(envelope_distance(target, u, [o["true_pos"] for _, o in unk], R, **kw), float)
++                    near = self._envelope_push_from(target, u, [o["true_pos"] for _, o in unk])
++                    for k, ((i, o), di) in enumerate(zip(unk, d)):
++                        if di < R:
++                            sev("envelope", "hidden_fruit", i, o, R - di, near[k])
++                if det and self.DETECTED_CONTACTS:
++                    d_t = np.asarray(envelope_distance(target, u, [o["true_pos"] for _, o in det], R, **kw), float)
++                    d_r = np.asarray(envelope_distance(target, u, [o["pos"] for _, o in det], R, **kw), float)
++                    near = self._envelope_push_from(target, u, [o["true_pos"] for _, o in det])
++                    for k, ((i, o), dk_) in enumerate(zip(det, np.maximum(0.0, R - d_t) - np.maximum(0.0, R - d_r))):
++                        if dk_ > 0:
++                            sev("envelope", "detected_fruit", i, o, dk_, near[k])
++        return dict(firm=firm, brush=brush)
++
+     def _discover_by_touch(self, idxs):
+         """Q17: fruit the arm touched are now known (true position + the fixed touch error),
+         go into the planning scene at once and become selectable. Called from inside the
+diff --git orange_rl/pose_rules.py orange_rl/pose_rules.py
+index c6536ff..18cfba2 100644
+--- orange_rl/pose_rules.py
++++ orange_rl/pose_rules.py
+@@ -30,6 +30,18 @@ mask as the selector, so the comparison isolates the choice among legal poses.
+             probe's cost, the oracle's and the shortest rule's choice) in info['decisions'], so the
+             other rules' choices can be scored against the best at the same decision.
+ 
++  oracle    under the CAMERA (N9p, user 2026-11-19: "dont close it in partial-knowledge"; [oracle]):
++            make_camera_oracle. As N9, every legal pose's stand-off move is planned (plan only) on the
++            robot's OWN scene (what the camera has seen), then each probe is scored against the TRUTH
++            with EXACTLY the env's executed contact checks (ClusterFullTreePerceptionEnv.probe_contacts,
++            6-R119 unified geometry, user 2026-11-27): the planned stand-off path and the straight-in
++            segment (stand-off -> grasp, joint-space line between the two IK goals; agreed 2026-11-19),
++            then the grasp envelope, against undetected fruit (true positions), detected fruit (true
++            surfaces, Q20 depth), unseen wood (N11, always firm) and the backed-fruit rule (N12). A probe with a FIRM contact is not eligible (brushes logged); the
++            cheapest eligible pose is executed with a fresh plan; no eligible probe -> the shortest rule
++            (fallback, flagged). Eval-only, off the clock. Each decision also logs the choice the frozen
++            pose selector WOULD make (a query only). run_hier_eval_only.py --perception --pose-rule oracle.
++
+ Skip (drop the fruit) is chosen by a rule only when no pose is legal; the learned selector may
+ also drop voluntarily. PASSIVE for the environment: a rule only reads the state (the shortest
+ rule asks MoveIt for IK solutions, which changes nothing), so no environment revision is needed.
+@@ -198,3 +210,121 @@ def make_pose_rule(name, env, topology=None, seed=12345, order=None):
+                          decisions=decisions)
+ 
+     raise SystemExit(f'unknown pose rule {name!r}; choose from {", ".join(HEURISTIC_RULES + ORACLE_RULES)}')
++
++
++# ───────────── N9p (2026-11-27): the pose oracle under the camera ─────────────
++def plan_only_probe(u, i):
++    """As plan_only_cost (unchanged, N9), plus the planned joint path and the stand-off IK goal:
++    (cost_s, plan_s, traj_s, ok, path, q_stand). Changes nothing in the world."""
++    from moveit_msgs.action import MoveGroup
++    from moveit_msgs.msg import Constraints, JointConstraint
++    import time
++    pose = u._get_candidate_pose(i)
++    qx, qy, qz, qw = u._get_approach_orientation(pose)
++    stand = u._standoff_point(pose) if getattr(u, 'TWO_STAGE', False) else pose
++    sol = u._solve_ik_seeded(stand, qx, qy, qz, qw, timeout_sec=0.6, log_debug=False)
++    if sol is None or (hasattr(u, '_goal_config_valid') and not u._goal_config_valid(sol)):
++        return np.inf, 0.0, 0.0, False, None, None
++    vel = float(getattr(u, 'APPROACH_VEL', 1.0))
++    goal = MoveGroup.Goal()
++    goal.request.group_name = 'ur_manipulator'
++    goal.request.planner_id = u.PLANNER_ID
++    goal.request.num_planning_attempts = u.PLANNING_ATTEMPTS
++    goal.request.allowed_planning_time = u.PLANNING_TIME
++    goal.request.max_velocity_scaling_factor = vel
++    goal.request.max_acceleration_scaling_factor = vel
++    goal.planning_options.plan_only = True
++    cs = Constraints()
++    for name, q in zip(u.JOINT_NAMES, sol):
++        jc = JointConstraint()
++        jc.joint_name, jc.position = name, float(q)
++        jc.tolerance_above = jc.tolerance_below = 0.05
++        jc.weight = 1.0
++        cs.joint_constraints.append(jc)
++    goal.request.goal_constraints.append(cs)
++    t0 = time.time()
++    result, _ = u._move_group_result(goal)
++    if result is None or int(result.error_code.val) != 1:
++        return np.inf, (time.time() - t0), 0.0, False, None, sol
++    plan_s = float(getattr(result, 'planning_time', 0.0) or (time.time() - t0))
++    jt = result.planned_trajectory.joint_trajectory
++    traj_s, path = 0.0, None
++    if jt.points:
++        tfs = jt.points[-1].time_from_start
++        traj_s = float(tfs.sec) + 1e-9 * float(tfs.nanosec)
++        order = [list(jt.joint_names).index(n) for n in u.JOINT_NAMES] if jt.joint_names else list(range(6))
++        path = [[float(p.positions[k]) for k in order] for p in jt.points]
++    return plan_s + traj_s * float(getattr(u, 'REAL_TRAJ_SCALE', 1.0)), plan_s, traj_s, True, path, sol
++
++
++def straight_in_path(u, i, q_stand):
++    """N9p: the straight-in segment of pose i as a joint-space line [q_stand, q_grasp], q_grasp = the IK
++    goal at the grasp pose seeded from the stand-off goal (nearest full-turn equivalent). None when IK
++    fails or lands on another branch (any joint > 0.5 rad away: not the short straight move)."""
++    if q_stand is None:
++        return None
++    pose = u._get_candidate_pose(i)
++    qx, qy, qz, qw = u._get_approach_orientation(pose)
++    sol = u._solve_ik_seeded(pose, qx, qy, qz, qw, timeout_sec=0.6, log_debug=False,
++                             seed_joints=list(map(float, q_stand)))
++    if sol is None:
++        return None
++    q0 = np.asarray(q_stand, float)
++    q1 = np.asarray(sol, float)
++    if hasattr(u, '_nearest_equivalent'):
++        q1 = u._nearest_equivalent(q1, q0)
++    if np.max(np.abs(q1 - q0)) > 0.5:
++        return None
++    return [q0.tolist(), q1.tolist()]
++
++
++def make_camera_oracle(env):
++    """N9p act(obs, mask) for the perception env (see the module docstring). Returns (act, info);
++    info['decisions'] gets one record per pose decision."""
++    import torch
++    u = getattr(env, 'unwrapped', env)
++    if not hasattr(u, 'probe_contacts'):
++        raise SystemExit('[pose oracle] the camera oracle (N9p) needs the perception env (--perception)')
++    decisions = []
++
++    def selector_choice(obs, m):
++        mdl = getattr(u, '_ll_model', None)
++        if mdl is None:
++            return None
++        t = torch.as_tensor(obs, dtype=torch.float32, device=mdl.device).unsqueeze(0)
++        with torch.no_grad():
++            q = mdl.q_net(t).cpu().numpy()[0]
++        q[~np.asarray(m, dtype=bool)] = -1e9
++        return int(np.argmax(q))
++
++    def act(obs, mask):
++        m = np.asarray(mask, dtype=bool)
++        poses = np.flatnonzero(m[:-1])
++        if not len(poses):
++            return int(len(m) - 1)
++        rec = dict(target=None if getattr(u, 'target_idx', None) is None else int(u.target_idx),
++                   legal=[int(i) for i in poses], cost_s=[], eligible=[], firm=[], brush=[], straight_in=[])
++        cost = []
++        for i in poses:
++            c, ps, ts, ok, path, q_stand = plan_only_probe(u, int(i))
++            si = straight_in_path(u, int(i), q_stand) if ok else None
++            pc = u.probe_contacts(path if ok else None, si, u._get_candidate_pose(int(i))) if ok else None
++            elig = bool(ok and pc is not None and not pc['firm'])
++            cost.append(c if elig else np.inf)
++            rec['cost_s'].append(None if not np.isfinite(c) else round(float(c), 3))
++            rec['eligible'].append(elig)
++            rec['firm'].append([] if pc is None else pc['firm'])
++            rec['brush'].append([] if pc is None else pc['brush'])
++            rec['straight_in'].append(si is not None)
++        d = [goal_distance(u, int(i)) for i in poses]
++        short = int(poses[int(np.argmin(d))])
++        cost = np.asarray(cost, float)
++        fallback = not np.isfinite(cost).any()
++        choice = short if fallback else int(poses[int(np.argmin(cost))])
++        rec.update(goal_dist=[None if not np.isfinite(x) else round(float(x), 3) for x in d],
++                   oracle=choice, shortest=short, fallback=bool(fallback), selector=selector_choice(obs, m))
++        decisions.append(rec)
++        return choice
++    return act, dict(rule='oracle', knowledge='camera', tag='[oracle]',
++                     probe='plan_only stand-off + straight-in + envelope, scored on the truth (probe_contacts)',
++                     decisions=decisions)
+diff --git orange_rl/run_hier_eval_only.py orange_rl/run_hier_eval_only.py
+index d2d70a9..61e5b1f 100644
+--- orange_rl/run_hier_eval_only.py
++++ orange_rl/run_hier_eval_only.py
+@@ -154,8 +154,13 @@ _LL_TAG = ('' if os.path.abspath(LOW_LEVEL_CKPT).rstrip('/') in (_LL_DEFAULT, _L
+ # --pose-rule (2026-11-10, L1-RQ1h): the pose rule inside every option; non-default = own folder
+ from orange_rl.pose_rules import POSE_RULES as _POSE_RULES
+ POSE_RULE = sys.argv[sys.argv.index('--pose-rule') + 1] if '--pose-rule' in sys.argv else 'learned'
+-if POSE_RULE not in _POSE_RULES:
+-    raise SystemExit(f'--pose-rule {POSE_RULE!r}: choose from {", ".join(_POSE_RULES)}')
++# N9p (2026-11-27): --pose-rule oracle = the pose oracle under the CAMERA (pose_rules.make_camera_oracle;
++# [oracle], eval only, NOT a policy). Under full knowledge the oracle is N9 (run_fulltree_diagnostic.py).
++if POSE_RULE == 'oracle' and not PERCEPTION:
++    raise SystemExit('--pose-rule oracle is the CAMERA pose oracle (N9p): add --perception. The full-knowledge '
++                     'oracle (N9) is run_fulltree_diagnostic.py --baseline oracle')
++if POSE_RULE not in _POSE_RULES and POSE_RULE != 'oracle':
++    raise SystemExit(f'--pose-rule {POSE_RULE!r}: choose from {", ".join(_POSE_RULES)} (+ oracle with --perception)')
+ # --no-carry-down (S1, 2026-11-17): the drop-rule sensitivity run; fruit to fruit only, own folder
+ NO_CARRY_DOWN = '--no-carry-down' in sys.argv
+ if NO_CARRY_DOWN and not DIRECT:
+@@ -729,7 +734,22 @@ def main():
+     # ONE env for everything: evaluate() resets on FIXED eval seeds (EVAL_SEED_BASE),
+     # so the make_env seed is irrelevant -- all arms see the same held-out trees.
+     env = make_env(0, ll_model)
+-    if POSE_RULE != 'learned':      # L1-RQ1h: a heuristic pose rule executes inside every option
++    if POSE_RULE == 'oracle':       # N9p: the camera pose oracle; its per-decision log goes into each record
++        from orange_rl.pose_rules import make_camera_oracle
++        _act, _info = make_camera_oracle(env)
++        env.unwrapped._pose_rule = _act
++        _seen = [0]
++        _health_hook = _rh.EVAL_TREE_HOOK
++
++        def _oracle_hook(rec):
++            rec['oracle_decisions'] = list(_info['decisions'][_seen[0]:])
++            _seen[0] = len(_info['decisions'])
++            _health_hook(rec)
++        _rh.EVAL_TREE_HOOK = _oracle_hook
++        print('[pose oracle] [oracle] N9p under the CAMERA, NOT a policy: every legal pose is planned (plan only) '
++              'and scored against the truth (hidden fruit, detected fruit surfaces, unseen wood, backed fruit); '
++              f'firm contacts are not eligible; the selector {META["low_level"]} is only queried', flush=True)
++    elif POSE_RULE != 'learned':    # L1-RQ1h: a heuristic pose rule executes inside every option
+         from orange_rl.pose_rules import make_pose_rule
+         _act, _info = make_pose_rule(POSE_RULE, env, topology=CONDITION)
+         env.unwrapped._pose_rule = _act

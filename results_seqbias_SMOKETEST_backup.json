@@ -1,0 +1,22 @@
+[
+  {
+    "oranges_cleared_mean": 2.6,
+    "oranges_cleared_std": 1.4966629547095767,
+    "ep_len_mean": 8.0,
+    "successes": 13,
+    "skips": 10,
+    "collisions": 0,
+    "masking_overhead_s_mean": 0.2545206069946289,
+    "per_episode_cleared": [
+      3,
+      3,
+      5,
+      1,
+      1
+    ],
+    "occlusion_lambda": 0.5,
+    "gamma": 0.95,
+    "seed": 0,
+    "train_seconds": 1359.9713706970215
+  }
+]

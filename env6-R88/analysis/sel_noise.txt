@@ -1,0 +1,4 @@
+basket seed 0: K=5; noise SD per model ~4.1 fruit/h; SD of snapshot scores 3.0; observed winner - grid mean +4.1; expected from noise alone +4.8
+basket seed 1: K=5; noise SD per model ~6.3 fruit/h; SD of snapshot scores 2.4; observed winner - grid mean +1.9; expected from noise alone +7.4
+direct seed 0: K=10; noise SD per model ~5.9 fruit/h; SD of snapshot scores 4.6; observed winner - grid mean +7.2; expected from noise alone +9.0
+direct seed 1: K=5; noise SD per model ~6.5 fruit/h; SD of snapshot scores 3.0; observed winner - grid mean +4.8; expected from noise alone +7.5

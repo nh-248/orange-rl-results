@@ -1,0 +1,17 @@
+A = eval_v6_perception_touch_direct_llv4d_ft  {'low_level': 'lowlevel_v4d_ft_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88', 'topology': 'direct', 'contact_rule': 'severity', 'camera_mount': {'position': [-0.985, 0.174, 0.15], 'tilt_deg': 30.0, 'pan_deg': -65.0, 'hfov_deg': 69.4, 'vfov_deg': 42.5, 'source': '/home/eue/agri_ws/src/orange_rl/config/rig.yaml'}}
+B = eval_v6_direct_llv4d_ft  {'low_level': 'lowlevel_v4d_ft_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88', 'topology': 'direct'}
+rule        A       B     A - B (95% CI)          P(>0)  picks A/B  time/tree A/B   s/pick A/B
+nearest    151.3   202.2   -50.9 ( -67.3 to  -34.2)  0.000  107/165   54.9/ 67.9  15.38/12.35  [n_reach differs]
+quickest   160.2   199.3   -39.1 ( -57.7 to  -21.0)  0.000  111/160   53.1/ 66.3  14.36/12.44  [n_reach differs]
+easiest    151.7   193.8   -42.1 ( -61.6 to  -23.5)  0.000  108/159   55.4/ 68.5  15.39/12.92  [n_reach differs]
+lam0.5     154.9   200.9   -46.0 ( -64.6 to  -27.2)  0.000  109/162   54.5/ 66.8  14.99/12.37  [n_reach differs]
+lam1.0     153.1   202.2   -49.1 ( -69.6 to  -29.2)  0.000  110/159   56.2/ 64.4  15.34/12.14  [n_reach differs]
+keystone   154.0   199.3   -45.4 ( -63.5 to  -28.0)  0.000  108/161   54.2/ 66.9  15.05/12.47  [n_reach differs]
+random     142.8   186.4   -43.6 ( -62.7 to  -23.1)  0.000  109/165   61.6/ 76.2  16.95/13.86  [n_reach differs]
+tsp        147.8   203.2   -55.4 ( -75.9 to  -35.6)  0.000  111/160   60.1/ 64.5  16.25/12.09  [n_reach differs]
+best A quickest 160.2; best B tsp 203.2; best - best -43.0 (-63.2 to -24.2)
+quickest - nearest in A: +8.9 (-3.6 to +22.2)
+quickest - nearest in B: -2.9 (-10.5 to +4.5)
+ranking A: ['quickest', 'lam0.5', 'keystone', 'lam1.0', 'easiest', 'nearest', 'tsp', 'random']
+ranking B: ['tsp', 'lam1.0', 'nearest', 'lam0.5', 'keystone', 'quickest', 'easiest', 'random']
+health A (B): escape_failed=5(9)  escape_ok=178(118)  end_stow_failed=0(4)  exec_start_rejected=0(168)  exec_start_retry_gave_up=0(48)  release_high_drop=223(314)  release_in_place=856(1260)  release_on_net=669(1055)  release_on_apron=183(192)  release_carry_down=636(896)  release_carry_down_failed=54(87)  census_deadlock_fruit=112(88)  retreat_failed=20(54)

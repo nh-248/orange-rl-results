@@ -1,0 +1,32 @@
+== basket [full knowledge], hier_v9if, selection trees 9200-9229, tau 30 s
+nearest: 164.3 fruit/h
+-- seed 0: grid [1000, 2000, 3000, 4000, 5000]
+   s0@1000     163.4  - nearest   -0.9 (  -5.9 to   +4.0)  left 4
+   s0@2000     160.8  - nearest   -3.5 ( -13.6 to   +4.4)  left 5
+   s0@3000     165.5  - nearest   +1.2 (  -6.4 to   +9.2)  left 5
+   s0@4000     158.8  - nearest   -5.5 ( -15.8 to   +3.6)  left 7
+   s0@5000     158.7  - nearest   -5.6 ( -15.7 to   +1.6)  left 9
+   learned0    162.8  - nearest   -1.4 (  -9.3 to   +6.5)  left 5
+   final0      160.7  - nearest   -3.6 ( -11.6 to   +3.9)  left 7
+   R111 WINNER seed 0: s0@3000 (165.5); runner-up s0@1000 (163.4), gap +2.2
+   winner - end model +4.9 (-2.7 to +12.0)
+   noise: s0@5000 vs final0, weights DIFFER (5a1114692067 / 439703e3b227): -1.9 (-14.1 to +8.4); per-tree SD of the difference 32.4, trees differing 30/30
+   on VALIDATION (9000-9029): evaluated arms ['final0', 'lam1.0', 'learned0', 's0@2500']; winner s0@3000 NOT evaluated
+      val learned0    168.7 - nearest   +2.2 (  -3.6 to   +7.7)
+      val final0      165.5 - nearest   -1.1 (  -6.8 to   +4.2)
+      val s0@2500     167.3 - nearest   +0.8 (  -4.3 to   +5.5)
+-- seed 1: grid [1000, 2000, 3000, 4000, 5000]
+   s1@1000     168.0  - nearest   +3.7 (  -3.1 to  +10.6)  left 1
+   s1@2000     166.0  - nearest   +1.7 (  -4.6 to   +8.5)  left 1
+   s1@3000     168.2  - nearest   +4.0 (  -4.2 to  +12.4)  left 4
+   s1@4000     168.6  - nearest   +4.3 (  -3.0 to  +12.0)  left 2
+   s1@5000     162.9  - nearest   -1.4 ( -10.0 to   +6.9)  left 0
+   learned1    166.7  - nearest   +2.4 (  -3.1 to   +8.2)  left 1
+   final1      155.8  - nearest   -8.5 ( -26.0 to   +3.7)  left 1
+   R111 WINNER seed 1: s1@4000 (168.6); runner-up s1@3000 (168.2), gap +0.4
+   winner - end model +12.8 (-0.2 to +30.4)
+   noise: s1@5000 vs final1, weights DIFFER (a69339e87620 / acedb42ac411): +7.0 (-9.5 to +25.6); per-tree SD of the difference 36.3, trees differing 30/30
+   on VALIDATION (9000-9029): evaluated arms ['final1', 'learned1', 's1@2500']; winner s1@4000 NOT evaluated
+      val learned1    169.5 - nearest   +2.9 (  -3.7 to   +9.5)
+      val final1      169.5 - nearest   +3.0 (  -2.5 to   +8.1)
+      val s1@2500     168.1 - nearest   +1.5 (  -6.1 to   +9.3)

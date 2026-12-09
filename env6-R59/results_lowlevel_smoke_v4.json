@@ -1,0 +1,329 @@
+[
+  {
+    "mean_episode_reachable_clearance": 0.669047619047619,
+    "std_episode_reachable_clearance": 0.19520905707399647,
+    "reachable_clearance": 0.7,
+    "mean_episode_clearance": 0.3138888888888889,
+    "std_episode_clearance": 0.10460094657645962,
+    "fully_cleared_reachable_frac": 0.0,
+    "ep_time_s_mean": 82.57682052493219,
+    "cleared_per_episode": [
+      2,
+      6,
+      6
+    ],
+    "ep_times_per_episode": [
+      44.02577691978577,
+      99.89880941534486,
+      103.8058752396659
+    ],
+    "fallback_trees": 0,
+    "trees_only_reachable_clearance": 0.669047619047619,
+    "trees_only_ep_time_s_mean": 82.57682052493219,
+    "trees_only_picks_per_min": 3.3907820405298894,
+    "picks_per_min": 3.3907820405298894,
+    "time_discounted_picks_mean": 3.665941953059198,
+    "pose_success_rate": 0.56,
+    "ep_len_mean": 26.666666666666668,
+    "ep_len_std": 1.8856180831641267,
+    "skips_per_episode": 18.333333333333332,
+    "plan_fails_per_episode": 3.6666666666666665,
+    "collisions_per_episode": 0.0,
+    "oranges_cleared_mean": 4.666666666666667,
+    "oranges_spawned_mean": 14.333333333333334,
+    "oranges_reachable_mean": 6.666666666666667,
+    "masking_overhead_s_mean": 1.6322280565897624,
+    "per_episode_cleared": [
+      2,
+      6,
+      6
+    ],
+    "per_episode_spawned": [
+      12,
+      16,
+      15
+    ],
+    "per_episode_reachable": [
+      5,
+      8,
+      7
+    ],
+    "per_episode_cleared_reachable": [
+      2,
+      6,
+      6
+    ],
+    "per_episode_time_s": [
+      44.0,
+      99.9,
+      103.8
+    ],
+    "per_episode_fallback": [
+      false,
+      false,
+      false
+    ],
+    "planned_attempts": 19,
+    "planned_success_rate": 0.7368421052631579,
+    "ik_failed_attempts": 5,
+    "goal_dist_median": 6.023,
+    "goal_dist_median_success": 5.7115,
+    "goal_dist_median_fail": 6.541,
+    "goal_dist_first_median": 8.68,
+    "goal_far_share": 0.0,
+    "goal_far_share_first": 0.47368421052631576,
+    "ik_calls_median": 12.0,
+    "planned_detail": [
+      {
+        "dist": 5.586,
+        "maxj": 1.994,
+        "ok": true,
+        "plan_s": 3.78,
+        "traj_s": 3.57,
+        "first": 5.586,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 8.053,
+        "maxj": 2.754,
+        "ok": true,
+        "plan_s": 2.22,
+        "traj_s": 2.08,
+        "first": 13.826,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 5.089,
+        "maxj": 1.466,
+        "ok": false,
+        "plan_s": 0.11,
+        "traj_s": 1.94,
+        "first": 5.089,
+        "calls": 1,
+        "code": -2
+      },
+      {
+        "dist": 6.192,
+        "maxj": 1.776,
+        "ok": false,
+        "plan_s": 0.13,
+        "traj_s": 1.98,
+        "first": 6.192,
+        "calls": 12,
+        "code": -2
+      },
+      {
+        "dist": 7.1,
+        "maxj": 1.809,
+        "ok": false,
+        "plan_s": 0.1,
+        "traj_s": 2.06,
+        "first": 18.685,
+        "calls": 12,
+        "code": -2
+      },
+      {
+        "dist": 8.578,
+        "maxj": 3.035,
+        "ok": false,
+        "plan_s": 0.12,
+        "traj_s": 2.71,
+        "first": 14.168,
+        "calls": 12,
+        "code": -2
+      },
+      {
+        "dist": 6.541,
+        "maxj": 1.792,
+        "ok": false,
+        "plan_s": 0.11,
+        "traj_s": 2.03,
+        "first": 17.601,
+        "calls": 12,
+        "code": -2
+      },
+      {
+        "dist": 5.504,
+        "maxj": 1.867,
+        "ok": true,
+        "plan_s": 1.81,
+        "traj_s": 1.64,
+        "first": 8.68,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 5.651,
+        "maxj": 2.064,
+        "ok": true,
+        "plan_s": 1.9,
+        "traj_s": 1.72,
+        "first": 18.856,
+        "calls": 7,
+        "code": 1
+      },
+      {
+        "dist": 5.296,
+        "maxj": 2.148,
+        "ok": true,
+        "plan_s": 1.96,
+        "traj_s": 1.78,
+        "first": 5.296,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 5.233,
+        "maxj": 2.002,
+        "ok": true,
+        "plan_s": 5.85,
+        "traj_s": 5.58,
+        "first": 5.233,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 4.101,
+        "maxj": 1.198,
+        "ok": true,
+        "plan_s": 2.54,
+        "traj_s": 2.32,
+        "first": 4.101,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 5.772,
+        "maxj": 1.631,
+        "ok": true,
+        "plan_s": 3.49,
+        "traj_s": 3.28,
+        "first": 16.904,
+        "calls": 2,
+        "code": 1
+      },
+      {
+        "dist": 6.666,
+        "maxj": 2.607,
+        "ok": true,
+        "plan_s": 2.17,
+        "traj_s": 2.0,
+        "first": 13.97,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 1.955,
+        "maxj": 1.136,
+        "ok": true,
+        "plan_s": 1.37,
+        "traj_s": 1.23,
+        "first": 1.955,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 6.276,
+        "maxj": 1.968,
+        "ok": true,
+        "plan_s": 3.08,
+        "traj_s": 2.89,
+        "first": 6.276,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 7.064,
+        "maxj": 2.892,
+        "ok": true,
+        "plan_s": 2.28,
+        "traj_s": 2.14,
+        "first": 11.22,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 6.023,
+        "maxj": 2.001,
+        "ok": true,
+        "plan_s": 2.8,
+        "traj_s": 2.56,
+        "first": 16.311,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 7.39,
+        "maxj": 2.228,
+        "ok": true,
+        "plan_s": 3.13,
+        "traj_s": 2.94,
+        "first": 7.39,
+        "calls": 12,
+        "code": 1
+      }
+    ],
+    "pose_chosen": [
+      1,
+      0,
+      2,
+      1,
+      0,
+      0,
+      1,
+      4,
+      4,
+      3,
+      2,
+      7,
+      55
+    ],
+    "pose_picked": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      4,
+      2,
+      0,
+      5,
+      0
+    ],
+    "fruit_per_hour": 149.2314307835629,
+    "rho_fruit_per_h": 159.69584331105278,
+    "best_fruit_per_hour": 108.62299467053964,
+    "env_revision": "6-R59",
+    "occlusion_lambda": 0.0,
+    "seed": 0,
+    "model": "lowlevel_smoke_v4",
+    "evaluated": "final",
+    "gamma_fallback": 0.95,
+    "smdp_gamma": 0.95,
+    "smdp_t0": 10.0,
+    "total_timesteps": 300,
+    "train_seconds": 1344.0366542339325,
+    "spawn_stats_session": {
+      "episodes": 24,
+      "trees": 24,
+      "census_deadlock_fruit": 4,
+      "scene_objects_purged": 262,
+      "retreat_ok": 102,
+      "deposit_ok": 112,
+      "retreat_failed": 5,
+      "reject_fruit_deadlock": 4,
+      "plan_fail_code_99999": 1,
+      "plan_fail_instant": 6,
+      "retreat_skipped": 6,
+      "reject_no_reach": 5,
+      "recovery_failed": 1,
+      "deposit_failed": 1,
+      "plan_fail_code_-2": 5
+    }
+  }
+]

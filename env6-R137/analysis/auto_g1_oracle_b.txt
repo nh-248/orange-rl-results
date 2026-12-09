@@ -1,0 +1,5 @@
+== g1_oracle_b [camera] [basket] 6-R137; file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_poseoracle_armsnearest/eval_curves_v6_perception_touch_poseoracle_armsnearest.json
+   meta: low level lowlevel_v4_lambda0.0_seed0_selected, pose rule oracle, policies_from 6-R88
+   nearest   fruit/h  144.6  picks/tree 3.78
+             firm 22  wood 72  brushes 171  stops 70 (reversed ok 70)  plan_fail 44 | instant plan failures 3  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+HEALTH LIMITS: PASS

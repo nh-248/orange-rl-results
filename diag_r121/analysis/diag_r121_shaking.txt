@@ -1,0 +1,32 @@
+== deviation events (18): speed at the event, displacement over the previous 100 ms / 1 s, controller error, time since the previous SUCCEEDED execution ended
+  1795960057.270  dev 0.0117  speed 1.591 rad/s  moved 100ms 0.0589  1s 0.1838  ctrl err 0.0378  since end   0.01 s
+  1795960068.380  dev 0.0143  speed 0.404 rad/s  moved 100ms 0.0090  1s 0.0139  ctrl err 0.0275  since end   3.23 s
+  1795960068.388  dev 0.0175  speed 1.234 rad/s  moved 100ms 0.0218  1s 0.0231  ctrl err 0.0063  since end   3.24 s
+  1795960068.392  dev 0.0130  speed 2.074 rad/s  moved 100ms 0.0974  1s 0.1359  ctrl err 0.0956  since end   3.24 s
+  1795960068.688  dev 0.0168  speed 0.161 rad/s  moved 100ms 0.1074  1s 0.0570  ctrl err 0.0756  since end   3.54 s
+  1795960093.623  dev 0.0535  speed 17.900 rad/s  moved 100ms 0.7074  1s 0.6296  ctrl err 0.2375  since end   3.24 s
+  1795960093.630  dev 0.0659  speed 13.709 rad/s  moved 100ms 0.5263  1s 0.3383  ctrl err 0.2439  since end   3.25 s
+  1795960093.636  dev 0.0420  speed 13.747 rad/s  moved 100ms 0.5655  1s 0.1255  ctrl err 0.1479  since end   3.26 s
+  1795960094.353  dev 0.0337  speed 10.007 rad/s  moved 100ms 0.2332  1s 0.2866  ctrl err 0.0900  since end   3.97 s
+  1795960094.358  dev 0.0495  speed 0.599 rad/s  moved 100ms 0.4219  1s 0.3369  ctrl err 0.0920  since end   3.98 s
+  1795960094.363  dev 0.0424  speed 1.860 rad/s  moved 100ms 0.3988  1s 0.6960  ctrl err 0.0830  since end   3.98 s
+  1795960094.369  dev 0.0256  speed 2.971 rad/s  moved 100ms 0.2398  1s 0.5457  ctrl err 0.2176  since end   3.99 s
+  1795960248.607  dev 0.0225  speed 0.326 rad/s  moved 100ms 0.0029  1s 0.0101  ctrl err 0.0260  since end   4.11 s
+  1795960249.343  dev 0.0240  speed 1.135 rad/s  moved 100ms 0.0120  1s 0.0028  ctrl err 0.0285  since end   4.85 s
+  1795960250.042  dev 0.0237  speed 0.363 rad/s  moved 100ms 0.0304  1s 0.0107  ctrl err 0.0168  since end   5.55 s
+  1795960761.594  dev 0.0112  speed 0.979 rad/s  moved 100ms 0.0290  1s 0.1739  ctrl err 0.0160  since end   0.01 s
+  1795960773.922  dev 0.0367  speed 1.159 rad/s  moved 100ms 0.0064  1s 0.0051  ctrl err 0.0299  since end   3.32 s
+  1795960774.211  dev 0.0553  speed 0.258 rad/s  moved 100ms 0.0212  1s 0.0173  ctrl err 0.0486  since end   3.61 s
+== all executions that STARTED fine: speed and controller error at their start
+  n 272  speed median 0.0000  95% 0.0031  max 1.565; ctrl err median 0.0000 95% 0.0001
+== settling after each SUCCEEDED end: speed and controller error at +0, +0.1, +0.3, +1 s (medians, 95th pct)
+  +0.0 s: speed median 0.0000 p95 0.0272; err median 0.0000 p95 0.0001
+  +0.1 s: speed median 0.0000 p95 0.2460; err median 0.0000 p95 0.0005
+  +0.3 s: speed median 0.0000 p95 0.8440; err median 0.0000 p95 0.0017
+  +1.0 s: speed median 0.0000 p95 1.9135; err median 0.0000 p95 0.0038
+sim stamps look like [14.922 14.924]  wall [1.79595938e+09 1.79595938e+09]
+windows 2885; holding 1797; holding but error > 0.02 rad (shaking) 118 (6.6% of holding)
+real-time factor: median 1.00; while shaking 1.00; holding still 1.00
+joint_states msgs per 0.5 s: median 250; shaking 250
+shaking episodes: 7; durations s: [16.5, 3.5, 4.0, 8.5, 5.5, 17.0, 4.0]
+episode start times (wall): [1795959593.2, 1795959761.7, 1795960065.2, 1795960090.7, 1795960244.7, 1795960275.7, 1795960770.7]

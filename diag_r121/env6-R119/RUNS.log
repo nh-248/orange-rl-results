@@ -1,0 +1,1 @@
+2026-11-29 15:36:27  run_hier_eval_only.py  --direct --low-level /home/eue/agri_ws/experiment_results/diag_r121/env6-R119/lowlevel_v4d_ft_lambda0.0_seed0_selected --models hier_v9ifd --seeds 0 --arms nearest,learned --trees 9 --cross-version  commit b4b2917

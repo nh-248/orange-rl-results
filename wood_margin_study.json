@@ -1,0 +1,1311 @@
+{
+ "margins": [
+  0.0,
+  0.005,
+  0.01
+ ],
+ "trees": {
+  "9000": {
+   "n_fruit": 11,
+   "0": {
+    "reachable": 4,
+    "ik_poses": 28,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     4,
+     9,
+     10
+    ]
+   },
+   "0.005": {
+    "reachable": 4,
+    "ik_poses": 24,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     4,
+     9,
+     10
+    ]
+   },
+   "0.01": {
+    "reachable": 4,
+    "ik_poses": 25,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     4,
+     9,
+     10
+    ]
+   }
+  },
+  "9001": {
+   "n_fruit": 10,
+   "0": {
+    "reachable": 4,
+    "ik_poses": 41,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "0.005": {
+    "reachable": 4,
+    "ik_poses": 38,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "0.01": {
+    "reachable": 4,
+    "ik_poses": 33,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "9002": {
+   "n_fruit": 13,
+   "0": {
+    "reachable": 6,
+    "ik_poses": 31,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     9
+    ]
+   },
+   "0.005": {
+    "reachable": 6,
+    "ik_poses": 29,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     9
+    ]
+   },
+   "0.01": {
+    "reachable": 6,
+    "ik_poses": 29,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     9
+    ]
+   }
+  },
+  "9003": {
+   "n_fruit": 9,
+   "0": {
+    "reachable": 7,
+    "ik_poses": 41,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   "0.005": {
+    "reachable": 7,
+    "ik_poses": 44,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 42,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  "9004": {
+   "n_fruit": 11,
+   "0": {
+    "reachable": 7,
+    "ik_poses": 32,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     3,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "0.005": {
+    "reachable": 7,
+    "ik_poses": 29,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     3,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 33,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     3,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "9005": {
+   "n_fruit": 16,
+   "0": {
+    "reachable": 10,
+    "ik_poses": 66,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "0.005": {
+    "reachable": 10,
+    "ik_poses": 63,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "0.01": {
+    "reachable": 10,
+    "ik_poses": 62,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     7,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "9006": {
+   "n_fruit": 13,
+   "0": {
+    "reachable": 7,
+    "ik_poses": 53,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     5,
+     7,
+     8,
+     10,
+     11
+    ]
+   },
+   "0.005": {
+    "reachable": 7,
+    "ik_poses": 50,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     5,
+     7,
+     8,
+     10,
+     11
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 47,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     5,
+     7,
+     8,
+     10,
+     11
+    ]
+   }
+  },
+  "9007": {
+   "n_fruit": 16,
+   "0": {
+    "reachable": 8,
+    "ik_poses": 39,
+    "home_ok": true,
+    "reach_ids": [
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     13
+    ]
+   },
+   "0.005": {
+    "reachable": 8,
+    "ik_poses": 43,
+    "home_ok": true,
+    "reach_ids": [
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     13
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 39,
+    "home_ok": true,
+    "reach_ids": [
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "9008": {
+   "n_fruit": 14,
+   "0": {
+    "reachable": 7,
+    "ik_poses": 47,
+    "home_ok": true,
+    "reach_ids": [
+     5,
+     6,
+     8,
+     9,
+     10,
+     12,
+     13
+    ]
+   },
+   "0.005": {
+    "reachable": 8,
+    "ik_poses": 49,
+    "home_ok": true,
+    "reach_ids": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 49,
+    "home_ok": true,
+    "reach_ids": [
+     5,
+     6,
+     8,
+     9,
+     10,
+     12,
+     13
+    ]
+   }
+  },
+  "9009": {
+   "n_fruit": 10,
+   "0": {
+    "reachable": 2,
+    "ik_poses": 25,
+    "home_ok": true,
+    "reach_ids": [
+     6,
+     7
+    ]
+   },
+   "0.005": {
+    "reachable": 2,
+    "ik_poses": 23,
+    "home_ok": true,
+    "reach_ids": [
+     6,
+     7
+    ]
+   },
+   "0.01": {
+    "reachable": 2,
+    "ik_poses": 25,
+    "home_ok": true,
+    "reach_ids": [
+     6,
+     7
+    ]
+   }
+  },
+  "9010": {
+   "n_fruit": 16,
+   "0": {
+    "reachable": 8,
+    "ik_poses": 40,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     4,
+     5,
+     8,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   "0.005": {
+    "reachable": 8,
+    "ik_poses": 41,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     4,
+     5,
+     8,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   "0.01": {
+    "reachable": 8,
+    "ik_poses": 40,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     4,
+     5,
+     8,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "9011": {
+   "n_fruit": 11,
+   "0": {
+    "reachable": 4,
+    "ik_poses": 17,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "0.005": {
+    "reachable": 4,
+    "ik_poses": 19,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "0.01": {
+    "reachable": 4,
+    "ik_poses": 17,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "9012": {
+   "n_fruit": 15,
+   "0": {
+    "reachable": 4,
+    "ik_poses": 39,
+    "home_ok": true,
+    "reach_ids": [
+     3,
+     4,
+     9,
+     13
+    ]
+   },
+   "0.005": {
+    "reachable": 4,
+    "ik_poses": 38,
+    "home_ok": true,
+    "reach_ids": [
+     3,
+     4,
+     9,
+     13
+    ]
+   },
+   "0.01": {
+    "reachable": 4,
+    "ik_poses": 39,
+    "home_ok": true,
+    "reach_ids": [
+     3,
+     4,
+     9,
+     13
+    ]
+   }
+  },
+  "9013": {
+   "n_fruit": 15,
+   "0": {
+    "reachable": 7,
+    "ik_poses": 29,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "0.005": {
+    "reachable": 7,
+    "ik_poses": 31,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 32,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     5,
+     6,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "9014": {
+   "n_fruit": 14,
+   "0": {
+    "reachable": 6,
+    "ik_poses": 51,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     5,
+     11,
+     13
+    ]
+   },
+   "0.005": {
+    "reachable": 6,
+    "ik_poses": 49,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     5,
+     11,
+     13
+    ]
+   },
+   "0.01": {
+    "reachable": 6,
+    "ik_poses": 50,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     5,
+     11,
+     13
+    ]
+   }
+  },
+  "9015": {
+   "n_fruit": 12,
+   "0": {
+    "reachable": 7,
+    "ik_poses": 50,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     11
+    ]
+   },
+   "0.005": {
+    "reachable": 7,
+    "ik_poses": 51,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     11
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 47,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     11
+    ]
+   }
+  },
+  "9016": {
+   "n_fruit": 16,
+   "0": {
+    "reachable": 7,
+    "ik_poses": 47,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     13,
+     14
+    ]
+   },
+   "0.005": {
+    "reachable": 7,
+    "ik_poses": 47,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     13,
+     14
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 46,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     13,
+     14
+    ]
+   }
+  },
+  "9017": {
+   "n_fruit": 10,
+   "0": {
+    "reachable": 5,
+    "ik_poses": 36,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     5,
+     6,
+     7,
+     9
+    ]
+   },
+   "0.005": {
+    "reachable": 5,
+    "ik_poses": 36,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     5,
+     6,
+     7,
+     9
+    ]
+   },
+   "0.01": {
+    "reachable": 5,
+    "ik_poses": 33,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     5,
+     6,
+     7,
+     9
+    ]
+   }
+  },
+  "9018": {
+   "n_fruit": 14,
+   "0": {
+    "reachable": 7,
+    "ik_poses": 42,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     5,
+     7,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   "0.005": {
+    "reachable": 7,
+    "ik_poses": 42,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     5,
+     7,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 43,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     5,
+     7,
+     8,
+     9,
+     11,
+     12
+    ]
+   }
+  },
+  "9019": {
+   "n_fruit": 9,
+   "0": {
+    "reachable": 3,
+    "ik_poses": 23,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     7,
+     8
+    ]
+   },
+   "0.005": {
+    "reachable": 3,
+    "ik_poses": 23,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     7,
+     8
+    ]
+   },
+   "0.01": {
+    "reachable": 3,
+    "ik_poses": 23,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     7,
+     8
+    ]
+   }
+  },
+  "9020": {
+   "n_fruit": 15,
+   "0": {
+    "reachable": 9,
+    "ik_poses": 56,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     8,
+     11,
+     12,
+     13
+    ]
+   },
+   "0.005": {
+    "reachable": 9,
+    "ik_poses": 57,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     8,
+     11,
+     12,
+     13
+    ]
+   },
+   "0.01": {
+    "reachable": 9,
+    "ik_poses": 50,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     8,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "9021": {
+   "n_fruit": 12,
+   "0": {
+    "reachable": 7,
+    "ik_poses": 32,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "0.005": {
+    "reachable": 7,
+    "ik_poses": 32,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 30,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  "9022": {
+   "n_fruit": 12,
+   "0": {
+    "reachable": 8,
+    "ik_poses": 44,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     10,
+     11
+    ]
+   },
+   "0.005": {
+    "reachable": 8,
+    "ik_poses": 43,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     10,
+     11
+    ]
+   },
+   "0.01": {
+    "reachable": 8,
+    "ik_poses": 42,
+    "home_ok": true,
+    "reach_ids": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     10,
+     11
+    ]
+   }
+  },
+  "9023": {
+   "n_fruit": 14,
+   "0": {
+    "reachable": 10,
+    "ik_poses": 38,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     4,
+     6,
+     7,
+     8,
+     10,
+     11,
+     13
+    ]
+   },
+   "0.005": {
+    "reachable": 10,
+    "ik_poses": 37,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     4,
+     6,
+     7,
+     8,
+     10,
+     11,
+     13
+    ]
+   },
+   "0.01": {
+    "reachable": 10,
+    "ik_poses": 37,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     4,
+     6,
+     7,
+     8,
+     10,
+     11,
+     13
+    ]
+   }
+  },
+  "9024": {
+   "n_fruit": 18,
+   "0": {
+    "reachable": 7,
+    "ik_poses": 41,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     4,
+     8,
+     11,
+     12,
+     14
+    ]
+   },
+   "0.005": {
+    "reachable": 7,
+    "ik_poses": 39,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     4,
+     8,
+     11,
+     12,
+     14
+    ]
+   },
+   "0.01": {
+    "reachable": 7,
+    "ik_poses": 39,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     4,
+     8,
+     11,
+     12,
+     14
+    ]
+   }
+  },
+  "9025": {
+   "n_fruit": 18,
+   "0": {
+    "reachable": 10,
+    "ik_poses": 63,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     10,
+     14,
+     15,
+     16
+    ]
+   },
+   "0.005": {
+    "reachable": 10,
+    "ik_poses": 61,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     10,
+     14,
+     15,
+     16
+    ]
+   },
+   "0.01": {
+    "reachable": 10,
+    "ik_poses": 61,
+    "home_ok": true,
+    "reach_ids": [
+     2,
+     3,
+     4,
+     5,
+     8,
+     9,
+     10,
+     14,
+     15,
+     16
+    ]
+   }
+  },
+  "9026": {
+   "n_fruit": 13,
+   "0": {
+    "reachable": 6,
+    "ik_poses": 49,
+    "home_ok": true,
+    "reach_ids": [
+     3,
+     4,
+     5,
+     8,
+     9,
+     12
+    ]
+   },
+   "0.005": {
+    "reachable": 6,
+    "ik_poses": 49,
+    "home_ok": true,
+    "reach_ids": [
+     3,
+     4,
+     5,
+     8,
+     9,
+     12
+    ]
+   },
+   "0.01": {
+    "reachable": 6,
+    "ik_poses": 50,
+    "home_ok": true,
+    "reach_ids": [
+     3,
+     4,
+     5,
+     8,
+     9,
+     12
+    ]
+   }
+  },
+  "9027": {
+   "n_fruit": 10,
+   "0": {
+    "reachable": 4,
+    "ik_poses": 27,
+    "home_ok": true,
+    "reach_ids": [
+     5,
+     7,
+     8,
+     9
+    ]
+   },
+   "0.005": {
+    "reachable": 4,
+    "ik_poses": 24,
+    "home_ok": true,
+    "reach_ids": [
+     5,
+     7,
+     8,
+     9
+    ]
+   },
+   "0.01": {
+    "reachable": 4,
+    "ik_poses": 25,
+    "home_ok": true,
+    "reach_ids": [
+     5,
+     7,
+     8,
+     9
+    ]
+   }
+  },
+  "9028": {
+   "n_fruit": 12,
+   "0": {
+    "reachable": 8,
+    "ik_poses": 38,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     8,
+     9,
+     10
+    ]
+   },
+   "0.005": {
+    "reachable": 8,
+    "ik_poses": 36,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     8,
+     9,
+     10
+    ]
+   },
+   "0.01": {
+    "reachable": 8,
+    "ik_poses": 39,
+    "home_ok": true,
+    "reach_ids": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "9029": {
+   "n_fruit": 16,
+   "0": {
+    "reachable": 5,
+    "ik_poses": 41,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     6,
+     9,
+     10,
+     11
+    ]
+   },
+   "0.005": {
+    "reachable": 5,
+    "ik_poses": 43,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     6,
+     9,
+     10,
+     11
+    ]
+   },
+   "0.01": {
+    "reachable": 5,
+    "ik_poses": 40,
+    "home_ok": true,
+    "reach_ids": [
+     4,
+     6,
+     9,
+     10,
+     11
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+2026-11-29 14:57:23 chain started (pid 2130742)
+2026-11-29 14:57:23 settings check PASS (code ef5c590)
+2026-11-29 14:59:23 START cam_rules_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_rules_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --perception --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R88/lowlevel_v4_lambda0.0_seed0_selected --ll-revision 6-R88
+2026-11-29 15:04:35 STOPPED BY HAND (agri-ws-17): start state in collision after touch discovery (wood + fruit); a design decision for the user, see ROBUSTNESS_PLAN ISSUES

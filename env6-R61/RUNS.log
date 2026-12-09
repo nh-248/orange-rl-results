@@ -1,0 +1,19 @@
+2026-11-09 13:12:03  run_fulltree_diagnostic.py  --direct --smoke  commit e5ac50f
+2026-11-09 13:47:49  run_fulltree_diagnostic.py  --seeds 0  commit 949b144
+2026-11-10 07:02:43  run_fulltree_diagnostic.py  --baseline random  commit 554a3b9
+2026-11-10 07:59:35  run_fulltree_diagnostic.py  --direct --seeds 0  commit 88e61a7
+2026-11-10 15:07:49  run_fulltree_diagnostic.py  --direct --baseline random  commit 253ce6c
+2026-11-10 15:55:22  run_fulltree_diagnostic.py  --baseline shortest  commit d9d1417
+2026-11-10 16:45:23  run_fulltree_diagnostic.py  --baseline fixed  commit d9d1417
+2026-11-10 17:35:54  run_fulltree_diagnostic.py  --direct --baseline shortest  commit d9d1417
+2026-11-10 18:23:54  run_fulltree_diagnostic.py  --direct --baseline fixed  commit d9d1417
+2026-11-10 19:11:25  run_fulltree_diagnostic.py  --eval-model /home/eue/agri_ws/experiment_results/env6-R61/lowlevel_v4_lambda0.0_seed0_selected.zip --occlusion-lambda 1.0  commit d9d1417
+2026-11-10 19:59:56  run_fulltree_diagnostic.py  --baseline random --occlusion-lambda 1.0  commit d9d1417
+2026-11-10 20:51:26  run_fulltree_diagnostic.py  --baseline shortest --occlusion-lambda 1.0  commit d9d1417
+2026-11-11 13:45:47  run_hier_eval_only.py    commit d030457
+2026-11-12 13:25:07  run_hier_eval_only.py  --direct  commit f1ce13e
+2026-11-12 18:37:12  run_hier_eval_only.py  --direct  commit f1ce13e
+2026-11-13 14:11:41  run_hier_eval_only.py  --direct --leave-arms  commit 17d67cb
+2026-11-13 15:53:32  measure_net_floor.py    commit 31035e4
+2026-11-13 16:40:13  run_hier_eval_only.py  --pose-rule shortest  commit 868b7ae
+2026-11-13 22:21:45  run_hier_eval_only.py  --direct --pose-rule shortest  commit 868b7ae

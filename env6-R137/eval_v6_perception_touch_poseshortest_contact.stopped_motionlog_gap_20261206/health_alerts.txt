@@ -1,0 +1,3 @@
+2026-12-06 18:46:09 nearest tree 9001: 2 reachable fruit can never be freed (census deadlock)
+2026-12-06 18:49:12 nearest tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-12-06 18:51:37 nearest tree 9005: 2 reachable fruit can never be freed (census deadlock)

@@ -1,0 +1,14 @@
+{
+ "model": "lowlevel_smoke_v4_lambda0.0_seed0_selected",
+ "objective": "average_reward",
+ "free_skip": true,
+ "topology": "basket",
+ "rho_fruit_per_h": 149.0830317998487,
+ "rho0_fruit_per_h": 160.0,
+ "nominal_tau": 30.0,
+ "rho_window": 30,
+ "env_version": 6,
+ "env_revision": "6-R79",
+ "selected_from": "lowlevel_smoke_v4_lambda0.0_seed0_final",
+ "fruit_per_hour_validation": 146.99362689267076
+}

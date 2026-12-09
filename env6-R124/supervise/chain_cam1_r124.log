@@ -1,0 +1,53 @@
+2026-12-01 12:14:08 chain started (pid 2354933)
+2026-12-01 12:14:09 settings check PASS (code 4b18f61)
+2026-12-01 12:16:09 START cam_rules_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_rules_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --perception --trees 60 --policies-from 6-R88
+2026-12-01 22:01:46 END cam_rules_b: supervise exit code 0
+2026-12-01 22:01:46 WAIT for handoff/cam_rules_b.ok (the result of cam_rules_b must be logged first)
+2026-12-02 11:59:47 handoff cam_rules_b ok
+2026-12-02 12:01:47 START cam_rules_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_rules_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --perception --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R124/lowlevel_v4d_ft_lambda0.0_seed0_selected --policies-from 6-R88
+2026-12-02 16:37:49 auto-handoff started (pid 2504504)
+2026-12-02 22:43:59 END cam_rules_d: supervise exit code 0
+2026-12-02 22:43:59 WAIT for handoff/cam_rules_d.ok (the result of cam_rules_d must be logged first)
+2026-12-02 22:44:56 AUTO HOLD cam_rules_d: HEALTH LIMITS: FAIL: random: instant plan failures 30 > 20 (agri-ws-17 decides)
+2026-12-03 13:46:09 MANUAL handoff cam_rules_d by agri-ws-17 after reviewing the auto-hold (R135: one stuck-arm tree, random only; chain continues)
+2026-12-03 13:46:09 auto-handoff started (pid 2590836)
+2026-12-03 13:47:59 handoff cam_rules_d ok
+2026-12-03 13:50:00 START cam_rep_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_rep_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --perception --trees 60 --policies-from 6-R88 --arms nearest
+2026-12-03 15:17:34 END cam_rep_b: supervise exit code 0
+2026-12-03 15:17:34 WAIT for handoff/cam_rep_b.ok (the result of cam_rep_b must be logged first)
+2026-12-03 15:18:12 AUTO handoff cam_rep_b: health limits PASS (analysis/auto_cam_rep_b.txt; ledger entry next morning)
+2026-12-03 15:19:34 handoff cam_rep_b ok
+2026-12-03 15:21:34 START cam_rep_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_rep_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --perception --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R124/lowlevel_v4d_ft_lambda0.0_seed0_selected --policies-from 6-R88 --arms nearest
+2026-12-03 16:43:39 END cam_rep_d: supervise exit code 0
+2026-12-03 16:43:39 WAIT for handoff/cam_rep_d.ok (the result of cam_rep_d must be logged first)
+2026-12-03 16:44:14 AUTO handoff cam_rep_d: health limits PASS (analysis/auto_cam_rep_d.txt; ledger entry next morning)
+2026-12-03 16:45:39 handoff cam_rep_d ok
+2026-12-03 16:47:39 START cam_short_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_short_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --perception --trees 60 --policies-from 6-R88 --pose-rule shortest --arms nearest
+2026-12-03 18:11:42 END cam_short_b: supervise exit code 0
+2026-12-03 18:11:42 WAIT for handoff/cam_short_b.ok (the result of cam_short_b must be logged first)
+2026-12-03 18:12:15 AUTO handoff cam_short_b: health limits PASS (analysis/auto_cam_short_b.txt; ledger entry next morning)
+2026-12-03 18:13:42 handoff cam_short_b ok
+2026-12-03 18:15:42 START cam_short_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_short_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --perception --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R124/lowlevel_v4d_ft_lambda0.0_seed0_selected --policies-from 6-R88 --pose-rule shortest --arms nearest
+2026-12-03 19:35:15 END cam_short_d: supervise exit code 0
+2026-12-03 19:35:15 WAIT for handoff/cam_short_d.ok (the result of cam_short_d must be logged first)
+2026-12-03 19:35:17 AUTO handoff cam_short_d: health limits PASS (analysis/auto_cam_short_d.txt; ledger entry next morning)
+2026-12-03 19:37:15 handoff cam_short_d ok
+2026-12-03 19:39:15 START cam_rand_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_rand_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --perception --trees 60 --policies-from 6-R88 --pose-rule random --arms nearest
+2026-12-03 21:08:46 END cam_rand_b: supervise exit code 0
+2026-12-03 21:08:46 WAIT for handoff/cam_rand_b.ok (the result of cam_rand_b must be logged first)
+2026-12-03 21:09:18 AUTO handoff cam_rand_b: health limits PASS (analysis/auto_cam_rand_b.txt; ledger entry next morning)
+2026-12-03 21:10:46 handoff cam_rand_b ok
+2026-12-03 21:12:46 START cam_rand_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_rand_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --perception --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R124/lowlevel_v4d_ft_lambda0.0_seed0_selected --policies-from 6-R88 --pose-rule random --arms nearest
+2026-12-03 22:35:48 END cam_rand_d: supervise exit code 0
+2026-12-03 22:35:48 WAIT for handoff/cam_rand_d.ok (the result of cam_rand_d must be logged first)
+2026-12-03 22:36:20 AUTO handoff cam_rand_d: health limits PASS (analysis/auto_cam_rand_d.txt; ledger entry next morning)
+2026-12-03 22:37:48 handoff cam_rand_d ok
+2026-12-03 22:39:48 START cam_oracle_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_oracle_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --perception --trees 60 --policies-from 6-R88 --pose-rule oracle --arms nearest
+2026-12-04 00:33:19 END cam_oracle_b: supervise exit code 0
+2026-12-04 00:33:19 WAIT for handoff/cam_oracle_b.ok (the result of cam_oracle_b must be logged first)
+2026-12-04 00:33:22 AUTO handoff cam_oracle_b: health limits PASS (analysis/auto_cam_oracle_b.txt; ledger entry next morning)
+2026-12-04 00:33:22 auto-handoff done (last hand-off cam_oracle_b; the chain stops after cam_oracle_d at gate 1)
+2026-12-04 00:35:19 handoff cam_oracle_b ok
+2026-12-04 00:37:20 START cam_oracle_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh cam_oracle_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --perception --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R124/lowlevel_v4d_ft_lambda0.0_seed0_selected --policies-from 6-R88 --pose-rule oracle --arms nearest
+2026-12-04 02:18:51 END cam_oracle_d: supervise exit code 0
+2026-12-04 02:18:51 chain_cam1 done: N9p both cycles -> gate 1 is the user's decision (STOP here)

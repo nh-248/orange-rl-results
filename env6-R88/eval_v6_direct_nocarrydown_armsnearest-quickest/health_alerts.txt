@@ -1,0 +1,16 @@
+2026-11-17 19:14:47 nearest tree 9001: 3 reachable fruit can never be freed (census deadlock)
+2026-11-17 19:18:02 nearest tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-11-17 19:38:03 nearest tree 9017: 41 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 31, 'retreat_ok': 1, 'release_high_drop': 1, 'release_on_net': 2, 'release_in_place': 2, 'reject_home_collision': 1, 'retreat_skipped': 1, 'exec_start_rejected': 45, 'exec_start_retry_gave_up': 5, 'plan_fail_code_-4': 4, 'plan_fail_slow': 12, 'exec_start_retry_other': 23, 'plan_fail_code_-2': 37, 'plan_fail_instant': 29, 'escape_failed': 7, 'end_stow_failed': 1, 'tree_fallback': 0}; 5 start-state rejection(s) not resolved by retrying; 78% of options failed
+2026-11-17 19:39:12 nearest tree 9018: 2 reachable fruit can never be freed (census deadlock)
+2026-11-17 19:49:18 nearest tree 9025: 46 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 6, 'retreat_ok': 3, 'release_high_drop': 3, 'release_on_net': 3, 'release_in_place': 4, 'release_on_apron': 1, 'escape_ok': 2, 'retreat_failed': 1, 'exec_start_rejected': 116, 'exec_start_retry_gave_up': 29, 'plan_fail_code_-4': 22, 'plan_fail_slow': 32, 'exec_start_retry_other': 18, 'plan_fail_code_-2': 24, 'plan_fail_instant': 14, 'escape_failed': 9, 'end_stow_failed': 1, 'tree_fallback': 0}; 29 start-state rejection(s) not resolved by retrying; 73% of options failed
+2026-11-17 19:53:24 nearest tree 9028: 4 reachable fruit can never be freed (census deadlock)
+2026-11-17 19:54:46 nearest: MoveIt log shows 201 start rejections (37.0% of 543) and 76 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-17 19:56:20 quickest tree 9001: 3 reachable fruit can never be freed (census deadlock)
+2026-11-17 19:59:43 quickest tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-11-17 20:10:39 quickest tree 9012: 60% of options failed
+2026-11-17 20:15:15 quickest tree 9015: 1 start-state rejection(s) not resolved by retrying
+2026-11-17 20:20:08 quickest tree 9018: 2 reachable fruit can never be freed (census deadlock)
+2026-11-17 20:23:04 quickest tree 9021: 1 start-state rejection(s) not resolved by retrying
+2026-11-17 20:29:01 quickest tree 9025: 1 start-state rejection(s) not resolved by retrying
+2026-11-17 20:32:53 quickest tree 9028: 4 reachable fruit can never be freed (census deadlock)
+2026-11-17 20:34:18 quickest: MoveIt log shows 17 start rejections (4.6% of 367) and 1 start states in collision -- check ~/.ros/log/move_group_*.log

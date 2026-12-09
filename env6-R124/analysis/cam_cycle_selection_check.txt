@@ -1,0 +1,9 @@
+basket rules ['nearest', 'quickest', 'easiest', 'lam0.5', 'lam1.0', 'keystone']
+fruit-to-fruit rules ['nearest', 'quickest', 'easiest', 'lam0.5', 'lam1.0', 'keystone', 'tsp']
+point: best fruit to fruit lam0.5 163.3 - best basket lam1.0 144.2 = +19.1
+best vs best, rules fixed as picked (R135):  +9.2 to +28.9
+best vs best, re-picked in every resample:   +11.5 to +28.2
+nearest vs nearest: +18.7 (+8.8 to +28.7)
+winner share basket: {'lam1.0': 0.72, 'easiest': 0.12, 'keystone': 0.07, 'nearest': 0.05, 'lam0.5': 0.04, 'quickest': 0.0}
+winner share fruit to fruit: {'lam0.5': 0.56, 'tsp': 0.28, 'nearest': 0.12, 'lam1.0': 0.02, 'quickest': 0.02, 'keystone': 0.0, 'easiest': 0.0}
+split-half (pick on one half, measure on the other): mean +18.1  (2.5-97.5% over splits +5.0 to +30.1)

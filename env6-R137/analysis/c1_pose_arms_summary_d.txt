@@ -1,0 +1,10 @@
+== C1 pose arms [camera] [fruit to fruit] 6-R137, objective C1 (weights {'firm': 0.3, 'wood': 0.125, 'brush': 0.025}), order nearest, 60 trees 9000-9059
+arm      fruit/h mkt f/h  harv | F/100 W/100 B/100 ended/100 | m/pick rad/pick s/pick | arm-shortest fruit/h (95%) | marketable (95%)
+shortest   163.2   150.6 0.688 |  14.8  18.2  38.6   7.2 |  1.66  14.46  5.26 |   [c1_rules_d, pose_rule shortest]
+         file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_poseshortest_llv4d_ft_contact/eval_curves_v6_perception_touch_direct_poseshortest_llv4d_ft_contact.json
+rand       154.3   139.2 0.706 |  19.4  21.5  51.7   8.3 |  1.85  17.07  5.91 |   -8.9 (-17.2 to -0.5) |  -11.4 (-20.9 to -1.9)   [c1_rand_d, pose_rule random]
+         file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_poserandom_llv4d_ft_armsnearest_contact/eval_curves_v6_perception_touch_direct_poserandom_llv4d_ft_armsnearest_contact.json
+sel        155.6   138.8 0.682 |  22.6  19.7  60.3  10.7 |  1.87  16.53  5.74 |   -7.6 (-16.6 to +1.7) |  -11.8 (-22.2 to -1.1)   [c1_sel_d, pose_rule None]
+         file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4d_ft_armsnearest_contact/eval_curves_v6_perception_touch_direct_llv4d_ft_armsnearest_contact.json
+oracle     171.2   159.8 0.691 |  13.1  12.7  46.4   7.2 |  1.47  12.96  4.69 |   +8.1 (-1.6 to +17.6) |   +9.2 (-1.8 to +20.3)   [c1_oracle_d, pose_rule oracle]
+         file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_poseoracle_llv4d_ft_armsnearest_contact/eval_curves_v6_perception_touch_direct_poseoracle_llv4d_ft_armsnearest_contact.json

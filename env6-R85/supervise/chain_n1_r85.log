@@ -1,0 +1,2 @@
+2026-11-15 16:30:29 chain started (pid 591932); waiting for the N0r chain (pid 590557)
+2026-11-15 16:31:41 STOPPED by agri-ws-17: net_envnet fails on a script bug (no pose selector in 6-R85); replaced by chain_n1b_r85.sh (waits for the fix, re-runs the net check, then the gates)

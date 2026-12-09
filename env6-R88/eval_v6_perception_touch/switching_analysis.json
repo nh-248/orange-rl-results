@@ -1,0 +1,214 @@
+{
+ "tau": 30.0,
+ "n_trees": 30,
+ "policies": [
+  "nearest+until_done",
+  "nearest+cap_nominal",
+  "nearest+no_fresh",
+  "nearest+slower",
+  "quickest+until_done",
+  "quickest+cap_nominal",
+  "quickest+no_fresh",
+  "quickest+slower",
+  "easiest+until_done",
+  "easiest+cap_nominal",
+  "easiest+no_fresh",
+  "easiest+slower",
+  "lam0.5+until_done",
+  "lam0.5+cap_nominal",
+  "lam0.5+no_fresh",
+  "lam0.5+slower",
+  "lam1.0+until_done",
+  "lam1.0+cap_nominal",
+  "lam1.0+no_fresh",
+  "lam1.0+slower",
+  "keystone+until_done",
+  "keystone+cap_nominal",
+  "keystone+no_fresh",
+  "keystone+slower"
+ ],
+ "best_single": "nearest+slower",
+ "best_single_fph": 141.80400558395644,
+ "hindsight_fph": 153.90234471123307,
+ "features": {
+  "hidden_share": {
+   "observable": false,
+   "gain_mean": -2.4809579639005643,
+   "ci_lo_median": -6.3426070876075125,
+   "ci_hi_median": 0.33446640719507775,
+   "groups": {
+    "low": {
+     "n": 17,
+     "threshold": 0.5,
+     "top": [
+      [
+       "lam0.5+until_done",
+       152.3434502570352
+      ],
+      [
+       "lam0.5+cap_nominal",
+       152.3434502570352
+      ],
+      [
+       "lam0.5+slower",
+       152.3434502570352
+      ]
+     ]
+    },
+    "high": {
+     "n": 13,
+     "threshold": 0.5,
+     "top": [
+      [
+       "nearest+slower",
+       125.56469355408068
+      ],
+      [
+       "nearest+until_done",
+       123.69400034360682
+      ],
+      [
+       "nearest+cap_nominal",
+       123.69400034360682
+      ]
+     ]
+    }
+   }
+  },
+  "detected": {
+   "observable": true,
+   "gain_mean": -1.641338241013229,
+   "ci_lo_median": -5.399019589134399,
+   "ci_hi_median": 2.086760175641226,
+   "groups": {
+    "low": {
+     "n": 17,
+     "threshold": 7.0,
+     "top": [
+      [
+       "nearest+slower",
+       132.70876592823345
+      ],
+      [
+       "nearest+until_done",
+       131.04296756797413
+      ],
+      [
+       "nearest+cap_nominal",
+       131.04296756797413
+      ]
+     ]
+    },
+    "high": {
+     "n": 13,
+     "threshold": 7.0,
+     "top": [
+      [
+       "lam0.5+until_done",
+       152.59762395838737
+      ],
+      [
+       "lam0.5+cap_nominal",
+       152.59762395838737
+      ],
+      [
+       "lam0.5+slower",
+       152.59762395838737
+      ]
+     ]
+    }
+   }
+  },
+  "leaves": {
+   "observable": true,
+   "gain_mean": 2.300428372362705,
+   "ci_lo_median": -1.1393369356830476,
+   "ci_hi_median": 6.922096330457271,
+   "groups": {
+    "low": {
+     "n": 15,
+     "threshold": 557.5,
+     "top": [
+      [
+       "nearest+until_done",
+       137.90429056782204
+      ],
+      [
+       "nearest+cap_nominal",
+       137.90429056782204
+      ],
+      [
+       "nearest+slower",
+       137.90429056782204
+      ]
+     ]
+    },
+    "high": {
+     "n": 15,
+     "threshold": 557.5,
+     "top": [
+      [
+       "lam0.5+until_done",
+       148.53233417553324
+      ],
+      [
+       "lam0.5+cap_nominal",
+       148.53233417553324
+      ],
+      [
+       "lam0.5+slower",
+       148.53233417553324
+      ]
+     ]
+    }
+   }
+  },
+  "leaves_per_det": {
+   "observable": true,
+   "gain_mean": -2.033760884189472,
+   "ci_lo_median": -4.9359553252385915,
+   "ci_hi_median": 0.4580458291599347,
+   "groups": {
+    "low": {
+     "n": 16,
+     "threshold": 69.33333333333333,
+     "top": [
+      [
+       "lam0.5+until_done",
+       152.78131195998455
+      ],
+      [
+       "lam0.5+cap_nominal",
+       152.78131195998455
+      ],
+      [
+       "lam0.5+slower",
+       152.78131195998455
+      ]
+     ]
+    },
+    "high": {
+     "n": 14,
+     "threshold": 69.33333333333333,
+     "top": [
+      [
+       "nearest+slower",
+       126.58798381854353
+      ],
+      [
+       "nearest+until_done",
+       124.80243128040112
+      ],
+      [
+       "nearest+cap_nominal",
+       124.80243128040112
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "pre_set_rule": "NOT WORTH BUILDING: no observable first-look feature gives a cross-validated gain above 0",
+ "source": "/home/eue/agri_ws/experiment_results/env6-R88/eval_v6_perception_touch/eval_curves_v6_perception_touch.json",
+ "cross_version": null
+}

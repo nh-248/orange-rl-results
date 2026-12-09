@@ -1,0 +1,61 @@
+2026-11-18 21:02:53 nearest tree 9001: 3 reachable fruit can never be freed (census deadlock)
+2026-11-18 21:06:39 nearest tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-11-18 21:19:05 nearest tree 9012: 57% of options failed
+2026-11-18 21:20:21 nearest tree 9013: 55% of options failed
+2026-11-18 21:27:49 nearest tree 9017: 6 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 31, 'retreat_ok': 4, 'deposit_ok': 4, 'reject_home_collision': 1, 'retreat_failed': 1, 'exec_start_rejected': 21, 'recovery_failed': 1, 'deposit_failed': 1, 'exec_start_retry_gave_up': 7, 'plan_fail_code_-4': 6, 'plan_fail_slow': 6, 'tree_fallback': 0}; 7 start-state rejection(s) not resolved by retrying
+2026-11-18 21:28:56 nearest tree 9018: 2 reachable fruit can never be freed (census deadlock)
+2026-11-18 21:39:14 nearest tree 9025: 68 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 6, 'retreat_ok': 3, 'deposit_ok': 3, 'retreat_failed': 1, 'exec_start_rejected': 109, 'exec_start_retry_other': 23, 'recovery_failed': 1, 'deposit_failed': 1, 'plan_fail_code_-2': 41, 'plan_fail_instant': 33, 'exec_start_retry_gave_up': 26, 'plan_fail_code_-4': 27, 'plan_fail_slow': 35, 'tree_fallback': 0}; 26 start-state rejection(s) not resolved by retrying; 71% of options failed
+2026-11-18 21:43:16 nearest tree 9028: 4 reachable fruit can never be freed (census deadlock)
+2026-11-18 21:44:56 nearest: MoveIt log shows 145 start rejections (25.0% of 581) and 51 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-18 21:46:37 quickest tree 9001: 3 reachable fruit can never be freed (census deadlock)
+2026-11-18 21:50:22 quickest tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-11-18 21:52:20 quickest tree 9005: 1 start-state rejection(s) not resolved by retrying
+2026-11-18 22:03:54 quickest tree 9013: 55% of options failed
+2026-11-18 22:11:43 quickest tree 9017: 1 start-state rejection(s) not resolved by retrying
+2026-11-18 22:12:51 quickest tree 9018: 2 reachable fruit can never be freed (census deadlock)
+2026-11-18 22:26:40 quickest tree 9028: 4 reachable fruit can never be freed (census deadlock)
+2026-11-18 22:28:28 quickest: MoveIt log shows 10 start rejections (2.2% of 458) and 0 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-18 22:30:04 easiest tree 9001: 3 reachable fruit can never be freed (census deadlock)
+2026-11-18 22:34:01 easiest tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-11-18 22:36:11 easiest tree 9005: 1 start-state rejection(s) not resolved by retrying
+2026-11-18 22:41:05 easiest tree 9008: 1 start-state rejection(s) not resolved by retrying
+2026-11-18 22:55:50 easiest tree 9018: 2 reachable fruit can never be freed (census deadlock)
+2026-11-18 23:09:29 easiest tree 9028: 4 reachable fruit can never be freed (census deadlock)
+2026-11-18 23:11:06 easiest: MoveIt log shows 16 start rejections (3.5% of 451) and 0 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-18 23:12:44 lam0.5 tree 9001: 3 reachable fruit can never be freed (census deadlock)
+2026-11-18 23:16:35 lam0.5 tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-11-18 23:29:18 lam0.5 tree 9012: 57% of options failed
+2026-11-18 23:30:29 lam0.5 tree 9013: 55% of options failed
+2026-11-18 23:35:59 lam0.5 tree 9016: 50% of options failed
+2026-11-18 23:37:55 lam0.5 tree 9017: 1 start-state rejection(s) not resolved by retrying
+2026-11-18 23:39:03 lam0.5 tree 9018: 2 reachable fruit can never be freed (census deadlock)
+2026-11-18 23:41:07 lam0.5 tree 9020: 1 start-state rejection(s) not resolved by retrying
+2026-11-18 23:45:09 lam0.5 tree 9023: 54% of options failed
+2026-11-18 23:52:08 lam0.5 tree 9028: 4 reachable fruit can never be freed (census deadlock); 57% of options failed
+2026-11-18 23:53:46 lam0.5: MoveIt log shows 9 start rejections (2.0% of 455) and 3 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-18 23:54:34 lam1.0 tree 9000: 50% of options failed
+2026-11-18 23:55:16 lam1.0 tree 9001: 3 reachable fruit can never be freed (census deadlock)
+2026-11-18 23:59:07 lam1.0 tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-11-19 00:21:38 lam1.0 tree 9018: 2 reachable fruit can never be freed (census deadlock)
+2026-11-19 00:29:12 lam1.0 tree 9024: 4 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 30, 'retreat_ok': 6, 'deposit_ok': 5, 'recovery_failed': 1, 'deposit_failed': 1, 'plan_fail_code_-2': 4, 'plan_fail_instant': 4, 'reject_deposit_blocked': 1, 'tree_fallback': 0}
+2026-11-19 00:35:17 lam1.0 tree 9028: 4 reachable fruit can never be freed (census deadlock)
+2026-11-19 00:36:54 lam1.0: MoveIt log shows 0 start rejections (0.0% of 450) and 5 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-19 00:38:32 keystone tree 9001: 3 reachable fruit can never be freed (census deadlock)
+2026-11-19 00:42:04 keystone tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-11-19 00:54:52 keystone tree 9012: 50% of options failed
+2026-11-19 01:01:58 keystone tree 9016: 50% of options failed
+2026-11-19 01:04:59 keystone tree 9018: 2 reachable fruit can never be freed (census deadlock)
+2026-11-19 01:15:29 keystone tree 9025: 54 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 6, 'retreat_ok': 2, 'deposit_ok': 3, 'retreat_skipped': 1, 'retreat_failed': 1, 'exec_start_rejected': 123, 'exec_start_retry_other': 10, 'recovery_failed': 1, 'deposit_failed': 1, 'plan_fail_code_-2': 19, 'plan_fail_instant': 14, 'exec_start_retry_gave_up': 36, 'plan_fail_code_-4': 35, 'plan_fail_slow': 40, 'tree_fallback': 0}; 36 start-state rejection(s) not resolved by retrying; 75% of options failed
+2026-11-19 01:19:31 keystone tree 9028: 4 reachable fruit can never be freed (census deadlock)
+2026-11-19 01:21:12 keystone: MoveIt log shows 132 start rejections (22.6% of 585) and 19 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-19 01:22:52 random tree 9001: 3 reachable fruit can never be freed (census deadlock)
+2026-11-19 01:26:39 random tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-11-19 01:28:55 random tree 9005: 1 start-state rejection(s) not resolved by retrying
+2026-11-19 01:33:29 random tree 9007: 20 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 30, 'retreat_ok': 5, 'deposit_ok': 6, 'reject_home_collision': 1, 'retreat_skipped': 1, 'retreat_failed': 1, 'exec_start_rejected': 33, 'exec_start_retry_other': 3, 'recovery_failed': 1, 'deposit_failed': 1, 'plan_fail_code_-2': 10, 'plan_fail_instant': 8, 'exec_start_retry_gave_up': 10, 'plan_fail_code_-4': 10, 'plan_fail_slow': 12, 'tree_fallback': 0}; 10 start-state rejection(s) not resolved by retrying
+2026-11-19 01:40:01 random tree 9012: 75% of options failed
+2026-11-19 01:41:13 random tree 9013: 55% of options failed
+2026-11-19 01:49:35 random tree 9017: 36 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 31, 'retreat_ok': 2, 'deposit_ok': 2, 'reject_home_collision': 1, 'retreat_skipped': 1, 'exec_start_rejected': 88, 'exec_start_retry_other': 7, 'recovery_failed': 1, 'deposit_failed': 1, 'plan_fail_code_-2': 11, 'plan_fail_instant': 8, 'exec_start_retry_gave_up': 26, 'plan_fail_code_-4': 25, 'plan_fail_slow': 28, 'tree_fallback': 0}; 26 start-state rejection(s) not resolved by retrying; 67% of options failed
+2026-11-19 01:50:57 random tree 9018: 2 reachable fruit can never be freed (census deadlock)
+2026-11-19 02:02:00 random tree 9025: 86 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 6, 'retreat_ok': 2, 'deposit_ok': 2, 'retreat_failed': 1, 'exec_start_rejected': 123, 'exec_start_retry_other': 34, 'recovery_failed': 1, 'deposit_failed': 1, 'plan_fail_code_-2': 60, 'plan_fail_instant': 40, 'exec_start_retry_gave_up': 25, 'plan_fail_code_-4': 26, 'plan_fail_slow': 46, 'tree_fallback': 0}; 25 start-state rejection(s) not resolved by retrying; 83% of options failed
+2026-11-19 02:06:20 random tree 9028: 4 reachable fruit can never be freed (census deadlock)
+2026-11-19 02:07:57 random: MoveIt log shows 266 start rejections (37.9% of 701) and 95 start states in collision -- check ~/.ros/log/move_group_*.log

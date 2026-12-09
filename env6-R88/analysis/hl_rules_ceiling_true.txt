@@ -1,0 +1,6 @@
+== basket [full knowledge]: per-tree best of 6 rules - nearest = +11.8 (+7.2 to +16.9); per-tree-mean form +12.1
+   TRUE noise (nearest replicate, R114): per-tree SD of the difference 18.8 -> per run 13.3
+   null (K identical rules, noise only): mean +16.8, median +16.8, 95% +12.0 to +22.2; 95th percentile +21.2; share of null draws >= observed 0.973
+== fruit to fruit [full knowledge]: per-tree best of 7 rules - nearest = +18.4 (+12.3 to +25.0); per-tree-mean form +17.3
+   TRUE noise (nearest replicate, R114): per-tree SD of the difference 22.6 -> per run 16.0
+   null (K identical rules, noise only): mean +21.6, median +21.5, 95% +15.8 to +27.9; 95th percentile +26.9; share of null draws >= observed 0.918

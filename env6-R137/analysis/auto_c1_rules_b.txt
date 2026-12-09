@@ -1,0 +1,17 @@
+== c1_rules_b [camera] [basket] 6-R137; file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_poseshortest_contact/eval_curves_v6_perception_touch_poseshortest_contact.json
+   meta: low level lowlevel_v4_lambda0.0_seed0_selected, pose rule shortest, policies_from 6-R88
+   nearest   fruit/h  142.7  picks/tree 3.97
+             firm 18  wood 93  brushes 177  stops 75 (reversed ok 75)  plan_fail 47 | instant plan failures 7  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   quickest  fruit/h  139.2  picks/tree 3.97
+             firm 23  wood 93  brushes 187  stops 91 (reversed ok 91)  plan_fail 47 | instant plan failures 5  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+   easiest   fruit/h  143.2  picks/tree 4.08
+             firm 11  wood 84  brushes 151  stops 74 (reversed ok 74)  plan_fail 52 | instant plan failures 6  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   lam0.5    fruit/h  139.3  picks/tree 3.90
+             firm 22  wood 88  brushes 183  stops 86 (reversed ok 86)  plan_fail 47 | instant plan failures 9  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   lam1.0    fruit/h  146.7  picks/tree 3.92
+             firm 14  wood 76  brushes 192  stops 63 (reversed ok 63)  plan_fail 40 | instant plan failures 7  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   keystone  fruit/h  143.1  picks/tree 3.88
+             firm 15  wood 84  brushes 177  stops 62 (reversed ok 62)  plan_fail 56 | instant plan failures 6  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+   random    fruit/h  144.2  picks/tree 3.98
+             firm 21  wood 79  brushes 167  stops 70 (reversed ok 70)  plan_fail 61 | instant plan failures 6  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+HEALTH LIMITS: PASS

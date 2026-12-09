@@ -1,0 +1,8 @@
+2026-11-16 13:51:53 chain started (pid 649233); waiting for the N0s chain (pid 643398)
+2026-11-16 14:38:53 N0s chain ended
+2026-11-16 14:38:53 all gates passed (G1-G4)
+2026-11-16 14:40:53 START train_ll4_s0: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_ll4_s0 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --seeds 0
+2026-11-16 21:44:27 END train_ll4_s0: supervise exit code 0
+2026-11-16 21:46:27 START train_ll4d_s0: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_ll4d_s0 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --direct --seeds 0
+2026-11-17 05:00:03 END train_ll4d_s0: supervise exit code 0
+2026-11-17 05:00:03 chain done (N1)

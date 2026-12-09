@@ -1,0 +1,218 @@
+{
+ "tau": 30.0,
+ "n_trees": 30,
+ "policies": [
+  "nearest+until_done",
+  "nearest+cap_nominal",
+  "nearest+no_fresh",
+  "nearest+slower",
+  "quickest+until_done",
+  "quickest+cap_nominal",
+  "quickest+no_fresh",
+  "quickest+slower",
+  "easiest+until_done",
+  "easiest+cap_nominal",
+  "easiest+no_fresh",
+  "easiest+slower",
+  "lam0.5+until_done",
+  "lam0.5+cap_nominal",
+  "lam0.5+no_fresh",
+  "lam0.5+slower",
+  "lam1.0+until_done",
+  "lam1.0+cap_nominal",
+  "lam1.0+no_fresh",
+  "lam1.0+slower",
+  "keystone+until_done",
+  "keystone+cap_nominal",
+  "keystone+no_fresh",
+  "keystone+slower",
+  "tsp+until_done",
+  "tsp+cap_nominal",
+  "tsp+no_fresh",
+  "tsp+slower"
+ ],
+ "best_single": "quickest+until_done",
+ "best_single_fph": 160.22435917348085,
+ "hindsight_fph": 181.04217562700327,
+ "features": {
+  "hidden_share": {
+   "observable": false,
+   "gain_mean": -3.117942538947907,
+   "ci_lo_median": -11.490787180389788,
+   "ci_hi_median": 4.116867861537953,
+   "groups": {
+    "low": {
+     "n": 17,
+     "threshold": 0.5,
+     "top": [
+      [
+       "lam0.5+until_done",
+       179.28724848078016
+      ],
+      [
+       "lam0.5+slower",
+       179.28724848078016
+      ],
+      [
+       "lam0.5+cap_nominal",
+       178.9812191558145
+      ]
+     ]
+    },
+    "high": {
+     "n": 13,
+     "threshold": 0.5,
+     "top": [
+      [
+       "quickest+until_done",
+       132.20483402895564
+      ],
+      [
+       "quickest+cap_nominal",
+       132.20483402895564
+      ],
+      [
+       "keystone+until_done",
+       127.76519008170467
+      ]
+     ]
+    }
+   }
+  },
+  "detected": {
+   "observable": true,
+   "gain_mean": -2.4886612251717075,
+   "ci_lo_median": -8.561776426009992,
+   "ci_hi_median": 2.426742032170996,
+   "groups": {
+    "low": {
+     "n": 17,
+     "threshold": 7.0,
+     "top": [
+      [
+       "quickest+until_done",
+       140.4749721642163
+      ],
+      [
+       "quickest+cap_nominal",
+       140.4749721642163
+      ],
+      [
+       "keystone+until_done",
+       137.70596279973387
+      ]
+     ]
+    },
+    "high": {
+     "n": 13,
+     "threshold": 7.0,
+     "top": [
+      [
+       "lam0.5+until_done",
+       182.19465243146317
+      ],
+      [
+       "lam0.5+no_fresh",
+       182.19465243146317
+      ],
+      [
+       "lam0.5+slower",
+       182.19465243146317
+      ]
+     ]
+    }
+   }
+  },
+  "leaves": {
+   "observable": true,
+   "gain_mean": -2.936049671172006,
+   "ci_lo_median": -10.995770024408667,
+   "ci_hi_median": 4.841667070121831,
+   "groups": {
+    "low": {
+     "n": 15,
+     "threshold": 557.5,
+     "top": [
+      [
+       "quickest+until_done",
+       143.42656115934028
+      ],
+      [
+       "quickest+cap_nominal",
+       143.42656115934028
+      ],
+      [
+       "quickest+slower",
+       139.92170343814368
+      ]
+     ]
+    },
+    "high": {
+     "n": 15,
+     "threshold": 557.5,
+     "top": [
+      [
+       "quickest+until_done",
+       174.70444728615198
+      ],
+      [
+       "quickest+cap_nominal",
+       174.70444728615198
+      ],
+      [
+       "quickest+slower",
+       174.54424848002375
+      ]
+     ]
+    }
+   }
+  },
+  "leaves_per_det": {
+   "observable": true,
+   "gain_mean": -2.6286661479665234,
+   "ci_lo_median": -11.019651914882232,
+   "ci_hi_median": 2.5849656363478077,
+   "groups": {
+    "low": {
+     "n": 16,
+     "threshold": 69.33333333333333,
+     "top": [
+      [
+       "lam0.5+until_done",
+       180.27387085436197
+      ],
+      [
+       "lam0.5+slower",
+       180.27387085436197
+      ],
+      [
+       "lam0.5+cap_nominal",
+       179.96534067234035
+      ]
+     ]
+    },
+    "high": {
+     "n": 14,
+     "threshold": 69.33333333333333,
+     "top": [
+      [
+       "quickest+until_done",
+       134.1349662900873
+      ],
+      [
+       "quickest+cap_nominal",
+       134.1349662900873
+      ],
+      [
+       "quickest+slower",
+       129.53455456494356
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "pre_set_rule": "NOT WORTH BUILDING: no observable first-look feature gives a cross-validated gain above 0",
+ "source": "/home/eue/agri_ws/experiment_results/env6-R88/eval_v6_perception_touch_direct_llv4d_ft/eval_curves_v6_perception_touch_direct_llv4d_ft.json",
+ "cross_version": null
+}

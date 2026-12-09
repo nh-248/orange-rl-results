@@ -1,0 +1,4 @@
+2026-10-25 19:15:26 quickest: MoveIt log shows 0 start rejections (0.0% of 37) and 1 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-25 19:25:30 lam0.5: MoveIt log shows 0 start rejections (0.0% of 47) and 1 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-25 19:31:06 lam1.0: MoveIt log shows 0 start rejections (0.0% of 48) and 1 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-25 19:40:56 random: MoveIt log shows 0 start rejections (0.0% of 40) and 1 start states in collision -- check ~/.ros/log/move_group_*.log

@@ -1,0 +1,282 @@
+[
+  {
+    "mean_episode_reachable_clearance": 0.6940476190476191,
+    "std_episode_reachable_clearance": 0.11577648729918291,
+    "reachable_clearance": 0.7,
+    "mean_episode_clearance": 0.32083333333333336,
+    "std_episode_clearance": 0.06152009608430585,
+    "fully_cleared_reachable_frac": 0.0,
+    "ep_time_s_mean": 84.29066929729362,
+    "cleared_per_episode": [
+      3,
+      5,
+      6
+    ],
+    "ep_times_per_episode": [
+      46.62769882211658,
+      79.21429098603808,
+      127.03001808372619
+    ],
+    "fallback_trees": 0,
+    "trees_only_reachable_clearance": 0.6940476190476191,
+    "trees_only_ep_time_s_mean": 84.29066929729362,
+    "trees_only_picks_per_min": 3.3218386131499154,
+    "picks_per_min": 3.3218386131499154,
+    "time_discounted_picks_mean": 3.6878664033909643,
+    "pose_success_rate": 0.7777777777777778,
+    "ep_len_mean": 24.0,
+    "ep_len_std": 6.164414002968976,
+    "skips_per_episode": 18.0,
+    "plan_fails_per_episode": 1.3333333333333333,
+    "collisions_per_episode": 0.0,
+    "oranges_cleared_mean": 4.666666666666667,
+    "oranges_spawned_mean": 14.333333333333334,
+    "oranges_reachable_mean": 6.666666666666667,
+    "masking_overhead_s_mean": 1.711556116739909,
+    "per_episode_cleared": [
+      3,
+      5,
+      6
+    ],
+    "per_episode_spawned": [
+      12,
+      16,
+      15
+    ],
+    "per_episode_reachable": [
+      5,
+      8,
+      7
+    ],
+    "per_episode_cleared_reachable": [
+      3,
+      5,
+      6
+    ],
+    "per_episode_time_s": [
+      46.6,
+      79.2,
+      127.0
+    ],
+    "per_episode_fallback": [
+      false,
+      false,
+      false
+    ],
+    "planned_attempts": 14,
+    "planned_success_rate": 1.0,
+    "ik_failed_attempts": 4,
+    "goal_dist_median": 5.894,
+    "goal_dist_median_success": 5.894,
+    "goal_dist_median_fail": 0.0,
+    "goal_dist_first_median": 9.100999999999999,
+    "goal_far_share": 0.0,
+    "goal_far_share_first": 0.5,
+    "ik_calls_median": 3.0,
+    "planned_detail": [
+      {
+        "dist": 4.981,
+        "maxj": 1.706,
+        "ok": true,
+        "plan_s": 1.65,
+        "traj_s": 1.51,
+        "first": 17.547,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 6.519,
+        "maxj": 2.539,
+        "ok": true,
+        "plan_s": 2.14,
+        "traj_s": 1.96,
+        "first": 6.519,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 6.884,
+        "maxj": 2.647,
+        "ok": true,
+        "plan_s": 2.16,
+        "traj_s": 2.01,
+        "first": 11.256,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 5.135,
+        "maxj": 1.869,
+        "ok": true,
+        "plan_s": 1.78,
+        "traj_s": 1.59,
+        "first": 5.135,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 5.594,
+        "maxj": 2.101,
+        "ok": true,
+        "plan_s": 1.94,
+        "traj_s": 1.76,
+        "first": 5.594,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 4.985,
+        "maxj": 1.728,
+        "ok": true,
+        "plan_s": 1.79,
+        "traj_s": 1.56,
+        "first": 4.985,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 5.835,
+        "maxj": 2.418,
+        "ok": true,
+        "plan_s": 3.16,
+        "traj_s": 2.61,
+        "first": 5.835,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 6.856,
+        "maxj": 1.89,
+        "ok": true,
+        "plan_s": 3.65,
+        "traj_s": 3.49,
+        "first": 20.4,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 7.372,
+        "maxj": 3.077,
+        "ok": true,
+        "plan_s": 2.42,
+        "traj_s": 2.29,
+        "first": 18.754,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 3.745,
+        "maxj": 1.959,
+        "ok": true,
+        "plan_s": 2.8,
+        "traj_s": 2.62,
+        "first": 3.745,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 4.152,
+        "maxj": 1.677,
+        "ok": true,
+        "plan_s": 2.32,
+        "traj_s": 2.06,
+        "first": 15.654,
+        "calls": 2,
+        "code": 1
+      },
+      {
+        "dist": 6.946,
+        "maxj": 2.495,
+        "ok": true,
+        "plan_s": 2.86,
+        "traj_s": 2.65,
+        "first": 6.946,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 5.953,
+        "maxj": 2.03,
+        "ok": true,
+        "plan_s": 3.68,
+        "traj_s": 3.38,
+        "first": 11.328,
+        "calls": 4,
+        "code": 1
+      },
+      {
+        "dist": 6.543,
+        "maxj": 2.11,
+        "ok": true,
+        "plan_s": 3.38,
+        "traj_s": 3.17,
+        "first": 24.617,
+        "calls": 12,
+        "code": 1
+      }
+    ],
+    "pose_chosen": [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      1,
+      0,
+      4,
+      2,
+      1,
+      6,
+      54
+    ],
+    "pose_picked": [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      1,
+      0,
+      4,
+      0,
+      1,
+      4,
+      0
+    ],
+    "fruit_per_hour": 146.99362689267076,
+    "rho_fruit_per_h": 149.0830317998487,
+    "best_fruit_per_hour": 142.01916967446502,
+    "env_revision": "6-R79",
+    "occlusion_lambda": 0.0,
+    "seed": 0,
+    "model": "lowlevel_smoke_v4",
+    "evaluated": "final",
+    "gamma_fallback": 0.95,
+    "smdp_gamma": 0.95,
+    "smdp_t0": 10.0,
+    "total_timesteps": 300,
+    "train_seconds": 1128.316543340683,
+    "spawn_stats_session": {
+      "episodes": 24,
+      "trees": 24,
+      "census_deadlock_fruit": 6,
+      "scene_objects_purged": 277,
+      "retreat_skipped": 6,
+      "deposit_ok": 97,
+      "retreat_ok": 87,
+      "recovery_failed": 1,
+      "deposit_failed": 1,
+      "plan_fail_code_-2": 5,
+      "plan_fail_instant": 15,
+      "plan_fail_code_-10": 8,
+      "retreat_failed": 5,
+      "recovery_retrace": 1,
+      "reject_fruit_deadlock": 4,
+      "plan_fail_code_99999": 2,
+      "reject_no_reach": 5
+    },
+    "sd_tree_fruit_per_hour": 14.857611256746619
+  }
+]

@@ -1,0 +1,9 @@
+
+===== ADAPTIVE POLICY BY FIRST-LOOK DIFFICULTY [camera]  (tau 30 s, 30 trees, 24 policies = order rule x leaving rule) =====
+  best single policy nearest+slower: 141.8 fruit/h; hindsight best per tree: 153.9 (upper bound, inflated by noise, R74)
+     hidden_share (perfect-estimate bound): cross-validated gain -2.5 fruit/h (95% -6.3 to +0.3); best on low lam0.5+until_done vs high nearest+slower (split at 0.50)
+         detected (observable): cross-validated gain -1.6 fruit/h (95% -5.4 to +2.1); best on low nearest+slower vs high lam0.5+until_done (split at 7.00)
+           leaves (observable): cross-validated gain +2.3 fruit/h (95% -1.1 to +6.9); best on low nearest+until_done vs high lam0.5+until_done (split at 557.50)
+   leaves_per_det (observable): cross-validated gain -2.0 fruit/h (95% -4.9 to +0.5); best on low lam0.5+until_done vs high nearest+slower (split at 69.33)
+  PRE-SET RULE: NOT WORTH BUILDING: no observable first-look feature gives a cross-validated gain above 0
+-> /home/eue/agri_ws/experiment_results/env6-R88/eval_v6_perception_touch/switching_analysis.json

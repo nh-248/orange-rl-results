@@ -1,0 +1,43 @@
+basket seed-1 arms: ['easiest', 'final1', 'keystone', 'lam0.5', 'lam1.0', 'learned1', 'nearest', 'quickest', 'random', 's1@2500']
+arm          fruit/h  picks  time/tree  left
+nearest       166.6   157    83.1  0
+quickest      166.8   157    82.9  0
+easiest       159.6   148    81.3  0
+lam0.5        165.8   151    79.3  0
+lam1.0        170.0   158    81.5  0
+keystone      162.8   157    85.7  0
+random        166.2   159    84.8  0
+final1        169.5   155    79.7  4
+learned1      169.5   151    76.9  3
+s1@2500       168.1   146    74.2  4
+--- final1 (seed 1) - each rule
+   - nearest     +3.0 (  -2.5 to   +8.1)
+   - quickest    +2.7 (  -2.3 to   +7.5)
+   - easiest    +10.0 (  +0.9 to  +19.8)
+   - lam0.5      +3.8 (  -2.7 to   +9.6)
+   - lam1.0      -0.5 (  -6.9 to   +5.8)
+   - keystone    +6.8 (  +0.8 to  +13.0)
+   - random      +3.3 (  -2.6 to   +8.8)
+--- learned1 (seed 1) - each rule
+   - nearest     +2.9 (  -3.7 to   +9.5)
+   - quickest    +2.7 (  -1.8 to   +6.8)
+   - easiest     +9.9 (  +3.1 to  +17.3)
+   - lam0.5      +3.7 (  -1.8 to   +9.1)
+   - lam1.0      -0.5 (  -6.3 to   +5.1)
+   - keystone    +6.7 (  +0.5 to  +12.9)
+   - random      +3.3 (  -2.8 to   +8.7)
+--- s1@2500 (seed 1) - each rule
+   - nearest     +1.5 (  -6.1 to   +9.3)
+   - quickest    +1.2 (  -3.9 to   +5.7)
+   - easiest     +8.5 (  +0.1 to  +17.2)
+   - lam0.5      +2.3 (  -4.0 to   +7.3)
+   - lam1.0      -1.9 (  -7.8 to   +2.6)
+   - keystone    +5.3 (  -1.9 to  +11.7)
+   - random      +1.9 (  -4.8 to   +7.5)
+MEAN over seeds 0+1, END models: 167.5 (seed 0 165.5, seed 1 169.5); - nearest +1.0 (-4.1 to +5.6)
+MEAN over seeds 0+1, END models: 167.5 (seed 0 165.5, seed 1 169.5); - lam1.0 -2.5 (-8.4 to +3.0)
+MEAN over seeds 0+1, save-best models: 169.1 (seed 0 168.7, seed 1 169.5); - nearest +2.6 (-2.9 to +7.9)
+MEAN over seeds 0+1, save-best models: 169.1 (seed 0 168.7, seed 1 169.5); - lam1.0 -0.9 (-5.9 to +3.8)
+MEAN over seeds 0+1, mid snapshots: 167.7 (seed 0 167.3, seed 1 168.1); - nearest +1.2 (-4.6 to +6.9)
+MEAN over seeds 0+1, mid snapshots: 167.7 (seed 0 167.3, seed 1 168.1); - lam1.0 -2.3 (-6.9 to +1.4)
+stuck-arm trees (seed 1 learned): {'learned1': 0, 'final1': 0, 's1@2500': 0}

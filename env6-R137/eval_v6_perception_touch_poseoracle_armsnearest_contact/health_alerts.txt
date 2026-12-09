@@ -1,0 +1,14 @@
+2026-12-07 22:28:51 nearest tree 9001: 2 reachable fruit can never be freed (census deadlock)
+2026-12-07 22:33:00 nearest tree 9004: 2 reachable fruit can never be freed (census deadlock)
+2026-12-07 22:35:10 nearest tree 9005: 2 reachable fruit can never be freed (census deadlock)
+2026-12-07 22:49:34 nearest tree 9012: 50% of options failed
+2026-12-07 23:01:42 nearest tree 9017: 50% of options failed
+2026-12-07 23:09:23 nearest tree 9023: 2 reachable fruit can never be freed (census deadlock)
+2026-12-07 23:11:06 nearest tree 9024: 2 reachable fruit can never be freed (census deadlock)
+2026-12-07 23:12:57 nearest tree 9025: 2 reachable fruit can never be freed (census deadlock)
+2026-12-07 23:17:59 nearest tree 9028: 2 reachable fruit can never be freed (census deadlock)
+2026-12-07 23:59:55 nearest tree 9052: 2 reachable fruit can never be freed (census deadlock)
+2026-12-08 00:02:49 nearest tree 9054: 4 failed plans {'episodes': 1, 'trees': 1, 'census_deadlock_fruit': 2, 'scene_objects_purged': 61, 'settle_checks': 15, 'plan_fail_code_-2': 4, 'plan_fail_instant': 4, 'step_away_detected_failed': 1, 'tree_fallback': 0}; 2 reachable fruit can never be freed (census deadlock)
+2026-12-08 00:04:39 nearest tree 9055: 83% of options failed
+2026-12-08 00:11:47 nearest tree 9058: 2 reachable fruit can never be freed (census deadlock)
+2026-12-08 00:13:11 nearest: MoveIt log shows 0 start rejections (0.0% of 812) and 12 start states in collision -- check ~/.ros/log/move_group_*.log

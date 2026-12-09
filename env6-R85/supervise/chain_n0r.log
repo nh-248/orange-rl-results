@@ -1,0 +1,13 @@
+2026-11-15 16:28:02 chain started (pid 590557)
+2026-11-15 16:28:02 START net_envnet: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh net_envnet python3 /home/eue/agri_ws/src/orange_rl/orange_rl/measure_net_floor.py --env-net
+2026-11-15 16:35:32 END net_envnet: supervise exit code 1
+2026-11-15 16:36:32 START smoke_ll4_r85: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh smoke_ll4_r85 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --smoke
+2026-11-15 17:04:03 END smoke_ll4_r85: supervise exit code 0
+2026-11-15 17:05:03 START smoke_ll4d_r85: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh smoke_ll4d_r85 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --direct --smoke
+2026-11-15 17:32:03 END smoke_ll4d_r85: supervise exit code 0
+smoke_ll4_r85: finished True, tracebacks 0, trees 23, escapes 0 ok / 0 failed (0.0%), end stow failed 0 (0.0%) -> PASS
+smoke_ll4d_r85: finished True, tracebacks 0, trees 23, escapes 60 ok / 38 failed (38.8%), end stow failed 4 (17.4%) -> FAIL
+N0 FAIL
+2026-11-15 17:33:04 N0r smokes FAIL
+2026-11-15 17:33:04 chain finished (N1 not started: waiting for the user)
+2026-11-16 12:49:34 START validity_live_test (user go 2026-11-16)

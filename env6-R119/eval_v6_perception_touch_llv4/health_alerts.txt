@@ -1,0 +1,3 @@
+2026-11-29 15:01:01 nearest tree 9000: 4 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 31, 'retreat_ok': 3, 'deposit_ok': 3, 'plan_fail_code_-2': 4, 'plan_fail_instant': 4, 'tree_fallback': 0}
+2026-11-29 15:01:36 nearest tree 9001: 10 failed plans {'episodes': 1, 'trees': 1, 'census_deadlock_fruit': 2, 'scene_objects_purged': 56, 'plan_fail_code_-2': 10, 'plan_fail_instant': 10, 'tree_fallback': 0}; 2 reachable fruit can never be freed (census deadlock); 100% of options failed
+2026-11-29 15:03:21 nearest tree 9003: 7 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 80, 'retreat_ok': 2, 'deposit_ok': 2, 'plan_fail_code_-2': 7, 'plan_fail_instant': 7, 'reject_home_collision': 1, 'tree_fallback': 0}; 60% of options failed

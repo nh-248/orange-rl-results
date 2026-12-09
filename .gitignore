@@ -1,0 +1,25 @@
+# Backup repo nh-248/orange-rl-results (2026-12-09): result SUMMARIES of every environment + env-v6 trained models.
+# Whitelist: ignore everything, then allow the kinds below. See README_BACKUP.md for what is left out and why.
+*
+!*/
+!.gitignore
+!README_BACKUP.md
+!*.json
+!*.csv
+!*.txt
+!*.md
+!*.py
+!*.sh
+!*.png
+!*.pdf
+!*.patch
+!*.jsonl
+!*.yaml
+!RUNS.log
+!chain_*.log
+!/env6-*/**/*.zip
+# never: training checkpoints / replay buffers, smoke models, per-decision option logs, tensorboard
+*_ckpt*
+*smoke*.zip
+option_logs/
+tb_*/

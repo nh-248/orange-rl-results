@@ -1,0 +1,7 @@
+replicate meta {'low_level': 'lowlevel_v4d_ft_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88', 'topology': 'direct'}
+original  meta {'low_level': 'lowlevel_v4d_ft_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88', 'topology': 'direct'}
+same layouts (reachable per tree): True
+replicate 200.9 (picks 162, time/tree 66.8) vs original 202.2 (picks 165, time/tree 67.9)
+replicate - original -1.3 (-10.8 to +7.5)
+per-tree difference SD 22.6 -> per-run noise SD 16.0 fruit/h per tree; identical trees (picks and time) 0/30; same picks 26/30
+SD of the ratio-of-sums fruit/h over 30 trees implied by the replicate pair: 4.7 (difference), 3.3 (one run)

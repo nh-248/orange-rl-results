@@ -1,0 +1,10 @@
+{
+ "env_revision": "6-R137",
+ "written": "2026-12-08 21:22:13",
+ "prefix": "lowlevel_v4dpt_contact",
+ "seed": 0,
+ "direct": true,
+ "perception": true,
+ "hidden_input": true,
+ "travel_input": true
+}

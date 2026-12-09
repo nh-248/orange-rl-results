@@ -1,0 +1,41 @@
+2026-11-23 10:08:56 chain started (pid 1509937)
+2026-11-23 10:08:56 settings check PASS (c534d85 STUDY_SUMMARY: V7 fruit to fruit (R107), chain done)
+2026-11-23 10:10:56 START train_v9if_s1: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_v9if_s1 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_experiments.py --imitation --free-finetune --seeds 1 --steps 5000
+2026-11-24 09:29:23 END train_v9if_s1: supervise exit code 0
+hier_v9if seed 1: 1015 training episodes up to decision 4995
+  decisions     1-500   fruit/h  106.7  (185 episodes)
+  decisions   501-1000  fruit/h  163.2  (95 episodes)
+  decisions  1001-1500  fruit/h  163.1  (84 episodes)
+  decisions  1501-2000  fruit/h  159.4  (91 episodes)
+  decisions  2001-2500  fruit/h  157.1  (94 episodes)
+  decisions  2501-3000  fruit/h  165.2  (93 episodes)
+  decisions  3001-3500  fruit/h  160.7  (95 episodes)
+  decisions  3501-4000  fruit/h  162.0  (94 episodes)
+  decisions  4001-4500  fruit/h  158.7  (87 episodes)
+  decisions  4501-5000  fruit/h  162.3  (97 episodes)
+last 1000 decisions 160.6 /h (184 episodes) vs previous 161.3 /h (190); P(rising) = 0.42 (extend if >= 0.8)
+DECISION: STOP
+2026-11-24 09:29:23 extend rule: STOP at 5,000 for hier_v9if seed 1
+2026-11-24 09:29:23 seed-0 curves kept as /home/eue/agri_ws/experiment_results/env6-R88/eval_v6/eval_curves_v6_seed0.json
+2026-11-24 09:31:23 START eval_v9if_s1: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh eval_v9if_s1 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --models hier_v9if --seeds 1 --snapshots --snapshot-steps 2500
+2026-11-24 11:40:57 END eval_v9if_s1: supervise exit code 0
+2026-11-24 11:42:57 START train_v9ifd_s1: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_v9ifd_s1 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_experiments.py --direct --low-level /home/eue/agri_ws/experiment_results/env6-R88/lowlevel_v4d_ft_lambda0.0_seed0_selected --imitation --free-finetune --seeds 1 --steps 5000
+2026-11-25 09:31:19 END train_v9ifd_s1: supervise exit code 0
+hier_v9ifd seed 1: 950 training episodes up to decision 4999
+  decisions     1-500   fruit/h  176.3  (90 episodes)
+  decisions   501-1000  fruit/h  179.2  (99 episodes)
+  decisions  1001-1500  fruit/h  184.7  (94 episodes)
+  decisions  1501-2000  fruit/h  187.1  (91 episodes)
+  decisions  2001-2500  fruit/h  190.7  (91 episodes)
+  decisions  2501-3000  fruit/h  173.0  (96 episodes)
+  decisions  3001-3500  fruit/h  184.8  (98 episodes)
+  decisions  3501-4000  fruit/h  180.0  (95 episodes)
+  decisions  4001-4500  fruit/h  173.0  (104 episodes)
+  decisions  4501-5000  fruit/h  178.5  (92 episodes)
+last 1000 decisions 175.7 /h (196 episodes) vs previous 182.5 /h (194); P(rising) = 0.08 (extend if >= 0.8)
+DECISION: STOP
+2026-11-25 09:31:20 extend rule: STOP at 5,000 for hier_v9ifd seed 1
+2026-11-25 09:31:20 seed-0 curves kept as /home/eue/agri_ws/experiment_results/env6-R88/eval_v6_direct_llv4d_ft/eval_curves_v6_direct_llv4d_ft_seed0.json
+2026-11-25 09:33:20 START eval_v9ifd_s1: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh eval_v9ifd_s1 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --low-level /home/eue/agri_ws/experiment_results/env6-R88/lowlevel_v4d_ft_lambda0.0_seed0_selected --models hier_v9ifd --seeds 1 --snapshots --snapshot-steps 2500
+2026-11-25 11:34:52 END eval_v9ifd_s1: supervise exit code 0
+2026-11-25 11:34:52 chain done (seed 1: V6 + extend rule, V7; both cycles, full knowledge)

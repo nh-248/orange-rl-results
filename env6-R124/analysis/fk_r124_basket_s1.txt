@@ -1,0 +1,24 @@
+== basket seed 1 [full knowledge]: 6-R124 (re-run) vs 6-R88 (record), validation 9000-9029, tau 30 s
+arm           R124     R88  R124-R88 (95%)          | arm-nearest R124 | R88   | change (95%)        moves?
+nearest      167.4   166.6    +0.9 (  -5.7 to   +7.8) |   +0.0 |   +0.0 |   +0.0 (  +0.0 to   +0.0)  -
+quickest     164.8   166.8    -2.1 (  -6.9 to   +2.7) |   -2.6 |   +0.3 |   -2.9 (  -9.7 to   +4.1)  -
+easiest      164.3   159.6    +4.7 (  -2.7 to  +12.8) |   -3.1 |   -7.0 |   +3.9 (  -7.3 to  +16.0)  -
+lam0.5       169.7   165.8    +3.9 (  -1.9 to   +9.4) |   +2.2 |   -0.8 |   +3.0 (  -6.0 to  +11.2)  -
+lam1.0       169.1   170.0    -0.9 (  -7.3 to   +5.1) |   +1.7 |   +3.5 |   -1.8 (  -8.2 to   +5.0)  -
+keystone     168.8   162.8    +6.0 (  +1.0 to  +11.2) |   +1.4 |   -3.8 |   +5.2 (  -3.7 to  +13.8)  -
+random       163.6   166.2    -2.6 (  -9.8 to   +4.7) |   -3.8 |   -0.3 |   -3.5 ( -13.5 to   +5.9)  -
+learned1     171.0   169.5    +1.5 (  -2.3 to   +5.4) |   +3.6 |   +2.9 |   +0.7 (  -7.1 to   +8.7)  no
+final1       165.8   169.5    -3.8 ( -10.5 to   +2.9) |   -1.7 |   +3.0 |   -4.7 ( -10.5 to   +2.0)  no
+s1@4000      170.8   167.8    +3.1 (  -2.1 to   +8.5) |   +3.4 |   +1.2 |   +2.2 (  -4.1 to   +8.6)  no
+retrain rule (learned arms, |change of arm-nearest| > 6.2): not triggered
+health per arm (sums over 30 trees): start-state failures R124 / R88 | settle waits, wait s, re-holds, failed | onsets
+  nearest       1 /    0 |  151    47.3    8   5 |   28
+  quickest      0 /    1 |  142    24.6    3   3 |   25
+  easiest       0 /   58 |  144    19.9    3   1 |   22
+  lam0.5        1 /    3 |  144    22.6    3   2 |   25
+  lam1.0        0 /    4 |  146    49.1    7   7 |   30
+  keystone      0 /    2 |  143    21.9    3   2 |   23
+  random        0 /    3 |  158    49.7    8   6 |   29
+  learned1      0 /    0 |  152    19.8    3   1 |   22
+  final1        0 /    4 |  145    28.4    5   2 |   25
+  s1@4000       2 /    0 |  142    49.4    8   6 |   30

@@ -1,0 +1,69 @@
+[
+  {
+    "mean_episode_reachable_clearance": 0.7777777777777778,
+    "std_episode_reachable_clearance": 0.31426968052735443,
+    "reachable_clearance": 0.7333333333333333,
+    "mean_episode_clearance": 0.33916083916083917,
+    "std_episode_clearance": 0.14237253896155477,
+    "fully_cleared_reachable_frac": 0.6666666666666666,
+    "ep_time_s_mean": 239.90087301997312,
+    "fallback_trees": 0,
+    "trees_only_reachable_clearance": 0.7777777777777778,
+    "trees_only_ep_time_s_mean": 239.90087301997312,
+    "trees_only_picks_per_min": 0.9170454331013783,
+    "picks_per_min": 0.9170454331013783,
+    "time_discounted_picks_mean": 1.700689454064195,
+    "pose_success_rate": 0.36666666666666664,
+    "ep_len_mean": 18.333333333333332,
+    "ep_len_std": 5.557777333511022,
+    "skips_per_episode": 8.333333333333334,
+    "plan_fails_per_episode": 6.333333333333333,
+    "collisions_per_episode": 0.0,
+    "oranges_cleared_mean": 3.6666666666666665,
+    "oranges_spawned_mean": 11.333333333333334,
+    "oranges_reachable_mean": 5.0,
+    "masking_overhead_s_mean": 2.8847713470458984,
+    "per_episode_cleared": [
+      4,
+      5,
+      2
+    ],
+    "per_episode_spawned": [
+      11,
+      10,
+      13
+    ],
+    "per_episode_reachable": [
+      4,
+      5,
+      6
+    ],
+    "per_episode_time_s": [
+      227.9,
+      309.6,
+      182.2
+    ],
+    "per_episode_fallback": [
+      false,
+      false,
+      false
+    ],
+    "occlusion_lambda": 0.0,
+    "seed": 0,
+    "model": "lowlevel_smoke",
+    "evaluated": "best",
+    "gamma_fallback": 0.95,
+    "smdp_gamma": 0.95,
+    "smdp_t0": 10.0,
+    "total_timesteps": 300,
+    "train_seconds": 1687.61115193367,
+    "spawn_stats_session": {
+      "episodes": 22,
+      "trees": 22,
+      "deposit_ok": 110,
+      "reject_no_reach": 5,
+      "reject_home_collision": 2,
+      "deposit_failed": 1
+    }
+  }
+]

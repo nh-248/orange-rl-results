@@ -1,0 +1,9 @@
+(1) start states in collision: 37 [('col_orange_N vs upper_arm_link', 37)]
+(2) rule: all 60 trees (- nearest) | without 9054 (- nearest, 95% CI)
+  nearest    139.8 ( +0.0) |  140.6 ( +0.0,  +0.0 to  +0.0)   9054: 0 picks in 5.7 s
+  quickest   135.2 ( -4.6) |  136.0 ( -4.6, -10.7 to  +1.2)   9054: 0 picks in 5.0 s
+  easiest    141.0 ( +1.2) |  141.9 ( +1.3,  -5.8 to  +8.3)   9054: 0 picks in 5.5 s
+  lam0.5     138.6 ( -1.1) |  139.4 ( -1.2,  -7.8 to  +5.6)   9054: 0 picks in 3.3 s
+  lam1.0     144.2 ( +4.4) |  145.1 ( +4.5,  -1.5 to +10.5)   9054: 0 picks in 6.9 s
+  keystone   139.7 ( -0.1) |  140.6 ( +0.0,  -6.8 to  +6.9)   9054: 0 picks in 8.3 s
+  random     139.9 ( +0.1) |  140.7 ( +0.1,  -6.7 to  +6.8)   9054: 0 picks in 5.7 s

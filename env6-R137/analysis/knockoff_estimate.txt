@@ -1,0 +1,20 @@
+== [basket] [camera] 6-R137, 60 trees: expected knocked-off fruit per 100 picks (DESCRIPTIVE, assumptions above)
+  C      picks 228, events 182: central  1.34  (min  0.00, max 17.34; >= 1 per 100 picks in 15/27)  central by type: firm unbacked 1.34, backed 0.00, brush 0.00
+  sel    picks 229, events 229: central  0.58  (min  0.00, max 16.17; >= 1 per 100 picks in 13/27)  central by type: firm unbacked 0.54, backed 0.04, brush 0.00
+  short  picks 232, events 197: central  0.45  (min  0.00, max 13.36; >= 1 per 100 picks in 11/27)  central by type: firm unbacked 0.45, backed 0.00, brush 0.00
+  rand   picks 248, events 208: central  1.28  (min  0.00, max 21.04; >= 1 per 100 picks in 14/27)  central by type: firm unbacked 1.28, backed 0.00, brush 0.00
+  oracle picks 227, events 222: central  0.99  (min  0.00, max 19.73; >= 1 per 100 picks in 13/27)  central by type: firm unbacked 0.99, backed 0.00, brush 0.00
+  shortest, by (F50 N, k N/mm, delta mm):
+    F50  30: k0.5/d0  0.01  k0.5/d10  0.08  k0.5/d20  0.29  k1.5/d0  0.98  k1.5/d10  3.12  k1.5/d20 10.34  k5/d0  4.26  k5/d10 13.32  k5/d20 13.36
+    F50  60: k0.5/d0  0.00  k0.5/d10  0.00  k0.5/d20  0.00  k1.5/d0  0.14  k1.5/d10  0.45  k1.5/d20  1.37  k5/d0  1.88  k5/d10  8.62  k5/d20 13.28
+    F50 100: k0.5/d0  0.00  k0.5/d10  0.00  k0.5/d20  0.00  k1.5/d0  0.00  k1.5/d10  0.03  k1.5/d20  0.13  k5/d0  0.92  k5/d10  2.82  k5/d20  9.90
+== [fruit to fruit] [camera] 6-R137, 60 trees: expected knocked-off fruit per 100 picks (DESCRIPTIVE, assumptions above)
+  C      picks 215, events 133: central  0.00  (min  0.00, max  8.84; >= 1 per 100 picks in 6/27)  central by type: firm unbacked 0.00, backed 0.00, brush 0.00
+  sel    picks 231, events 161: central  0.00  (min  0.00, max 10.18; >= 1 per 100 picks in 6/27)  central by type: firm unbacked 0.00, backed 0.00, brush 0.00
+  short  picks 240, events 142: central  0.29  (min  0.00, max 11.66; >= 1 per 100 picks in 9/27)  central by type: firm unbacked 0.29, backed 0.00, brush 0.00
+  rand   picks 227, events 153: central  0.25  (min  0.00, max  7.79; >= 1 per 100 picks in 7/27)  central by type: firm unbacked 0.25, backed 0.00, brush 0.00
+  oracle picks 238, events 141: central  0.08  (min  0.00, max  8.82; >= 1 per 100 picks in 8/27)  central by type: firm unbacked 0.08, backed 0.00, brush 0.00
+  shortest, by (F50 N, k N/mm, delta mm):
+    F50  30: k0.5/d0  0.01  k0.5/d10  0.06  k0.5/d20  0.18  k1.5/d0  0.49  k1.5/d10  1.76  k1.5/d20  8.45  k5/d0  2.57  k5/d10 11.62  k5/d20 11.66
+    F50  60: k0.5/d0  0.00  k0.5/d10  0.00  k0.5/d20  0.00  k1.5/d0  0.11  k1.5/d10  0.29  k1.5/d20  0.76  k5/d0  0.97  k5/d10  6.98  k5/d20 11.30
+    F50 100: k0.5/d0  0.00  k0.5/d10  0.00  k0.5/d20  0.00  k1.5/d0  0.00  k1.5/d10  0.02  k1.5/d20  0.09  k5/d0  0.47  k5/d10  1.51  k5/d20  8.04

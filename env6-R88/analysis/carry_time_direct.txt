@@ -1,0 +1,11 @@
+[direct] per successful pick (ll_deposit): retreat_s (incl. descent in 6-R88), deposit plan, deposit traj; 6-R88 vs 6-R61
+  easiest   n 161/182  retreat 0.99 vs 0.50 (median 1.02 vs 0.48)  dep_plan 0.02 vs 0.00  dep_traj 0.02 vs 0.00  approach traj 2.64 vs 2.79  approach plan 2.89 vs 3.10
+  keystone  n 160/191  retreat 1.03 vs 0.51 (median 1.08 vs 0.50)  dep_plan 0.04 vs 0.00  dep_traj 0.03 vs 0.00  approach traj 2.20 vs 2.52  approach plan 2.43 vs 2.81
+  lam0.5    n 162/188  retreat 1.04 vs 0.52 (median 1.09 vs 0.50)  dep_plan 0.02 vs 0.00  dep_traj 0.01 vs 0.00  approach traj 2.28 vs 2.27  approach plan 2.51 vs 2.56
+  lam1.0    n 162/187  retreat 1.01 vs 0.48 (median 1.07 vs 0.49)  dep_plan 0.02 vs 0.00  dep_traj 0.02 vs 0.00  approach traj 2.47 vs 2.24  approach plan 2.70 vs 2.47
+  nearest   n 161/191  retreat 1.01 vs 0.52 (median 1.06 vs 0.50)  dep_plan 0.06 vs 0.00  dep_traj 0.05 vs 0.00  approach traj 2.23 vs 2.57  approach plan 2.51 vs 2.81
+  quickest  n 159/189  retreat 1.03 vs 0.50 (median 1.08 vs 0.49)  dep_plan 0.02 vs 0.00  dep_traj 0.02 vs 0.00  approach traj 2.18 vs 2.51  approach plan 2.43 vs 2.78
+  random    n 157/190  retreat 0.98 vs 0.51 (median 0.98 vs 0.49)  dep_plan 0.05 vs 0.00  dep_traj 0.05 vs 0.00  approach traj 2.87 vs 3.24  approach plan 3.11 vs 3.58
+  tsp       n 161/192  retreat 1.01 vs 0.50 (median 1.06 vs 0.50)  dep_plan 0.05 vs 0.00  dep_traj 0.04 vs 0.00  approach traj 2.24 vs 2.37  approach plan 2.51 vs 2.63
+ALL: retreat+descent 1.01 s vs retreat 0.50 s -> +0.51 s per pick; deposit (plan+carry) 0.07 vs 0.00
+release-side time per pick 1.08 vs 0.51 s: +0.57 s; quantiles retreat 6-R88 [0.42 1.05 1.53] 6-R61 [0.29 0.49 0.73]

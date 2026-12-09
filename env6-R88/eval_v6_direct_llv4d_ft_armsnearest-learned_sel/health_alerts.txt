@@ -1,0 +1,200 @@
+2026-11-26 00:39:04 nearest tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 00:43:43 nearest tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 00:45:21 nearest tree 9209: 5 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 8, 'retreat_ok': 3, 'release_carry_down': 2, 'release_on_net': 2, 'release_in_place': 6, 'escape_ok': 2, 'release_on_apron': 3, 'retreat_skipped': 3, 'release_high_drop': 3, 'release_carry_down_failed': 3, 'plan_fail_code_-2': 5, 'plan_fail_instant': 3, 'release_on_basket': 1, 'plan_fail_slow': 2, 'escape_backout_ok': 1, 'tree_fallback': 0}
+2026-11-26 00:53:01 nearest tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:02:07 nearest tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:04:35 nearest tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:05:10 nearest tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:06:48 nearest tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:10:43 nearest: MoveIt log shows 7 start rejections (1.5% of 455) and 10 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 01:17:47 model:hier_v9ifd_seed0.zip:1795287214 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:22:45 model:hier_v9ifd_seed0.zip:1795287214 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:31:37 model:hier_v9ifd_seed0.zip:1795287214 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:34:24 model:hier_v9ifd_seed0.zip:1795287214 tree 9218: 50% of options failed
+2026-11-26 01:40:29 model:hier_v9ifd_seed0.zip:1795287214 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:42:54 model:hier_v9ifd_seed0.zip:1795287214 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:43:29 model:hier_v9ifd_seed0.zip:1795287214 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:45:12 model:hier_v9ifd_seed0.zip:1795287214 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 01:49:08 model:hier_v9ifd_seed0.zip:1795287214: MoveIt log shows 4 start rejections (0.9% of 428) and 2 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 01:52:17 model:hier_v9ifd_seed1.zip:1795545237 tree 9201: 30 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 14, 'release_on_net': 1, 'release_in_place': 1, 'retreat_skipped': 1, 'plan_fail_code_-2': 26, 'plan_fail_instant': 26, 'plan_fail_code_99999': 1, 'plan_fail_slow': 4, 'exec_start_rejected': 3, 'exec_start_retry_other': 3, 'escape_failed': 6, 'plan_fail_code_-10': 1, 'plan_fail_code_-4': 2, 'leave_failed': 1, 'tree_fallback': 0}; 67% of options failed
+2026-11-26 01:56:36 model:hier_v9ifd_seed1.zip:1795545237 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 02:01:39 model:hier_v9ifd_seed1.zip:1795545237 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 02:03:27 model:hier_v9ifd_seed1.zip:1795545237 tree 9209: 12 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 9, 'retreat_ok': 4, 'release_carry_down': 3, 'release_on_net': 3, 'release_in_place': 6, 'escape_ok': 4, 'release_on_apron': 3, 'retreat_skipped': 1, 'release_high_drop': 4, 'release_carry_down_failed': 2, 'plan_fail_code_-2': 11, 'plan_fail_instant': 6, 'retreat_failed': 1, 'plan_fail_slow': 6, 'escape_backout_ok': 1, 'exec_start_rejected': 5, 'exec_start_retry_other': 5, 'escape_failed': 1, 'plan_fail_code_-4': 1, 'tree_fallback': 0}; 50% of options failed
+2026-11-26 02:10:53 model:hier_v9ifd_seed1.zip:1795545237 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 02:12:51 model:hier_v9ifd_seed1.zip:1795545237 tree 9217: 50% of options failed
+2026-11-26 02:19:39 model:hier_v9ifd_seed1.zip:1795545237 tree 9222: 1 start-state rejection(s) not resolved by retrying; 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 02:21:59 model:hier_v9ifd_seed1.zip:1795545237 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 02:22:42 model:hier_v9ifd_seed1.zip:1795545237 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 02:24:27 model:hier_v9ifd_seed1.zip:1795545237 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 02:28:30 model:hier_v9ifd_seed1.zip:1795545237: MoveIt log shows 27 start rejections (6.0% of 448) and 47 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 02:33:18 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9202: 6 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 10, 'retreat_ok': 3, 'release_carry_down': 3, 'release_on_net': 3, 'release_in_place': 4, 'release_on_apron': 1, 'release_high_drop': 4, 'release_carry_down_failed': 1, 'retreat_failed': 1, 'plan_fail_slow': 6, 'exec_start_rejected': 24, 'leave_ok': 1, 'leave_backout_ok': 1, 'escape_failed': 1, 'plan_fail_code_-4': 6, 'exec_start_retry_gave_up': 8, 'tree_fallback': 0}; 8 start-state rejection(s) not resolved by retrying
+2026-11-26 02:36:30 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 02:41:12 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 02:49:59 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 02:53:40 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9218: 60% of options failed
+2026-11-26 02:56:55 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9220: 1 start-state rejection(s) not resolved by retrying
+2026-11-26 02:58:15 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9221: 1 start-state rejection(s) not resolved by retrying
+2026-11-26 02:59:41 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:01:58 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:02:32 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:04:21 model:hier_v9ifd_final_seed0.zip:1795359937 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:08:32 model:hier_v9ifd_final_seed0.zip:1795359937: MoveIt log shows 45 start rejections (9.5% of 473) and 2 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 03:12:51 model:hier_v9ifd_final_seed1.zip:1795591860 tree 9201: 46 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 14, 'release_on_net': 1, 'release_in_place': 1, 'plan_fail_code_-2': 29, 'plan_fail_instant': 15, 'retreat_failed': 1, 'plan_fail_slow': 31, 'exec_start_rejected': 101, 'exec_start_retry_other': 21, 'end_stow_failed': 1, 'escape_failed': 12, 'plan_fail_code_-4': 17, 'exec_start_retry_gave_up': 24, 'tree_fallback': 0}; 24 start-state rejection(s) not resolved by retrying; 92% of options failed
+2026-11-26 03:16:55 model:hier_v9ifd_final_seed1.zip:1795591860 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:21:48 model:hier_v9ifd_final_seed1.zip:1795591860 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:30:51 model:hier_v9ifd_final_seed1.zip:1795591860 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:37:05 model:hier_v9ifd_final_seed1.zip:1795591860 tree 9220: 1 start-state rejection(s) not resolved by retrying
+2026-11-26 03:39:39 model:hier_v9ifd_final_seed1.zip:1795591860 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:41:58 model:hier_v9ifd_final_seed1.zip:1795591860 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:42:33 model:hier_v9ifd_final_seed1.zip:1795591860 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:44:12 model:hier_v9ifd_final_seed1.zip:1795591860 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 03:48:15 model:hier_v9ifd_final_seed1.zip:1795591860: MoveIt log shows 128 start rejections (23.9% of 535) and 35 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 03:55:47 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 04:00:22 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 04:02:15 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9209: 12 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 9, 'retreat_ok': 3, 'release_carry_down': 2, 'release_on_net': 3, 'release_in_place': 6, 'escape_ok': 3, 'release_on_apron': 3, 'retreat_skipped': 2, 'release_high_drop': 4, 'release_carry_down_failed': 3, 'plan_fail_code_-2': 11, 'plan_fail_instant': 8, 'retreat_failed': 1, 'plan_fail_slow': 4, 'escape_backout_ok': 1, 'exec_start_rejected': 5, 'exec_start_retry_other': 3, 'escape_failed': 1, 'plan_fail_code_-4': 1, 'tree_fallback': 0}
+2026-11-26 04:09:30 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 04:30:33 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 04:35:25 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 04:36:54 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9209: 5 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 8, 'retreat_ok': 3, 'release_carry_down': 3, 'release_on_net': 2, 'release_in_place': 5, 'escape_ok': 1, 'release_high_drop': 3, 'release_on_apron': 3, 'retreat_skipped': 1, 'release_carry_down_failed': 1, 'retreat_failed': 1, 'leave_ok': 1, 'exec_start_rejected': 19, 'exec_start_retry_gave_up': 5, 'escape_failed': 2, 'plan_fail_code_-4': 4, 'plan_fail_slow': 4, 'exec_start_retry_other': 2, 'plan_fail_code_-2': 1, 'plan_fail_instant': 1, 'exec_start_retry_ok': 1, 'tree_fallback': 0}; 5 start-state rejection(s) not resolved by retrying
+2026-11-26 04:44:14 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 04:50:28 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9220: 1 start-state rejection(s) not resolved by retrying
+2026-11-26 04:53:16 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 04:55:30 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 04:56:04 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 04:57:41 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 05:01:33 model:hier_v9ifd_snap_seed0_step1000.zip:1795222668: MoveIt log shows 34 start rejections (7.3% of 467) and 3 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 05:08:45 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 05:10:26 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145 tree 9206: 1 start-state rejection(s) not resolved by retrying
+2026-11-26 05:13:32 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 05:15:23 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145 tree 9209: 28 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 8, 'retreat_ok': 1, 'release_on_net': 3, 'release_in_place': 3, 'escape_ok': 2, 'release_high_drop': 2, 'retreat_skipped': 2, 'release_carry_down_failed': 2, 'exec_start_rejected': 18, 'exec_start_retry_gave_up': 1, 'escape_failed': 5, 'plan_fail_code_-4': 1, 'plan_fail_slow': 11, 'exec_start_retry_other': 12, 'plan_fail_code_-2': 27, 'plan_fail_instant': 17, 'exec_start_retry_ok': 1, 'tree_fallback': 0}; 1 start-state rejection(s) not resolved by retrying; 64% of options failed
+2026-11-26 05:18:03 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145 tree 9211: 9 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 11, 'retreat_ok': 3, 'release_carry_down': 2, 'release_on_net': 4, 'release_in_place': 4, 'release_high_drop': 2, 'retreat_skipped': 1, 'release_carry_down_failed': 1, 'escape_failed': 2, 'plan_fail_code_-2': 9, 'plan_fail_instant': 9, 'end_stow_failed': 1, 'tree_fallback': 0}
+2026-11-26 05:22:27 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 05:31:27 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 05:33:56 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 05:34:30 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 05:36:06 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 05:39:58 model:hier_v9ifd_snap_seed0_step2000.zip:1795240145: MoveIt log shows 36 start rejections (8.0% of 450) and 43 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 05:41:57 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876 tree 9200: 50% of options failed
+2026-11-26 05:47:24 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 05:52:23 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 05:54:00 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876 tree 9209: 6 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 8, 'retreat_ok': 3, 'release_carry_down': 2, 'release_on_net': 3, 'release_in_place': 4, 'escape_ok': 4, 'release_high_drop': 1, 'release_on_apron': 1, 'retreat_skipped': 1, 'release_carry_down_failed': 1, 'exec_start_rejected': 3, 'exec_start_retry_gave_up': 1, 'escape_failed': 1, 'plan_fail_code_-4': 1, 'plan_fail_slow': 4, 'plan_fail_code_-2': 5, 'plan_fail_instant': 2, 'escape_backout_ok': 1, 'tree_fallback': 0}; 1 start-state rejection(s) not resolved by retrying; 60% of options failed
+2026-11-26 06:01:06 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:09:13 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876 tree 9221: 21 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 11, 'retreat_ok': 1, 'release_on_net': 2, 'release_in_place': 2, 'release_high_drop': 1, 'retreat_skipped': 1, 'release_carry_down_failed': 1, 'escape_failed': 4, 'plan_fail_code_-4': 10, 'plan_fail_slow': 12, 'plan_fail_code_-2': 11, 'plan_fail_instant': 9, 'leave_failed': 1, 'tree_fallback': 0}; 57% of options failed
+2026-11-26 06:10:45 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:13:10 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:13:47 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:15:30 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:19:24 model:hier_v9ifd_snap_seed0_step3000.zip:1795254876: MoveIt log shows 20 start rejections (4.5% of 443) and 22 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 06:26:56 model:hier_v9ifd_snap_seed0_step4000.zip:1795269089 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:31:52 model:hier_v9ifd_snap_seed0_step4000.zip:1795269089 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:33:21 model:hier_v9ifd_snap_seed0_step4000.zip:1795269089 tree 9209: 3 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 8, 'retreat_ok': 4, 'release_carry_down': 4, 'release_on_net': 3, 'release_in_place': 6, 'escape_ok': 2, 'release_high_drop': 3, 'release_on_apron': 3, 'retreat_skipped': 2, 'release_carry_down_failed': 1, 'exec_start_rejected': 1, 'escape_failed': 2, 'plan_fail_code_-4': 1, 'exec_start_retry_other': 1, 'plan_fail_code_-2': 2, 'plan_fail_instant': 3, 'tree_fallback': 0}
+2026-11-26 06:39:08 model:hier_v9ifd_snap_seed0_step4000.zip:1795269089 tree 9214: 50% of options failed
+2026-11-26 06:40:39 model:hier_v9ifd_snap_seed0_step4000.zip:1795269089 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:50:02 model:hier_v9ifd_snap_seed0_step4000.zip:1795269089 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:52:14 model:hier_v9ifd_snap_seed0_step4000.zip:1795269089 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:52:47 model:hier_v9ifd_snap_seed0_step4000.zip:1795269089 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:54:23 model:hier_v9ifd_snap_seed0_step4000.zip:1795269089 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 06:58:24 model:hier_v9ifd_snap_seed0_step4000.zip:1795269089: MoveIt log shows 6 start rejections (1.3% of 448) and 4 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 07:02:48 model:hier_v9ifd_snap_seed0_step5000.zip:1795283790 tree 9202: 3 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 10, 'retreat_ok': 4, 'release_carry_down': 3, 'release_on_net': 5, 'release_in_place': 6, 'release_high_drop': 4, 'release_on_apron': 1, 'retreat_skipped': 2, 'release_carry_down_failed': 1, 'end_stow_ok': 1, 'exec_start_rejected': 9, 'exec_start_retry_gave_up': 3, 'plan_fail_code_-4': 3, 'plan_fail_slow': 3, 'tree_fallback': 0}; 3 start-state rejection(s) not resolved by retrying
+2026-11-26 07:05:53 model:hier_v9ifd_snap_seed0_step5000.zip:1795283790 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 07:10:26 model:hier_v9ifd_snap_seed0_step5000.zip:1795283790 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 07:19:11 model:hier_v9ifd_snap_seed0_step5000.zip:1795283790 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 07:28:20 model:hier_v9ifd_snap_seed0_step5000.zip:1795283790 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 07:30:35 model:hier_v9ifd_snap_seed0_step5000.zip:1795283790 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 07:31:08 model:hier_v9ifd_snap_seed0_step5000.zip:1795283790 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 07:32:39 model:hier_v9ifd_snap_seed0_step5000.zip:1795283790 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 07:36:49 model:hier_v9ifd_snap_seed0_step5000.zip:1795283790: MoveIt log shows 15 start rejections (3.4% of 438) and 2 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 07:44:42 model:hier_v9ifd_snap_seed0_step6000.zip:1795297681 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 07:49:36 model:hier_v9ifd_snap_seed0_step6000.zip:1795297681 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 07:58:35 model:hier_v9ifd_snap_seed0_step6000.zip:1795297681 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:05:53 model:hier_v9ifd_snap_seed0_step6000.zip:1795297681 tree 9221: 1 start-state rejection(s) not resolved by retrying
+2026-11-26 08:07:27 model:hier_v9ifd_snap_seed0_step6000.zip:1795297681 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:09:52 model:hier_v9ifd_snap_seed0_step6000.zip:1795297681 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:10:25 model:hier_v9ifd_snap_seed0_step6000.zip:1795297681 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:12:02 model:hier_v9ifd_snap_seed0_step6000.zip:1795297681 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:15:48 model:hier_v9ifd_snap_seed0_step6000.zip:1795297681: MoveIt log shows 10 start rejections (2.2% of 449) and 0 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 08:23:30 model:hier_v9ifd_snap_seed0_step7000.zip:1795312304 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:28:45 model:hier_v9ifd_snap_seed0_step7000.zip:1795312304 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:30:35 model:hier_v9ifd_snap_seed0_step7000.zip:1795312304 tree 9209: 15 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 9, 'retreat_ok': 4, 'release_carry_down': 3, 'release_on_net': 3, 'release_in_place': 6, 'escape_ok': 2, 'release_high_drop': 4, 'release_on_apron': 3, 'retreat_skipped': 1, 'release_carry_down_failed': 2, 'retreat_failed': 1, 'exec_start_rejected': 8, 'escape_failed': 3, 'plan_fail_slow': 7, 'exec_start_retry_other': 6, 'plan_fail_code_-2': 15, 'plan_fail_instant': 8, 'tree_fallback': 0}
+2026-11-26 08:38:18 model:hier_v9ifd_snap_seed0_step7000.zip:1795312304 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:47:30 model:hier_v9ifd_snap_seed0_step7000.zip:1795312304 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:49:54 model:hier_v9ifd_snap_seed0_step7000.zip:1795312304 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:50:28 model:hier_v9ifd_snap_seed0_step7000.zip:1795312304 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:52:11 model:hier_v9ifd_snap_seed0_step7000.zip:1795312304 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 08:56:07 model:hier_v9ifd_snap_seed0_step7000.zip:1795312304: MoveIt log shows 17 start rejections (3.7% of 458) and 17 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 09:03:42 model:hier_v9ifd_snap_seed0_step8000.zip:1795326672 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 09:08:49 model:hier_v9ifd_snap_seed0_step8000.zip:1795326672 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 09:17:56 model:hier_v9ifd_snap_seed0_step8000.zip:1795326672 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 09:27:23 model:hier_v9ifd_snap_seed0_step8000.zip:1795326672 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 09:29:47 model:hier_v9ifd_snap_seed0_step8000.zip:1795326672 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 09:30:22 model:hier_v9ifd_snap_seed0_step8000.zip:1795326672 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 09:31:58 model:hier_v9ifd_snap_seed0_step8000.zip:1795326672 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 09:35:52 model:hier_v9ifd_snap_seed0_step8000.zip:1795326672: MoveIt log shows 1 start rejections (0.2% of 435) and 1 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 09:43:32 model:hier_v9ifd_snap_seed0_step9000.zip:1795342969 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 09:48:11 model:hier_v9ifd_snap_seed0_step9000.zip:1795342969 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 09:49:42 model:hier_v9ifd_snap_seed0_step9000.zip:1795342969 tree 9209: 15 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 8, 'retreat_ok': 1, 'release_carry_down': 1, 'release_on_net': 2, 'release_in_place': 4, 'escape_ok': 2, 'release_high_drop': 3, 'release_on_apron': 1, 'retreat_skipped': 3, 'release_carry_down_failed': 2, 'exec_start_rejected': 8, 'exec_start_retry_gave_up': 1, 'escape_failed': 2, 'plan_fail_code_-4': 1, 'plan_fail_slow': 4, 'exec_start_retry_other': 3, 'plan_fail_code_-2': 14, 'plan_fail_instant': 11, 'exec_start_retry_ok': 1, 'release_on_basket': 1, 'escape_backout_ok': 1, 'tree_fallback': 0}; 1 start-state rejection(s) not resolved by retrying; 55% of options failed
+2026-11-26 09:56:59 model:hier_v9ifd_snap_seed0_step9000.zip:1795342969 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:06:30 model:hier_v9ifd_snap_seed0_step9000.zip:1795342969 tree 9222: 1 start-state rejection(s) not resolved by retrying; 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:08:47 model:hier_v9ifd_snap_seed0_step9000.zip:1795342969 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:09:22 model:hier_v9ifd_snap_seed0_step9000.zip:1795342969 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:11:01 model:hier_v9ifd_snap_seed0_step9000.zip:1795342969 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:15:03 model:hier_v9ifd_snap_seed0_step9000.zip:1795342969: MoveIt log shows 19 start rejections (4.2% of 451) and 19 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 10:22:25 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:25:27 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937 tree 9207: 23 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 7, 'release_in_place': 2, 'release_high_drop': 2, 'release_on_apron': 2, 'release_carry_down_failed': 2, 'retreat_failed': 2, 'exec_start_rejected': 36, 'exec_start_retry_gave_up': 7, 'escape_failed': 4, 'plan_fail_code_-4': 6, 'plan_fail_slow': 11, 'exec_start_retry_other': 10, 'plan_fail_code_-2': 17, 'plan_fail_instant': 12, 'exec_start_retry_ok': 1, 'leave_failed': 1, 'tree_fallback': 0}; 7 start-state rejection(s) not resolved by retrying; 57% of options failed
+2026-11-26 10:27:11 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:28:41 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937 tree 9209: 2 start-state rejection(s) not resolved by retrying
+2026-11-26 10:30:47 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937 tree 9210: 19 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 22, 'reject_no_reach': 1, 'retreat_ok': 2, 'release_carry_down': 1, 'release_on_net': 3, 'release_in_place': 3, 'retreat_failed': 1, 'reject_fruit_deadlock': 1, 'exec_start_rejected': 78, 'exec_start_retry_gave_up': 26, 'escape_failed': 6, 'plan_fail_code_-4': 19, 'plan_fail_slow': 19, 'end_stow_failed': 1, 'tree_fallback': 0}; 26 start-state rejection(s) not resolved by retrying; 67% of options failed
+2026-11-26 10:37:00 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:45:47 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937 tree 9222: 1 start-state rejection(s) not resolved by retrying; 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:48:07 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:48:42 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:50:10 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 10:54:12 model:hier_v9ifd_snap_seed0_step10000.zip:1795359937: MoveIt log shows 151 start rejections (26.6% of 568) and 22 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 11:01:45 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 11:04:49 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510 tree 9207: 3 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 7, 'retreat_ok': 5, 'release_carry_down': 5, 'release_on_net': 3, 'release_in_place': 6, 'escape_ok': 1, 'release_high_drop': 3, 'release_on_apron': 3, 'release_carry_down_failed': 1, 'retreat_failed': 1, 'leave_ok': 1, 'plan_fail_code_-2': 1, 'plan_fail_instant': 3, 'plan_fail_code_99999': 2, 'tree_fallback': 0}
+2026-11-26 11:06:42 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 11:15:30 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 11:17:24 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510 tree 9217: 50% of options failed
+2026-11-26 11:23:12 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510 tree 9221: 4 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 11, 'retreat_ok': 3, 'release_carry_down': 2, 'release_on_net': 3, 'release_in_place': 5, 'escape_ok': 1, 'release_high_drop': 2, 'release_on_apron': 2, 'retreat_skipped': 2, 'release_carry_down_failed': 1, 'end_stow_ok': 1, 'plan_fail_code_-2': 4, 'plan_fail_instant': 4, 'escape_backout_ok': 1, 'tree_fallback': 0}
+2026-11-26 11:24:42 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 11:27:00 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 11:27:35 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 11:29:09 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 11:33:10 model:hier_v9ifd_snap_seed1_step1000.zip:1795527510: MoveIt log shows 0 start rejections (0.0% of 431) and 5 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 11:37:06 model:hier_v9ifd_snap_seed1_step2000.zip:1795541769 tree 9201: 29 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 13, 'retreat_ok': 2, 'release_carry_down': 3, 'release_on_net': 3, 'release_in_place': 4, 'release_high_drop': 1, 'release_on_apron': 1, 'retreat_skipped': 2, 'end_stow_ok': 1, 'exec_start_rejected': 29, 'exec_start_retry_gave_up': 3, 'escape_failed': 6, 'plan_fail_code_-4': 2, 'plan_fail_slow': 10, 'exec_start_retry_other': 12, 'plan_fail_code_-2': 27, 'plan_fail_instant': 19, 'tree_fallback': 0}; 3 start-state rejection(s) not resolved by retrying; 60% of options failed
+2026-11-26 11:41:26 model:hier_v9ifd_snap_seed1_step2000.zip:1795541769 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 11:45:54 model:hier_v9ifd_snap_seed1_step2000.zip:1795541769 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 11:55:02 model:hier_v9ifd_snap_seed1_step2000.zip:1795541769 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 11:57:25 model:hier_v9ifd_snap_seed1_step2000.zip:1795541769 tree 9217: 1 start-state rejection(s) not resolved by retrying
+2026-11-26 12:04:42 model:hier_v9ifd_snap_seed1_step2000.zip:1795541769 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:07:05 model:hier_v9ifd_snap_seed1_step2000.zip:1795541769 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:07:48 model:hier_v9ifd_snap_seed1_step2000.zip:1795541769 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:09:24 model:hier_v9ifd_snap_seed1_step2000.zip:1795541769 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:13:31 model:hier_v9ifd_snap_seed1_step2000.zip:1795541769: MoveIt log shows 41 start rejections (8.8% of 467) and 34 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 12:21:07 model:hier_v9ifd_snap_seed1_step3000.zip:1795556771 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:26:05 model:hier_v9ifd_snap_seed1_step3000.zip:1795556771 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:27:36 model:hier_v9ifd_snap_seed1_step3000.zip:1795556771 tree 9209: 7 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 8, 'retreat_ok': 3, 'release_carry_down': 1, 'release_on_net': 3, 'release_in_place': 6, 'escape_ok': 1, 'release_high_drop': 4, 'release_on_apron': 3, 'retreat_skipped': 1, 'release_carry_down_failed': 4, 'retreat_failed': 2, 'exec_start_rejected': 15, 'exec_start_retry_gave_up': 4, 'escape_failed': 1, 'plan_fail_code_-4': 4, 'plan_fail_slow': 4, 'exec_start_retry_other': 1, 'plan_fail_code_-2': 3, 'plan_fail_instant': 3, 'exec_start_retry_ok': 1, 'tree_fallback': 0}; 4 start-state rejection(s) not resolved by retrying
+2026-11-26 12:34:59 model:hier_v9ifd_snap_seed1_step3000.zip:1795556771 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:44:32 model:hier_v9ifd_snap_seed1_step3000.zip:1795556771 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:46:53 model:hier_v9ifd_snap_seed1_step3000.zip:1795556771 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:47:27 model:hier_v9ifd_snap_seed1_step3000.zip:1795556771 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:49:00 model:hier_v9ifd_snap_seed1_step3000.zip:1795556771 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 12:52:53 model:hier_v9ifd_snap_seed1_step3000.zip:1795556771: MoveIt log shows 26 start rejections (5.8% of 449) and 4 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 13:00:45 model:hier_v9ifd_snap_seed1_step4000.zip:1795572600 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 13:05:48 model:hier_v9ifd_snap_seed1_step4000.zip:1795572600 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 13:08:15 model:hier_v9ifd_snap_seed1_step4000.zip:1795572600 tree 9209: 45 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 8, 'release_on_net': 1, 'release_in_place': 1, 'escape_ok': 1, 'retreat_failed': 1, 'exec_start_rejected': 2, 'escape_failed': 7, 'plan_fail_slow': 21, 'exec_start_retry_other': 2, 'plan_fail_code_-2': 43, 'plan_fail_instant': 24, 'plan_fail_code_99999': 2, 'escape_backout_ok': 1, 'tree_fallback': 0}; 67% of options failed
+2026-11-26 13:15:07 model:hier_v9ifd_snap_seed1_step4000.zip:1795572600 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 13:21:18 model:hier_v9ifd_snap_seed1_step4000.zip:1795572600 tree 9220: 1 start-state rejection(s) not resolved by retrying
+2026-11-26 13:24:02 model:hier_v9ifd_snap_seed1_step4000.zip:1795572600 tree 9222: 4 failed plans {'episodes': 1, 'trees': 1, 'census_deadlock_fruit': 2, 'scene_objects_purged': 39, 'reject_no_reach': 1, 'retreat_ok': 3, 'release_carry_down': 3, 'release_on_net': 4, 'release_in_place': 4, 'escape_ok': 1, 'release_high_drop': 4, 'retreat_skipped': 1, 'release_carry_down_failed': 1, 'end_stow_ok': 1, 'reject_fruit_deadlock': 2, 'reject_home_collision': 1, 'exec_start_rejected': 11, 'exec_start_retry_gave_up': 3, 'plan_fail_code_-4': 3, 'plan_fail_slow': 4, 'exec_start_retry_other': 1, 'plan_fail_code_-2': 1, 'tree_fallback': 0}; 3 start-state rejection(s) not resolved by retrying; 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 13:26:24 model:hier_v9ifd_snap_seed1_step4000.zip:1795572600 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 13:27:05 model:hier_v9ifd_snap_seed1_step4000.zip:1795572600 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 13:28:36 model:hier_v9ifd_snap_seed1_step4000.zip:1795572600 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 13:32:30 model:hier_v9ifd_snap_seed1_step4000.zip:1795572600: MoveIt log shows 29 start rejections (6.6% of 439) and 54 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-26 13:40:09 model:hier_v9ifd_snap_seed1_step5000.zip:1795591860 tree 9205: 4 reachable fruit can never be freed (census deadlock)
+2026-11-26 13:44:51 model:hier_v9ifd_snap_seed1_step5000.zip:1795591860 tree 9208: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 13:53:54 model:hier_v9ifd_snap_seed1_step5000.zip:1795591860 tree 9215: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 14:03:21 model:hier_v9ifd_snap_seed1_step5000.zip:1795591860 tree 9222: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 14:05:51 model:hier_v9ifd_snap_seed1_step5000.zip:1795591860 tree 9224: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 14:06:36 model:hier_v9ifd_snap_seed1_step5000.zip:1795591860 tree 9225: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 14:08:24 model:hier_v9ifd_snap_seed1_step5000.zip:1795591860 tree 9226: 2 reachable fruit can never be freed (census deadlock)
+2026-11-26 14:12:24 model:hier_v9ifd_snap_seed1_step5000.zip:1795591860: MoveIt log shows 14 start rejections (3.3% of 424) and 3 start states in collision -- check ~/.ros/log/move_group_*.log

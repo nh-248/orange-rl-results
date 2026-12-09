@@ -1,0 +1,12 @@
+== basket [full knowledge]: per-tree best of 6 rules - nearest = +11.8 (+7.2 to +16.9) fruit/h; best single rule - nearest +3.5
+   learned0 - nearest +2.2
+   s0@2500 - nearest +0.8
+   final0 - nearest -1.1
+   two nearest runs on the same trees: per-tree SD of the difference 25.7 -> per-run noise SD ~18.1 fruit/h per tree
+   null (rules identical, noise only): per-tree max of 6 copies - one copy +23.0 (95% +16.4 to +30.3); observed, same per-tree-mean form: +12.1
+== fruit to fruit [full knowledge]: per-tree best of 7 rules - nearest = +18.4 (+12.3 to +25.0) fruit/h; best single rule - nearest +1.1
+   learned0 - nearest -18.4
+   s0@2500 - nearest -4.1
+   final0 - nearest -1.4
+   two nearest runs on the same trees: per-tree SD of the difference 27.0 -> per-run noise SD ~19.1 fruit/h per tree
+   null (rules identical, noise only): per-tree max of 7 copies - one copy +25.8 (95% +18.8 to +33.3); observed, same per-tree-mean form: +17.3

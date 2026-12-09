@@ -1,0 +1,198 @@
+diff --git offline_checks/check_retrain_prereq.py offline_checks/check_retrain_prereq.py
+new file mode 100644
+index 0000000..624f15c
+--- /dev/null
++++ offline_checks/check_retrain_prereq.py
+@@ -0,0 +1,78 @@
++#!/usr/bin/env python3
++"""check_retrain_prereq.py -- R132 (user 2026-12-01: retrain the full-knowledge sequencer in 6-R124; names "hier_v10if /
++hier_v10ifd"; keep the 6-R88 pose selectors, "agree with you go ahead"). Two prerequisites:
++  1. --model-gen 10 names the retrained models hier_v10* and their demos demos_nearest_v10*, so the 6-R88 hier_v9* files
++     linked into env6-R124 are never resumed or overwritten; the default stays hier_v9*; the evaluator accepts v10 as env-v6;
++  2. --ll-frozen-from 6-R88 lets a FULL-KNOWLEDGE 6-R88 pose selector be the frozen low level when TRAINING / collecting
++     demos (env_revision.FROZEN_LL_VALID_FROM); refused for another revision, an unlisted one, or a camera-trained
++     selector; recorded as low_level_revision in the demo and model stamps; --policies-from stays evaluation-only."""
++import inspect
++import os
++import subprocess
++import sys
++
++REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, REPO)
++
++ok_all = True
++
++
++def show(msg, cond):
++    global ok_all
++    print(f"{'PASS' if cond else 'FAIL'}  {msg}")
++    ok_all &= bool(cond)
++
++
++def names(args):
++    code = ("import os, sys; sys.argv = ['x'] + %r; import orange_rl.run_hier_experiments as r; "
++            "print(r.MODEL_PREFIX, os.path.basename(r.DEMO_FILE))" % (args,))
++    env = dict(os.environ, PYTHONPATH=REPO + os.pathsep + os.environ.get('PYTHONPATH', ''))
++    out = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, env=env, cwd=REPO)
++    return (out.stdout.strip().splitlines() or [''])[-1], out.returncode, out.stderr[-300:]
++b, rc, err = names(['--model-gen', '10', '--imitation', '--free-finetune'])
++show(f"--model-gen 10 basket: {b}", rc == 0 and b == 'hier_v10if demos_nearest_v10.npz')
++d, rc, err = names(['--model-gen', '10', '--direct', '--imitation', '--free-finetune'])
++show(f"--model-gen 10 fruit to fruit: {d}", rc == 0 and d == 'hier_v10ifd demos_nearest_v10d.npz')
++o, rc, err = names(['--imitation', '--free-finetune'])
++show(f"default unchanged: {o}", rc == 0 and o == 'hier_v9if demos_nearest_v9.npz')
++x, rc, err = names(['--model-gen', '11'])
++show("--model-gen 11 refused", rc != 0 and 'only 9' in err)
++ev = open(os.path.join(REPO, 'orange_rl/run_hier_eval_only.py')).read()
++show("the evaluator maps generation 10 to env-v6", "_MODEL_ENV = {8: 5, 9: 6, 10: 6}" in ev)
++import re
++show("topology still read from the name (hier_v10ifd -> direct)",
++     re.match(r'^hier_(?:v\d+|smoke)([a-z]*)$', 'hier_v10ifd').group(1).endswith('d'))
++
++import orange_rl.run_hier_experiments as rh
++from orange_rl import env_revision as er
++show(f"FROZEN_LL_VALID_FROM {er.FROZEN_LL_VALID_FROM}; POLICIES_VALID_FROM {er.POLICIES_VALID_FROM}",
++     er.FROZEN_LL_VALID_FROM == ("6-R88",))
++
++
++def frozen(meta, flag):
++    rh.LL_FROZEN_FROM = flag
++    try:
++        return ('ok', rh.ll_frozen_ok(meta, 'test selector'))
++    except SystemExit as e:
++        return ('refused', str(e))
++fk88 = dict(env_revision='6-R88')
++show("training: a 6-R88 full-knowledge selector with --ll-frozen-from 6-R88 -> accepted", frozen(fk88, '6-R88') == ('ok', True))
++show("the current revision needs nothing", frozen(dict(env_revision=er.ENV_REVISION), None) == ('ok', False))
++show("a 6-R119 selector with --ll-frozen-from 6-R88 -> refused", frozen(dict(env_revision='6-R119'), '6-R88')[0] == 'refused')
++show("an unlisted revision (6-R61) with its own flag -> refused", frozen(dict(env_revision='6-R61'), '6-R61')[0] == 'refused')
++show("a CAMERA-trained 6-R88 selector -> refused", frozen(dict(env_revision='6-R88', perception=True), '6-R88')[0] == 'refused')
++src = inspect.getsource(rh.make_env)
++show("make_env: --ll-frozen-from is checked first, and records the selector's revision",
++     "ll_frozen_ok(meta, _what)" in src and "LL_USED_REVISION = meta.get('env_revision')" in src)
++tr = open(os.path.join(REPO, 'orange_rl/run_hier_experiments.py')).read()
++show("demo and model stamps record low_level_revision",
++     tr.count("low_level_revision=LL_USED_REVISION") == 2)
++rh.POLICIES_FROM, rh.EVAL_ONLY = '6-R88', False
++try:
++    rh.policy_revision_ok('6-R88', 'x'); still = False
++except SystemExit:
++    still = True
++show("--policies-from stays EVALUATION only (the trainer still refuses it)", still)
++
++print("\nALL CHECKS PASSED" if ok_all else "\nSOME CHECKS FAILED")
++sys.exit(0 if ok_all else 1)
+diff --git orange_rl/env_revision.py orange_rl/env_revision.py
+index d81ccf1..ac9f0e6 100644
+--- orange_rl/env_revision.py
++++ orange_rl/env_revision.py
+@@ -37,3 +37,8 @@ FULL_KNOWLEDGE_SAME_AS = ()        # R124 changes the full-knowledge simulation
+ # --policies-from <rev> -- never trained on or resumed. The fix removed a simulator artefact, not part of
+ # the task. Recorded in each evaluation's META (policies_from).
+ POLICIES_VALID_FROM = ("6-R88",)
++# R132 (user 2026-12-01: retrain the full-knowledge sequencer in 6-R124 with the 6-R88 pose selectors, "agree with you go
++# ahead"): revisions whose FULL-KNOWLEDGE pose selectors may be used as FROZEN low levels when TRAINING (and collecting
++# demonstrations) in the current revision, with --ll-frozen-from <rev>. Selectors only (never sequencers); recorded in
++# every stamp (low_level_revision). Basis: every rule, which runs these selectors, is within noise in 6-R124 (R125, R128).
++FROZEN_LL_VALID_FROM = ("6-R88",)
+diff --git orange_rl/run_hier_eval_only.py orange_rl/run_hier_eval_only.py
+index c55e7c7..35b0e43 100644
+--- orange_rl/run_hier_eval_only.py
++++ orange_rl/run_hier_eval_only.py
+@@ -265,7 +265,7 @@ assert _CFTE.ENV_VERSION == EVAL_VERSION, \
+     f'env version {_CFTE.ENV_VERSION} != EVAL_VERSION {EVAL_VERSION}: bump both together'
+ # model prefix generation -> environment version it was trained in (hier_v8* = env-v5, 80 mm;
+ # hier_v9* = env-v6, 65 mm). A model of another version is refused (--cross-version overrides).
+-_MODEL_ENV = {8: 5, 9: 6}
++_MODEL_ENV = {8: 5, 9: 6, 10: 6}    # 10 = env-v6, retrained in 6-R124 (R132)
+ for _p in [MODELS] + ALSO:
+     _mv = __import__('re').match(r'^hier_v(\d+)', _p)
+     # R59: an UNKNOWN generation (e.g. hier_v6r, env-v4 era) is refused too, not only a known other one
+diff --git orange_rl/run_hier_experiments.py orange_rl/run_hier_experiments.py
+index 4e12ae2..7bc931d 100644
+--- orange_rl/run_hier_experiments.py
++++ orange_rl/run_hier_experiments.py
+@@ -238,7 +238,12 @@ def make_policy_kwargs(env):
+ # env-v4 (hier_v7*, demos_nearest_v7.npz) is resumed, re-used or overwritten.
+ # v9 = env-v6 (2026-11-04: 65 mm fruit). NEW names so nothing made at 80 mm (env-v5: hier_v8*,
+ # demos_nearest_v8*.npz) is resumed, re-used or overwritten.
+-_v = ('hier_v9' + ('r' if PRIOR else '') + ('i' if IMITATION else '') + ('f' if FREE_FINETUNE else '')
++# R132 (user 2026-12-01: "hier_v10if / hier_v10ifd"): --model-gen 10 = the sequencers RETRAINED in 6-R124 (env-v6),
++# new names so the 6-R88 hier_v9* models (linked into env6-R124 for re-evaluation) are never resumed or overwritten
++MODEL_GEN = int(sys.argv[sys.argv.index('--model-gen') + 1]) if '--model-gen' in sys.argv else 9
++if MODEL_GEN not in (9, 10):
++    raise SystemExit(f'--model-gen {MODEL_GEN}: only 9 (env-v6) or 10 (env-v6, retrained in 6-R124)')
++_v = (f'hier_v{MODEL_GEN}' + ('r' if PRIOR else '') + ('i' if IMITATION else '') + ('f' if FREE_FINETUNE else '')
+       + ('g' if DISCOUNTED else '')
+       + ('d' if DIRECT else '') + ('p' if PERCEPTION else '') + ('t' if TOUCH else ''))
+ MODEL_PREFIX = _v                         # saved models: <prefix>_seed<N>.zip
+@@ -301,7 +306,7 @@ DEMO_LEAVE_RULE = 'never'          # 6-R88 (R92): no_fresh +0.0 /h (CI +0.0 to +
+ DEMO_LEAVE_RULE_DIRECT = 'never'   # 6-R88 (R98): no_fresh -3.5 /h (CI -7.3 to -0.5), not above 0; 6-R61 (R70) never
+ if DIRECT:
+     RHO_FRUIT_PER_H, TIME_CAP_S, DEMO_LEAVE_RULE = RHO_FRUIT_PER_H_DIRECT, TIME_CAP_S_DIRECT, DEMO_LEAVE_RULE_DIRECT
+-DEMO_FILE = os.path.join(OUT_DIR, 'demos_nearest_v9' + ('g' if DISCOUNTED else '') + ('d' if DIRECT else '')
++DEMO_FILE = os.path.join(OUT_DIR, f'demos_nearest_v{MODEL_GEN}' + ('g' if DISCOUNTED else '') + ('d' if DIRECT else '')
+                          + ('p' if PERCEPTION else '') + ('t' if TOUCH else '')
+                          + ('_leave-nofresh' if (not DISCOUNTED and DEMO_LEAVE_RULE == 'no_fresh') else '')
+                          + '.npz')
+@@ -364,6 +369,27 @@ LL_REVISION = sys.argv[sys.argv.index('--ll-revision') + 1] if '--ll-revision' i
+ # set by run_hier_eval_only.py; the trainer refuses it.
+ POLICIES_FROM = sys.argv[sys.argv.index('--policies-from') + 1] if '--policies-from' in sys.argv else None
+ EVAL_ONLY = False
++# --ll-frozen-from REV (R132): a FULL-KNOWLEDGE pose selector of revision REV (env_revision.FROZEN_LL_VALID_FROM) used as
++# the frozen low level when training / collecting demos here; recorded as low_level_revision in the stamps
++LL_FROZEN_FROM = sys.argv[sys.argv.index('--ll-frozen-from') + 1] if '--ll-frozen-from' in sys.argv else None
++LL_USED_REVISION = None        # the selector's revision actually used (set in make_env; written into the stamps)
++
++
++def ll_frozen_ok(meta, what):
++    """True if --ll-frozen-from allows this selector (another revision) as a frozen low level; SystemExit if misused."""
++    from orange_rl import env_revision as _er
++    rev = (meta or {}).get('env_revision')
++    if LL_FROZEN_FROM is None or rev == _er.ENV_REVISION:
++        return False
++    if rev != LL_FROZEN_FROM:
++        raise SystemExit(f'[--ll-frozen-from] {what} was made in {rev}, not {LL_FROZEN_FROM}')
++    if LL_FROZEN_FROM not in getattr(_er, 'FROZEN_LL_VALID_FROM', ()):
++        raise SystemExit(f'[--ll-frozen-from] {LL_FROZEN_FROM} is not in env_revision.FROZEN_LL_VALID_FROM')
++    if meta.get('perception') or meta.get('hidden_input') or meta.get('travel_input'):
++        raise SystemExit('[--ll-frozen-from] only a pose selector trained under FULL knowledge')
++    print(f'[--ll-frozen-from] {what} from {rev} used as the FROZEN low level in {_er.ENV_REVISION} '
++          f'(env_revision.FROZEN_LL_VALID_FROM)', flush=True)
++    return True
+ 
+ 
+ def policy_revision_ok(rev, what):
+@@ -411,7 +437,11 @@ def make_env(seed, ll_model, perception=None):
+     meta = low_level_meta()                  # R54: run the pose selector as it was trained
+     from orange_rl import provenance         # R59: trained in THIS env definition -- checked
+     _what = f'pose selector {os.path.basename(LOW_LEVEL_CKPT)}'
+-    if POLICIES_FROM is not None and meta.get('env_revision') == POLICIES_FROM:
++    global LL_USED_REVISION
++    LL_USED_REVISION = meta.get('env_revision')
++    if LL_FROZEN_FROM is not None and meta.get('env_revision') == LL_FROZEN_FROM:
++        ll_frozen_ok(meta, _what)
++    elif POLICIES_FROM is not None and meta.get('env_revision') == POLICIES_FROM:
+         if meta.get('perception') or meta.get('hidden_input'):
+             raise SystemExit('[--policies-from] only pose selectors trained under FULL knowledge')
+         policy_revision_ok(meta.get('env_revision'), _what)
+@@ -956,7 +986,8 @@ def main():
+         if os.path.exists(DEMO_FILE):        # R59: only append to demonstrations of THIS env definition
+             provenance.require(DEMO_FILE[:-4], f'demonstrations {os.path.basename(DEMO_FILE)}')
+         else:
+-            provenance.stamp(DEMO_FILE[:-4], low_level=os.path.basename(LOW_LEVEL_CKPT))
++            provenance.stamp(DEMO_FILE[:-4], low_level=os.path.basename(LOW_LEVEL_CKPT),
++                             low_level_revision=LL_USED_REVISION)
+         env = make_env(DEMO_SEED_BASE, ll_model)
+         chooser = _nearest_leave_no_fresh if (not DISCOUNTED and DEMO_LEAVE_RULE == 'no_fresh') \
+             else _nearest_first
+@@ -1013,7 +1044,8 @@ def main():
+             provenance.require(final_stem, f'checkpoint {os.path.basename(ckpt_file)}')
+         else:                                # fresh: record this seed's env definition (models + snapshots)
+             provenance.stamp(final_stem, prefix=MODEL_PREFIX, seed=seed, objective=OBJECTIVE,
+-                             low_level=os.path.basename(LOW_LEVEL_CKPT), obs_dim=int(env.observation_space.shape[0]),
++                             low_level=os.path.basename(LOW_LEVEL_CKPT), low_level_revision=LL_USED_REVISION,
++                             obs_dim=int(env.observation_space.shape[0]),
+                              n_actions=int(env.action_space.n))
+         if os.path.exists(ckpt_file):
+             # imitation runs fine-tune with DQfD's margin loss on the demos (SequencerDQfD);

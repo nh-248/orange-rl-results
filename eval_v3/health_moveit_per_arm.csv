@@ -1,0 +1,14 @@
+arm,executions,start_rejections,start_in_collision,rejection_rate
+nearest,403,28,0,0.0695
+quickest,422,44,0,0.1043
+easiest,399,25,0,0.0627
+lam0.5,376,2,0,0.0053
+lam1.0,390,14,0,0.0359
+keystone,385,4,0,0.0104
+random,381,8,0,0.0210
+model:hier_v6r_seed0.zip:1792057580,388,8,0,0.0206
+model:hier_v6r_final_seed0.zip:1792071492,373,15,107,0.0402
+model:hier_v6r_snap_seed0_step1500.zip:1792012571,408,31,0,0.0760
+model:hier_v6r_snap_seed0_step2500.zip:1792064668,400,22,7,0.0550
+model:hier_v5_seed0.zip:1791922506,381,9,0,0.0236
+model:hier_v5_final_seed0.zip:1791938596,379,1,0,0.0026

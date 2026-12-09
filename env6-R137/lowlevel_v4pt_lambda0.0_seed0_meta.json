@@ -1,0 +1,18 @@
+{
+ "model": "lowlevel_v4pt_lambda0.0_seed0",
+ "objective": "average_reward",
+ "free_skip": true,
+ "topology": "basket",
+ "perception": true,
+ "contact_rule": "severity",
+ "hidden_input": true,
+ "travel_input": true,
+ "obs_dim": 52,
+ "trained_with": "nearest-first under the camera (L1p)",
+ "rho_fruit_per_h": 143.38429530501384,
+ "rho0_fruit_per_h": 160.0,
+ "nominal_tau": 30.0,
+ "rho_window": 30,
+ "env_version": 6,
+ "env_revision": "6-R137"
+}

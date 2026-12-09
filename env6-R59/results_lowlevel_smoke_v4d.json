@@ -1,0 +1,304 @@
+[
+  {
+    "mean_episode_reachable_clearance": 0.8273809523809524,
+    "std_episode_reachable_clearance": 0.15453279744937107,
+    "reachable_clearance": 0.8,
+    "mean_episode_clearance": 0.37638888888888894,
+    "std_episode_clearance": 0.04568578945388481,
+    "fully_cleared_reachable_frac": 0.3333333333333333,
+    "ep_time_s_mean": 86.8248074092135,
+    "cleared_per_episode": [
+      5,
+      5,
+      6
+    ],
+    "ep_times_per_episode": [
+      75.79359709081055,
+      70.02291564811217,
+      114.65790948871776
+    ],
+    "fallback_trees": 0,
+    "trees_only_reachable_clearance": 0.8273809523809524,
+    "trees_only_ep_time_s_mean": 86.8248074092135,
+    "trees_only_picks_per_min": 3.6855826064987376,
+    "picks_per_min": 3.6855826064987376,
+    "time_discounted_picks_mean": 4.347421466864209,
+    "pose_success_rate": 0.8888888888888888,
+    "ep_len_mean": 24.0,
+    "ep_len_std": 4.08248290463863,
+    "skips_per_episode": 18.0,
+    "plan_fails_per_episode": 0.6666666666666666,
+    "collisions_per_episode": 0.0,
+    "oranges_cleared_mean": 5.333333333333333,
+    "oranges_spawned_mean": 14.333333333333334,
+    "oranges_reachable_mean": 6.666666666666667,
+    "masking_overhead_s_mean": 1.8560243447621663,
+    "per_episode_cleared": [
+      5,
+      5,
+      6
+    ],
+    "per_episode_spawned": [
+      12,
+      16,
+      15
+    ],
+    "per_episode_reachable": [
+      5,
+      8,
+      7
+    ],
+    "per_episode_cleared_reachable": [
+      5,
+      5,
+      6
+    ],
+    "per_episode_time_s": [
+      75.8,
+      70.0,
+      114.7
+    ],
+    "per_episode_fallback": [
+      false,
+      false,
+      false
+    ],
+    "planned_attempts": 16,
+    "planned_success_rate": 1.0,
+    "ik_failed_attempts": 2,
+    "goal_dist_median": 6.11,
+    "goal_dist_median_success": 6.11,
+    "goal_dist_median_fail": 0.0,
+    "goal_dist_first_median": 9.772,
+    "goal_far_share": 0.0,
+    "goal_far_share_first": 0.5,
+    "ik_calls_median": 12.0,
+    "planned_detail": [
+      {
+        "dist": 6.179,
+        "maxj": 2.503,
+        "ok": true,
+        "plan_s": 2.06,
+        "traj_s": 1.95,
+        "first": 6.179,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 1.08,
+        "maxj": 0.31,
+        "ok": true,
+        "plan_s": 0.82,
+        "traj_s": 0.68,
+        "first": 1.08,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 5.755,
+        "maxj": 1.88,
+        "ok": true,
+        "plan_s": 3.39,
+        "traj_s": 3.12,
+        "first": 16.676,
+        "calls": 4,
+        "code": 1
+      },
+      {
+        "dist": 6.624,
+        "maxj": 1.838,
+        "ok": true,
+        "plan_s": 2.24,
+        "traj_s": 2.08,
+        "first": 6.624,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 6.938,
+        "maxj": 2.0,
+        "ok": true,
+        "plan_s": 2.74,
+        "traj_s": 2.57,
+        "first": 12.726,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 6.041,
+        "maxj": 2.186,
+        "ok": true,
+        "plan_s": 1.95,
+        "traj_s": 1.78,
+        "first": 6.041,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 5.729,
+        "maxj": 2.13,
+        "ok": true,
+        "plan_s": 1.97,
+        "traj_s": 1.75,
+        "first": 20.985,
+        "calls": 4,
+        "code": 1
+      },
+      {
+        "dist": 5.216,
+        "maxj": 2.106,
+        "ok": true,
+        "plan_s": 1.98,
+        "traj_s": 1.77,
+        "first": 5.216,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 1.322,
+        "maxj": 0.324,
+        "ok": true,
+        "plan_s": 0.84,
+        "traj_s": 0.68,
+        "first": 1.322,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 6.952,
+        "maxj": 1.861,
+        "ok": true,
+        "plan_s": 3.18,
+        "traj_s": 2.96,
+        "first": 12.465,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 6.666,
+        "maxj": 2.607,
+        "ok": true,
+        "plan_s": 2.2,
+        "traj_s": 2.0,
+        "first": 15.98,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 4.292,
+        "maxj": 1.371,
+        "ok": true,
+        "plan_s": 1.52,
+        "traj_s": 1.38,
+        "first": 4.292,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 7.071,
+        "maxj": 2.518,
+        "ok": true,
+        "plan_s": 2.16,
+        "traj_s": 1.95,
+        "first": 15.414,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 7.079,
+        "maxj": 2.509,
+        "ok": true,
+        "plan_s": 3.06,
+        "traj_s": 2.85,
+        "first": 7.079,
+        "calls": 12,
+        "code": 1
+      },
+      {
+        "dist": 5.979,
+        "maxj": 2.008,
+        "ok": true,
+        "plan_s": 3.65,
+        "traj_s": 3.42,
+        "first": 17.486,
+        "calls": 1,
+        "code": 1
+      },
+      {
+        "dist": 6.482,
+        "maxj": 2.049,
+        "ok": true,
+        "plan_s": 6.08,
+        "traj_s": 5.81,
+        "first": 26.755,
+        "calls": 12,
+        "code": 1
+      }
+    ],
+    "pose_chosen": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      1,
+      0,
+      8,
+      54
+    ],
+    "pose_picked": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      1,
+      0,
+      8,
+      0
+    ],
+    "fruit_per_hour": 164.34865527101886,
+    "rho_fruit_per_h": 154.87265791600282,
+    "best_fruit_per_hour": 125.22370480155088,
+    "env_revision": "6-R59",
+    "occlusion_lambda": 0.0,
+    "seed": 0,
+    "model": "lowlevel_smoke_v4d",
+    "evaluated": "final",
+    "gamma_fallback": 0.95,
+    "smdp_gamma": 0.95,
+    "smdp_t0": 10.0,
+    "total_timesteps": 300,
+    "train_seconds": 1200.7311680316925,
+    "spawn_stats_session": {
+      "episodes": 24,
+      "trees": 24,
+      "census_deadlock_fruit": 4,
+      "scene_objects_purged": 269,
+      "escape_ok": 65,
+      "retreat_ok": 92,
+      "release_in_place": 106,
+      "retreat_failed": 7,
+      "exec_start_rejected": 17,
+      "exec_start_retry_gave_up": 4,
+      "escape_failed": 23,
+      "end_stow_failed": 3,
+      "reject_fruit_deadlock": 4,
+      "retreat_skipped": 7,
+      "plan_fail_code_99999": 4,
+      "plan_fail_slow": 2,
+      "plan_fail_code_-2": 10,
+      "plan_fail_instant": 12,
+      "exec_start_retry_other": 5,
+      "reject_no_reach": 5
+    }
+  }
+]

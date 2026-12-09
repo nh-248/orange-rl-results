@@ -1,0 +1,58 @@
+{
+ "validation trees 9000-9029": {
+  "fruit": 163,
+  "releases": 674,
+  "blocked_random": 0.233049748725104,
+  "blocked_wood_only": 0.2328768814748046,
+  "blocked_all_fruit": 0.2330991393680467,
+  "wood": 4.939064294269451e-05,
+  "fruit_random": 0.00035808216133453516,
+  "miss_net": 0.2328274908318619,
+  "drop_h_median": 0.36738454827110145,
+  "drop_h_p10": 0.19173044718984186,
+  "drop_h_p90": 0.5408826583552347,
+  "fall_decision": "DROP STEP NEEDED",
+  "stem_basket": {
+   "any": 0.008277951141808876,
+   "own": 0.0,
+   "neighbour": 0.008277951141808876
+  },
+  "stem_direct": {
+   "any": 0.009396569819847628,
+   "own": 0.0,
+   "neighbour": 0.009396569819847628
+  },
+  "stem_decision": "keep stems as a number"
+ },
+ "trees 0-149": {
+  "fruit": 759,
+  "releases": 3157,
+  "blocked_random": 0.2652330623306233,
+  "blocked_wood_only": 0.2648780487804878,
+  "blocked_all_fruit": 0.266130081300813,
+  "wood": 0.0006205962059620595,
+  "fruit_random": 0.001585365853658537,
+  "miss_net": 0.26425745257452576,
+  "drop_h_median": 0.36102181827683894,
+  "drop_h_p10": 0.21486825076937338,
+  "drop_h_p90": 0.5315827378737947,
+  "fall_decision": "DROP STEP NEEDED",
+  "stem_basket": {
+   "any": 0.00834316079623762,
+   "own": 0.0,
+   "neighbour": 0.00834316079623762
+  },
+  "stem_direct": {
+   "any": 0.005924119241192413,
+   "own": 0.0,
+   "neighbour": 0.005924119241192413
+  },
+  "stem_decision": "keep stems as a number"
+ },
+ "basket_drop": {
+  "tool0_z": 0.44999998807907104,
+  "fruit_bottom_z": 0.285999988079071,
+  "to_floor": 0.285999988079071,
+  "to_rim": 0.085999988079071
+ }
+}

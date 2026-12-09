@@ -1,0 +1,16 @@
+A = eval_v6_perception_touch_direct_llv4d_ft  {'low_level': 'lowlevel_v4d_ft_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88', 'topology': 'direct', 'contact_rule': 'severity', 'camera_mount': {'position': [-0.985, 0.174, 0.15], 'tilt_deg': 30.0, 'pan_deg': -65.0, 'hfov_deg': 69.4, 'vfov_deg': 42.5, 'source': '/home/eue/agri_ws/src/orange_rl/config/rig.yaml'}}
+B = eval_v6_perception_touch  {'low_level': 'lowlevel_v4_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88', 'contact_rule': 'severity', 'camera_mount': {'position': [-0.985, 0.174, 0.15], 'tilt_deg': 30.0, 'pan_deg': -65.0, 'hfov_deg': 69.4, 'vfov_deg': 42.5, 'source': '/home/eue/agri_ws/src/orange_rl/config/rig.yaml'}}
+rule        A       B     A - B (95% CI)          P(>0)  picks A/B  time/tree A/B   s/pick A/B
+nearest    151.3   140.8   +10.5 (  -3.0 to  +22.3)  0.941  107/108   54.9/ 62.0  15.38/17.23
+quickest   160.2   129.6   +30.6 ( +12.3 to  +48.5)  0.999  111/85   53.1/ 48.7  14.36/17.18
+easiest    151.7   132.8   +18.9 (  -1.0 to  +40.2)  0.969  108/93   55.4/ 54.0  15.39/17.42
+lam0.5     154.9   141.3   +13.6 (  +0.4 to  +26.4)  0.979  109/103   54.5/ 57.5  14.99/16.74
+lam1.0     153.1   133.5   +19.6 (  +8.0 to  +32.1)  1.000  110/92   56.2/ 52.7  15.34/17.18
+keystone   154.0   134.4   +19.6 (  +7.1 to  +32.4)  0.999  108/95   54.2/ 54.8  15.05/17.31
+random     142.8   139.5    +3.3 (  -7.6 to  +15.7)  0.728  109/105   61.6/ 60.3  16.95/17.24
+best A quickest 160.2; best B lam0.5 141.3; best - best +18.9 (+3.5 to +33.9)
+quickest - nearest in A: +8.9 (-3.6 to +22.2)
+quickest - nearest in B: -11.2 (-23.3 to -0.9)
+ranking A: ['quickest', 'lam0.5', 'keystone', 'lam1.0', 'easiest', 'nearest', 'random']
+ranking B: ['lam0.5', 'nearest', 'random', 'keystone', 'lam1.0', 'easiest', 'quickest']
+health A (B): escape_failed=5(0)  escape_ok=155(0)  exec_start_rejected=0(13)  exec_start_retry_gave_up=0(3)  release_high_drop=196(0)  release_in_place=748(0)  release_on_net=586(0)  release_on_apron=160(0)  release_carry_down=556(0)  release_carry_down_failed=48(0)  census_deadlock_fruit=98(98)  deposit_failed=0(1)  retreat_failed=19(17)

@@ -1,0 +1,28 @@
+2026-10-26 11:32:14 nearest tree 9003: 56% of options failed
+2026-10-26 11:33:25 nearest tree 9004: 55% of options failed
+2026-10-26 12:12:29 nearest tree 9029: 2 start-state rejection(s) not resolved by retrying; 50% of options failed
+2026-10-26 12:18:02 quickest tree 9003: 56% of options failed
+2026-10-26 12:19:19 quickest tree 9004: 6 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 4, 'retreat_ok': 3, 'deposit_ok': 3, 'retreat_failed': 1, 'plan_fail_slow': 6, 'exec_start_rejected': 21, 'exec_start_retry_gave_up': 7, 'plan_fail_code_-4': 6, 'recovery_failed': 1, 'deposit_failed': 1, 'tree_fallback': 0}; 7 start-state rejection(s) not resolved by retrying; 64% of options failed
+2026-10-26 12:28:40 quickest tree 9010: 50% of options failed
+2026-10-26 12:59:25 quickest tree 9029: 13 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 14, 'reject_no_reach': 1, 'retreat_ok': 2, 'deposit_ok': 2, 'plan_fail_code_99999': 1, 'plan_fail_slow': 7, 'plan_fail_instant': 6, 'plan_fail_code_-2': 5, 'exec_start_rejected': 33, 'exec_start_retry_gave_up': 7, 'plan_fail_code_-4': 7, 'exec_start_retry_ok': 8, 'recovery_retrace': 1, 'exec_start_retry_other': 2, 'tree_fallback': 0}; 7 start-state rejection(s) not resolved by retrying; 64% of options failed
+2026-10-26 12:59:25 quickest: MoveIt log shows 62 start rejections (12.5% of 495) and 11 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-26 13:04:45 easiest tree 9003: 50% of options failed
+2026-10-26 13:05:58 easiest tree 9004: 55% of options failed
+2026-10-26 13:10:51 easiest tree 9008: 7 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 5, 'retreat_ok': 2, 'deposit_ok': 1, 'plan_fail_slow': 2, 'plan_fail_instant': 5, 'plan_fail_code_-2': 7, 'recovery_failed': 1, 'deposit_failed': 1, 'tree_fallback': 0}; 50% of options failed
+2026-10-26 13:41:08 easiest tree 9029: 50% of options failed
+2026-10-26 13:41:08 easiest: MoveIt log shows 0 start rejections (0.0% of 372) and 9 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-26 13:47:01 lam0.5 tree 9003: 56% of options failed
+2026-10-26 13:48:10 lam0.5 tree 9004: 55% of options failed
+2026-10-26 14:23:54 lam0.5 tree 9029: 1 start-state rejection(s) not resolved by retrying; 57% of options failed
+2026-10-26 14:23:54 lam0.5: MoveIt log shows 9 start rejections (2.2% of 410) and 4 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-26 14:29:59 lam1.0 tree 9003: 60% of options failed
+2026-10-26 14:31:13 lam1.0 tree 9004: 55% of options failed
+2026-10-26 15:07:57 lam1.0 tree 9029: 1 start-state rejection(s) not resolved by retrying; 60% of options failed
+2026-10-26 15:07:57 lam1.0: MoveIt log shows 6 start rejections (1.5% of 405) and 2 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-10-26 15:14:01 keystone tree 9003: 56% of options failed
+2026-10-26 15:15:11 keystone tree 9004: 55% of options failed
+2026-10-26 15:52:40 keystone tree 9029: 50% of options failed
+2026-10-26 15:58:09 random tree 9003: 50% of options failed
+2026-10-26 16:24:27 nearest tree 9003: 56% of options failed
+2026-10-26 16:25:40 nearest tree 9004: 50% of options failed
+2026-10-26 16:41:18 nearest tree 9015: 2 start-state rejection(s) not resolved by retrying

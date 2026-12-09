@@ -1,0 +1,38 @@
+== S1 complete [direct] [full knowledge]: without the carry-down (A) vs with it, V2 re-run (B); fine-tuned selector
+rule          no CD    V2 ft   A - B (95% CI)        P(>0)  stuck A/B   A - B without stuck trees
+nearest      198.3    202.2     -3.8 ( -14.7 to   +6.4)  0.238  1/0  [9008]/[]     -0.3 (-8.7 to +8.8), n 29
+quickest     194.3    199.3     -5.0 ( -20.0 to   +8.2)  0.264  2/0  [9008, 9017]/[]     +3.1 (-6.5 to +12.1), n 28
+easiest      199.2    193.8     +5.4 (  -1.3 to  +12.6)  0.939  1/0  [9025]/[]     +5.9 (-1.1 to +13.5), n 29
+lam0.5       202.1    200.9     +1.3 (  -6.1 to   +8.7)  0.630  0/0  []/[]     +1.3 (-6.0 to +8.5), n 30
+lam1.0       205.6    202.2     +3.4 (  -6.1 to  +12.7)  0.761  0/0  []/[]     +3.4 (-5.9 to +12.8), n 30
+keystone     202.7    199.3     +3.4 (  -3.2 to   +9.9)  0.844  0/0  []/[]     +3.4 (-3.3 to +9.9), n 30
+random       189.0    186.4     +2.6 ( -13.7 to  +18.1)  0.632  1/1  [9017]/[9012]     +4.6 (-4.9 to +14.6), n 28
+tsp          197.9    203.2     -5.3 ( -16.3 to   +4.1)  0.158  1/1  [9026]/[9008]     -2.5 (-10.0 to +4.8), n 28
+best A lam1.0 205.6; best B tsp 203.2; best - best +2.3 (-8.1 to +12.5)
+ranking A: ['lam1.0', 'keystone', 'lam0.5', 'easiest', 'nearest', 'tsp', 'quickest', 'random']
+ranking B: ['tsp', 'lam1.0', 'nearest', 'lam0.5', 'keystone', 'quickest', 'easiest', 'random']
+stuck-arm tree runs A 6/240, B 2/240; one-sided Fisher p (A more) 0.142
+quickest - nearest in A: -4.0 (-18.1 to +8.4)
+quickest - nearest in B: -2.9 (-10.5 to +4.5)
+
+== V1h [basket] [full knowledge]: shortest-joint-move pose rule (A) vs learned selector, V1 (B)
+rule            V1h       V1   A - B (95% CI)        P(>0)  stuck A/B   A - B without stuck trees
+nearest      169.0    166.6     +2.4 ( -13.0 to  +14.1)  0.662  2/0  [9017, 9025]/[]     +9.8 (+2.9 to +17.1), n 28
+quickest     168.8    166.8     +2.0 (  -3.7 to   +7.5)  0.765  0/0  []/[]     +2.0 (-4.0 to +7.4), n 30
+easiest      171.3    159.6    +11.8 (  +2.9 to  +21.1)  0.995  0/2  []/[9017, 9025]     +6.2 (-0.4 to +12.6), n 28
+lam0.5       173.2    165.8     +7.4 (  +3.3 to  +11.3)  1.000  0/0  []/[]     +7.4 (+3.3 to +11.3), n 30
+lam1.0       172.9    170.0     +2.9 (  -1.1 to   +7.1)  0.920  0/0  []/[]     +2.9 (-1.2 to +7.2), n 30
+keystone     170.9    162.8     +8.1 (  -5.7 to  +18.0)  0.895  1/0  [9025]/[]    +14.0 (+8.2 to +19.3), n 29
+random       156.7    166.2     -9.5 ( -28.1 to   +6.1)  0.150  3/0  [9007, 9017, 9025]/[]     +4.7 (-2.8 to +12.1), n 27
+best A lam0.5 173.2; best B lam1.0 170.0; best - best +3.2 (-0.9 to +7.3)
+ranking A: ['lam0.5', 'lam1.0', 'easiest', 'keystone', 'nearest', 'quickest', 'random']
+ranking B: ['lam1.0', 'quickest', 'nearest', 'random', 'lam0.5', 'keystone', 'easiest']
+stuck-arm tree runs A 6/210, B 2/210; one-sided Fisher p (A more) 0.142
+quickest - nearest in A: -0.2 (-10.5 to +13.2)
+quickest - nearest in B: +0.3 (-5.5 to +6.1)
+
+cycle lead, best direct no carry-down (lam1.0 205.6) - best basket V1 (lam1.0 170.0): +35.6 (+23.6 to +47.3)
+cycle lead, best direct V2 re-run (tsp 203.2) - best basket V1 (lam1.0 170.0): +33.2 (+24.0 to +41.6)
+cycle lead, best direct V2 re-run (tsp 203.2) - best basket V1h (lam0.5 173.2): +30.0 (+19.3 to +40.0)
+start rejections V1h: {'nearest': 134, 'quickest': 7, 'easiest': 6, 'lam0.5': 6, 'lam1.0': 0, 'keystone': 126, 'random': 248}
+start rejections V1: {'nearest': 0, 'quickest': 0, 'easiest': 120, 'lam0.5': 7, 'lam1.0': 6, 'keystone': 0, 'random': 3}

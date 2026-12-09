@@ -1,0 +1,10 @@
+2026-11-04 19:38:55 quickest tree 9001: 50% of options failed
+2026-11-04 20:17:29 quickest: MoveIt log shows 2 start rejections (0.5% of 394) and 1 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-04 20:57:12 easiest tree 9028: 50% of options failed
+2026-11-04 20:59:44 easiest tree 9029: 38 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 37, 'reject_no_reach': 1, 'deposit_ok': 1, 'retreat_skipped': 2, 'reject_deposit_blocked': 1, 'plan_fail_instant': 10, 'plan_fail_code_-2': 18, 'plan_fail_slow': 28, 'exec_start_rejected': 77, 'recovery_failed': 1, 'deposit_failed': 1, 'exec_start_retry_gave_up': 21, 'plan_fail_code_-4': 20, 'exec_start_retry_other': 12, 'tree_fallback': 0}; 21 start-state rejection(s) not resolved by retrying; 78% of options failed
+2026-11-04 20:59:44 easiest: MoveIt log shows 83 start rejections (17.8% of 465) and 21 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-04 21:41:25 lam0.5: MoveIt log shows 0 start rejections (0.0% of 392) and 1 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-04 23:02:35 lam1.0 tree 9029: 3 failed plans {'episodes': 1, 'trees': 1, 'scene_objects_purged': 37, 'reject_no_reach': 1, 'deposit_ok': 1, 'retreat_ok': 2, 'reject_deposit_blocked': 1, 'plan_fail_instant': 3, 'plan_fail_code_-2': 1, 'recovery_failed': 1, 'deposit_failed': 1, 'plan_fail_code_-10': 2, 'tree_fallback': 0}; 60% of options failed
+2026-11-04 23:02:35 lam1.0: MoveIt log shows 0 start rejections (0.0% of 380) and 5 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-04 23:44:25 keystone: MoveIt log shows 0 start rejections (0.0% of 397) and 1 start states in collision -- check ~/.ros/log/move_group_*.log
+2026-11-05 00:25:56 random: MoveIt log shows 1 start rejections (0.3% of 391) and 4 start states in collision -- check ~/.ros/log/move_group_*.log

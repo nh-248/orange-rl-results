@@ -1,0 +1,46 @@
+2026-11-17 17:44:09 chain started (pid 814298); waiting for chain_n4_r88 (pid 812687)
+2026-11-18 01:31:10 chain_n4_r88 ended
+checking file orange_rl/run_fulltree_diagnostic.py
+patching file orange_rl/run_fulltree_diagnostic.py
+2026-11-18 01:33:10 fine-tune patch applied
+PASS  fine-tune config: prefix lowlevel_v4d_ft, 1000 steps, own results file (lowlevel_v4d_ft 1000 250 results_lowlevel_v4d_ft.csv {'finetuned_from': 'lowlevel_v4d_lambda0.0_seed0_selected.zip', 'rho_fixed_fruit_per_h': 207.3, 'finetune_steps': 1000})
+PASS  without the flags: unchanged (lowlevel_v4d, 5000 steps, save every 500, no fine-tune meta)
+PASS  --finetune-from without --rho-fixed is refused
+PASS  --rho-fixed without --finetune-from is refused
+PASS  not with --smoke
+PASS  fine-tune: rho stays at 207.3 over 15 training trees (the stub's own rate would be 240/h), reward 10*(1-rho*dt) = 7.120833 (RHO 207.3 True 7.120833 15)
+PASS  meta: rho 207.3, source and fixed rho recorded ({'rho_fruit_per_h': 207.3, 'finetuned_from': 'lowlevel_v4d_lambda0.0_seed0_selected.zip', 'rho_fixed_fruit_per_h': 207.3, 'finetune_steps': 1000})
+PASS  normal training: rho is still learned from the trees (160 -> the stub's 3 picks per 15 s + 30 s = 240/h) (RHO 240.0 False 6.666667 15)
+PASS  the selected v4d selector loads; weights untouched; exploration 0.05 from the first step (a fresh schedule would start at 1.0) (LOAD 0.05 0.05 0.05 True 200 SMDPMaskedReplayBuffer)
+PASS  trainer: provenance check on the source selector's meta before loading it
+
+ALL PASS
+PASS  revision 6-R88 unchanged (6-R88): the switch is off by default, no bump
+PASS  CARRY_DOWN defaults to True (the R85 rule)
+PASS  default: over the net, drop 0.45 m -> descent 0.16 m, charged (as check_release_direct)
+PASS  CARRY_DOWN False: drop 0.45 m released in place, nothing planned or charged
+PASS  ... counted release_high_drop and release_on_net, no carry-down counters
+PASS  CARRY_DOWN False, drop 0.25 m: same as default (no high drop)
+PASS  CARRY_DOWN False, nothing below: still carried to the basket
+PASS  _after_pick, CARRY_DOWN False: retreat time only (1.0 s), plan 0.1 s
+PASS  eval script: --no-carry-down refused without --direct
+PASS  eval script: own folder tag _nocarrydown and META carry_down False (default records stay valid)
+PASS  eval script: sets env.unwrapped.CARRY_DOWN = False and flags the run NOT FOR TRAINING
+PASS  nothing else turns the carry-down off (none)
+
+ALL PASS
+2026-11-18 01:33:46 offline checks ALL PASS
+2026-11-18 01:33:46 fine-tune patch committed: f66bc0b run_fulltree_diagnostic.py --finetune-from / --rho-fixed: the rho check's fine-tune (R95)
+Starting >>> orange_rl
+Finished <<< orange_rl [0.88s]
+
+Summary: 1 package finished [1.51s]
+2026-11-18 01:33:48 rebuilt; src == install
+2026-11-18 01:35:48 START train_ll4d_ft_s0: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_ll4d_ft_s0 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fulltree_diagnostic.py --direct --seeds 0 --finetune-from /home/eue/agri_ws/experiment_results/env6-R88/lowlevel_v4d_lambda0.0_seed0_selected.zip --rho-fixed 207.3
+2026-11-18 04:20:20 END train_ll4d_ft_s0: supervise exit code 0
+2026-11-18 04:20:20 fine-tuned selector written: lowlevel_v4d_ft_lambda0.0_seed0_final 207.3 178.2476254565635
+2026-11-18 04:22:21 START rules_v6d_llft: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh rules_v6d_llft python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --low-level /home/eue/agri_ws/experiment_results/env6-R88/lowlevel_v4d_ft_lambda0.0_seed0_selected
+2026-11-18 09:55:53 END rules_v6d_llft: supervise exit code 0
+2026-11-18 09:57:54 START rules_v6d_nocarrydown_llft: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh rules_v6d_nocarrydown_llft python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --no-carry-down --arms nearest,quickest --low-level /home/eue/agri_ws/experiment_results/env6-R88/lowlevel_v4d_ft_lambda0.0_seed0_selected
+2026-11-18 11:19:55 END rules_v6d_nocarrydown_llft: supervise exit code 0
+2026-11-18 11:19:55 chain done (fine-tune + V2 + S1 re-runs; V3 waits for the user)

@@ -1,0 +1,61 @@
+{
+ "git": "77385fe",
+ "args": {
+  "trees": 15,
+  "seed_base": 9000,
+  "per_fruit": 2,
+  "max_problems_per_tree": 12,
+  "planners": "RRTConnectkConfigDefault,ESTkConfigDefault",
+  "time_limits": "4.0",
+  "attempts": 3,
+  "repeats": 2,
+  "vel": 0.5,
+  "recheck_step": 0.05,
+  "fk_step": 0.1,
+  "min_clearance": 0.01,
+  "out_dir": "/home/eue/agri_ws/experiment_results",
+  "quick": false,
+  "gate_clearance": false,
+  "from_csv": null,
+  "mode": "direct"
+ },
+ "real_traj_scale": 5.0,
+ "summary": [
+  {
+   "planner": "RRTConnectkConfigDefault",
+   "time_limit": 4.0,
+   "calls": 284,
+   "success": 0.6936619718309859,
+   "success_solvable": 0.9949494949494949,
+   "fail_timeout": 0.3028169014084507,
+   "fail_invalid": 0.0035211267605633804,
+   "plan_s_all": 1.2840537549790145,
+   "plan_s_success": 0.07606882955837563,
+   "traj_real_s": 19.013511032614215,
+   "path_len": 4.2880250666930575,
+   "collision_rate": 0.0,
+   "clear_med": 0.021545148996650977,
+   "clear_p10": -0.05277846656734317,
+   "expected_s": 20.864634212380917,
+   "eligible": true
+  },
+  {
+   "planner": "ESTkConfigDefault",
+   "time_limit": 4.0,
+   "calls": 284,
+   "success": 0.6971830985915493,
+   "success_solvable": 1.0,
+   "fail_timeout": 0.3028169014084507,
+   "fail_invalid": 0.0,
+   "plan_s_all": 1.4294628467680843,
+   "plan_s_success": 0.2829048405252525,
+   "traj_real_s": 20.240914179141416,
+   "path_len": 4.346837953853138,
+   "collision_rate": 0.005050505050505051,
+   "clear_med": 0.019503322434301057,
+   "clear_p10": -0.05006370867578729,
+   "expected_s": 22.291254828041094,
+   "eligible": false
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "git": "b40b2cd",
+ "args": {
+  "trees": 15,
+  "seed_base": 9000,
+  "per_fruit": 2,
+  "max_problems_per_tree": 12,
+  "planners": "RRTConnectkConfigDefault",
+  "time_limits": "4.0",
+  "attempts": 3,
+  "repeats": 2,
+  "vel": 0.5,
+  "recheck_step": 0.05,
+  "fk_step": 0.1,
+  "min_clearance": 0.01,
+  "out_dir": "/home/eue/agri_ws/experiment_results",
+  "quick": false,
+  "gate_clearance": false,
+  "from_csv": null,
+  "approach_frame": "outbot",
+  "mode": "direct"
+ },
+ "real_traj_scale": 5.0,
+ "summary": [
+  {
+   "planner": "RRTConnectkConfigDefault",
+   "time_limit": 4.0,
+   "calls": 308,
+   "success": 0.564935064935065,
+   "success_solvable": 1.0,
+   "fail_timeout": 0.43506493506493504,
+   "fail_invalid": 0.0,
+   "plan_s_all": 1.8126811226843327,
+   "plan_s_success": 0.07866549018965517,
+   "traj_real_s": 26.611312045689655,
+   "path_len": 10.426760949038151,
+   "collision_rate": 0.0,
+   "clear_med": 0.034881959307726404,
+   "clear_p10": -0.03688494817151308,
+   "expected_s": 29.819965986992955,
+   "eligible": true
+  }
+ ]
+}

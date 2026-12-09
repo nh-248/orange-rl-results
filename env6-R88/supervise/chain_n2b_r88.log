@@ -1,0 +1,5 @@
+2026-11-16 14:50:08 chain started (pid 655935); waiting for the V2 chain (pid 655792)
+2026-11-17 10:34:10 V2 chain ended
+2026-11-17 10:36:11 START rules_v6: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh rules_v6 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py
+2026-11-17 15:48:44 END rules_v6: supervise exit code 0
+2026-11-17 15:48:44 chain done (V1 in 6-R88)

@@ -1,0 +1,19 @@
+== cam_rules_d [camera] [direct] 6-R124; file /home/eue/agri_ws/experiment_results/env6-R124/eval_v6_perception_touch_direct_llv4d_ft/eval_curves_v6_perception_touch_direct_llv4d_ft.json
+   meta: low level lowlevel_v4d_ft_lambda0.0_seed0_selected, pose rule learned, policies_from 6-R88
+   nearest   fruit/h  158.5  picks/tree 4.12  | - rules-run nearest (158.5):   +0.0 (+0.0 to +0.0)
+             firm 17  wood 62  brushes 123  stops 79 (reversed ok 79)  plan_fail 44 | instant plan failures 7  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+   quickest  fruit/h  155.8  picks/tree 3.78  | - rules-run nearest (158.5):   -2.7 (-14.0 to +7.9)
+             firm 17  wood 63  brushes 129  stops 72 (reversed ok 72)  plan_fail 50 | instant plan failures 8  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   easiest   fruit/h  150.6  picks/tree 3.83  | - rules-run nearest (158.5):   -7.9 (-17.7 to +1.7)
+             firm 19  wood 61  brushes 121  stops 78 (reversed ok 78)  plan_fail 44 | instant plan failures 10  settle failed 0  fallbacks 0  zero-pick trees 3  onsets 0
+   lam0.5    fruit/h  163.3  picks/tree 3.92  | - rules-run nearest (158.5):   +4.7 (-6.2 to +15.0)
+             firm 16  wood 46  brushes 105  stops 55 (reversed ok 55)  plan_fail 40 | instant plan failures 9  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   lam1.0    fruit/h  155.6  picks/tree 4.03  | - rules-run nearest (158.5):   -2.9 (-13.2 to +7.4)
+             firm 15  wood 59  brushes 117  stops 76 (reversed ok 76)  plan_fail 43 | instant plan failures 10  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+   keystone  fruit/h  154.6  picks/tree 3.75  | - rules-run nearest (158.5):   -3.9 (-12.6 to +4.3)
+             firm 18  wood 58  brushes 114  stops 66 (reversed ok 66)  plan_fail 48 | instant plan failures 12  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   random    fruit/h  147.0  picks/tree 4.00  | - rules-run nearest (158.5):  -11.5 (-21.8 to -0.7)
+             firm 19  wood 62  brushes 132  stops 80 (reversed ok 80)  plan_fail 55 | instant plan failures 30  settle failed 0  fallbacks 0  zero-pick trees 1  onsets 0
+   tsp       fruit/h  161.9  picks/tree 3.85  | - rules-run nearest (158.5):   +3.4 (-6.3 to +12.5)
+             firm 12  wood 55  brushes 138  stops 62 (reversed ok 62)  plan_fail 43 | instant plan failures 5  settle failed 0  fallbacks 0  zero-pick trees 3  onsets 0
+HEALTH LIMITS: FAIL: random: instant plan failures 30 > 20

@@ -1,0 +1,71 @@
+
+== [basket] [camera] 6-R137, trees 9000-9059, nearest-first (pose arms)
+  per 100 picks:   C: F 45.6 W 15.4 B 61.0 ended  6.6   sel: F 39.3 W 22.7 B 81.2 ended  9.6   short: F 38.8 W 23.7 B 68.1 ended  9.5   rand: F 46.0 W 16.9 B 59.7 ended  6.0   oracle: F 45.4 W 17.6 B 75.3 ended  9.7
+  fruit/h          C  145.1  sel  138.5  short  141.1  rand  137.4  oracle  144.6
+  K_low  (lost)   C    7.7  sel    7.0  short    7.1  rand    7.5  oracle    7.8
+  M_low           C  137.4  sel  131.5  short  133.9  rand  129.9  oracle  136.8
+  K_mid  (lost)   C   24.9  sel   23.1  short   23.0  rand   23.9  oracle   25.6
+  M_mid           C  120.3  sel  115.4  short  118.1  rand  113.5  oracle  119.0
+  K_high (lost)   C   42.0  sel   39.1  short   38.9  rand   40.3  oracle   43.4
+  M_high          C  103.2  sel   99.4  short  102.2  rand   97.1  oracle  101.3
+  harvest fraction C 0.665  sel 0.668  short 0.676  rand 0.723  oracle 0.662
+  C      - short:  F/100   +6.8 (  -3.0 to  +16.7)  W/100   -8.4 ( -15.0 to   -1.7)  *  B/100   -7.1 ( -21.9 to   +7.2)
+                   M_mid   +2.2 (  -4.9 to   +9.1)  harvest x100   -1.2 (  -5.6 to   +3.1)
+  sel    - short:  F/100   +0.5 ( -10.4 to  +11.2)  W/100   -1.0 (  -7.9 to   +5.9)  B/100  +13.1 (  -0.2 to  +26.4)
+                   M_mid   -2.7 ( -10.6 to   +5.7)  harvest x100   -0.9 (  -6.3 to   +4.4)
+  rand   - short:  F/100   +7.2 (  -3.3 to  +17.9)  W/100   -6.8 ( -12.9 to   -0.8)  *  B/100   -8.4 ( -25.7 to   +7.0)
+                   M_mid   -4.6 ( -13.0 to   +3.4)  harvest x100   +4.7 (  +0.3 to   +9.1)  *
+  oracle - short:  F/100   +6.6 (  -6.4 to  +20.7)  W/100   -6.1 ( -13.0 to   +0.6)  B/100   +7.2 (  -6.9 to  +21.1)
+                   M_mid   +1.0 (  -9.7 to  +11.0)  harvest x100   -1.5 (  -6.5 to   +3.4)
+  U_low  = K(short) 7.1 + time headroom 3.6 = 10.7 fruit/h vs X 10: GO (sensitivity)
+  U_mid  = K(short) 23.0 + time headroom 3.6 = 26.6 fruit/h vs X 10: GO <- DECIDES
+  U_high = K(short) 38.9 + time headroom 3.6 = 42.4 fruit/h vs X 10: GO (sensitivity)
+  legal poses per pose decision [C] (60 trees, 384 decisions): mean 3.33, median 3, exactly 1: 18%, 2-3: 40%, 4+: 42%
+  legal poses per pose decision [sel] (60 trees, 392 decisions): mean 3.54, median 3, exactly 1: 18%, 2-3: 37%, 4+: 45%
+  legal poses per pose decision [short] (60 trees, 389 decisions): mean 3.34, median 3, exactly 1: 21%, 2-3: 39%, 4+: 40%
+  legal poses per pose decision [rand] (60 trees, 454 decisions): mean 3.36, median 3, exactly 1: 19%, 2-3: 40%, 4+: 41%
+  legal poses per pose decision [oracle] (60 trees, 374 decisions): mean 3.47, median 3, exactly 1: 18%, 2-3: 39%, 4+: 42%
+
+== [fruit to fruit] [camera] 6-R137, trees 9000-9059, nearest-first (pose arms)
+  per 100 picks:   C: F 16.3 W 19.1 B 51.6 ended  9.3   sel: F 19.0 W 23.4 B 56.3 ended  8.2   short: F 20.8 W 19.6 B 44.6 ended  8.3   rand: F 15.9 W 27.3 B 57.3 ended  6.6   oracle: F 21.8 W 13.4 B 47.5 ended  7.1
+  fruit/h          C  155.8  sel  154.0  short  165.2  rand  148.7  oracle  170.1
+  K_low  (lost)   C    4.0  sel    4.7  short    5.1  rand    4.4  oracle    4.9
+  M_low           C  151.8  sel  149.3  short  160.1  rand  144.3  oracle  165.3
+  K_mid  (lost)   C   13.3  sel   15.5  short   16.2  rand   14.3  oracle   16.0
+  M_mid           C  142.5  sel  138.6  short  149.0  rand  134.4  oracle  154.1
+  K_high (lost)   C   22.7  sel   26.2  short   27.4  rand   24.2  oracle   27.2
+  M_high          C  133.2  sel  127.8  short  137.8  rand  124.5  oracle  142.9
+  harvest fraction C 0.627  sel 0.673  short 0.700  rand 0.662  oracle 0.694
+  C      - short:  F/100   -4.6 ( -12.3 to   +2.9)  W/100   -0.5 (  -8.9 to   +7.6)  B/100   +7.0 ( -10.4 to  +24.1)
+                   M_mid   -6.5 ( -18.8 to   +5.0)  harvest x100   -7.3 ( -13.0 to   -2.1)  *
+  sel    - short:  F/100   -1.8 (  -8.0 to   +4.3)  W/100   +3.8 (  -4.2 to  +12.1)  B/100  +11.7 (  -6.4 to  +29.2)
+                   M_mid  -10.4 ( -22.5 to   +1.5)  harvest x100   -2.6 (  -7.5 to   +2.1)
+  rand   - short:  F/100   -5.0 ( -12.0 to   +1.8)  W/100   +7.7 (  -1.4 to  +16.9)  B/100  +12.7 (  -7.3 to  +33.3)
+                   M_mid  -14.6 ( -27.2 to   -2.0)  *  harvest x100   -3.8 (  -9.4 to   +1.2)
+  oracle - short:  F/100   +1.0 (  -7.1 to   +9.3)  W/100   -6.1 ( -13.9 to   +1.3)  B/100   +2.9 ( -10.1 to  +15.5)
+                   M_mid   +5.1 (  -6.1 to  +16.3)  harvest x100   -0.6 (  -5.4 to   +4.0)
+  U_low  = K(short) 5.1 + time headroom 5.0 = 10.0 fruit/h vs X 10: GO (sensitivity)
+  U_mid  = K(short) 16.2 + time headroom 5.0 = 21.2 fruit/h vs X 10: GO <- DECIDES
+  U_high = K(short) 27.4 + time headroom 5.0 = 32.3 fruit/h vs X 10: GO (sensitivity)
+  legal poses per pose decision [C] (60 trees, 386 decisions): mean 3.61, median 3, exactly 1: 17%, 2-3: 40%, 4+: 43%
+  legal poses per pose decision [sel] (60 trees, 393 decisions): mean 3.73, median 3, exactly 1: 18%, 2-3: 37%, 4+: 45%
+  legal poses per pose decision [short] (60 trees, 381 decisions): mean 3.70, median 3, exactly 1: 18%, 2-3: 35%, 4+: 46%
+  legal poses per pose decision [rand] (60 trees, 403 decisions): mean 3.72, median 3, exactly 1: 19%, 2-3: 33%, 4+: 47%
+  legal poses per pose decision [oracle] (60 trees, 358 decisions): mean 3.69, median 3, exactly 1: 20%, 2-3: 37%, 4+: 44%
+
+== SECONDARY, 6-R124 (own revision, never pooled with 6-R137): camera ORDER rules, 60 trees
+  [basket] nearest: fph 139.8 K_mid 21.9 M_mid 117.9  quickest: fph 135.2 K_mid 23.4 M_mid 111.8  easiest: fph 141.0 K_mid 23.4 M_mid 117.6  lam0.5: fph 138.6 K_mid 25.4 M_mid 113.3  lam1.0: fph 144.2 K_mid 21.9 M_mid 122.3  keystone: fph 139.7 K_mid 23.8 M_mid 116.0  random: fph 139.9 K_mid 21.1 M_mid 118.7
+      quickest  - nearest: M_mid   -6.0 ( -14.3 to   +1.6)  F/100   +1.8 ( -11.6 to  +15.0)
+      easiest   - nearest: M_mid   -0.3 (  -7.9 to   +7.3)  F/100   +4.2 (  -7.9 to  +16.5)
+      lam0.5    - nearest: M_mid   -4.6 ( -13.2 to   +3.8)  F/100   +8.4 (  -5.1 to  +22.4)
+      lam1.0    - nearest: M_mid   +4.4 (  -2.7 to  +11.7)  F/100   +2.1 (  -8.9 to  +13.1)
+      keystone  - nearest: M_mid   -1.9 ( -12.0 to   +7.6)  F/100   +4.6 (  -9.1 to  +19.5)
+      random    - nearest: M_mid   +0.9 (  -6.6 to   +8.2)  F/100   -2.2 ( -12.5 to   +8.2)
+  [fruit to fruit] nearest: fph 158.5 K_mid 17.5 M_mid 141.0  quickest: fph 155.8 K_mid 16.7 M_mid 139.1  easiest: fph 150.6 K_mid 13.7 M_mid 136.8  lam0.5: fph 163.3 K_mid 13.5 M_mid 149.8  lam1.0: fph 155.6 K_mid 15.0 M_mid 140.7  keystone: fph 154.6 K_mid 14.2 M_mid 140.4  random: fph 147.0 K_mid 15.9 M_mid 131.1  tsp: fph 161.9 K_mid 14.3 M_mid 147.6
+      quickest  - nearest: M_mid   -1.9 ( -14.2 to  +10.2)  F/100   -2.6 (  -9.2 to   +4.5)
+      easiest   - nearest: M_mid   -4.2 ( -15.0 to   +6.6)  F/100   -9.0 ( -15.2 to   -2.6)  *
+      lam0.5    - nearest: M_mid   +8.8 (  -3.4 to  +20.6)  F/100   -7.7 ( -14.5 to   -1.2)  *
+      lam1.0    - nearest: M_mid   -0.3 ( -11.9 to  +11.1)  F/100   -4.9 ( -10.9 to   +1.4)
+      keystone  - nearest: M_mid   -0.6 ( -10.1 to   +8.1)  F/100   -7.3 ( -14.2 to   -0.3)  *
+      random    - nearest: M_mid   -9.9 ( -22.0 to   +2.3)  F/100   -2.6 ( -11.1 to   +6.0)
+      tsp       - nearest: M_mid   +6.6 (  -3.9 to  +16.6)  F/100   -7.8 ( -15.4 to   -0.8)  *

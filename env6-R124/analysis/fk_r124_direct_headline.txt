@@ -1,0 +1,5 @@
+== [direct] [full knowledge] 6-R124 two-seed headline (as R118), validation 9000-9029, tau 30 s
+R111 winners (s0@1000, s1@3000)     196.0  - nearest  -1.1 (-9.2 to +7.3)  - tsp  -3.9 (-13.1 to +5.4)  NO GAIN
+end models                          188.1  - nearest  -8.9 (-16.5 to -0.7)  - tsp -11.7 (-19.3 to -4.0)  NO GAIN
+save-best                           191.0  - nearest  -6.1 (-14.3 to +3.2)  - tsp  -8.9 (-15.8 to -1.6)  NO GAIN
+nearest 197.0; tsp 199.8

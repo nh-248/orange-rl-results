@@ -1,0 +1,14 @@
+== [basket] mid weights
+  C      carry per 100 picks  26.8 (wood 19.7); K_mid  24.9 = carry  11.7 + approach  13.2
+  sel    carry per 100 picks  20.5 (wood 14.0); K_mid  23.1 = carry   8.5 + approach  14.5
+  short  carry per 100 picks  22.0 (wood 17.2); K_mid  23.0 = carry   9.3 + approach  13.7
+         U on approach-side contacts only: 13.7 + 3.6 = 17.3
+  rand   carry per 100 picks  21.8 (wood 15.3); K_mid  23.9 = carry   9.0 + approach  14.9
+  oracle carry per 100 picks  22.9 (wood 14.1); K_mid  25.6 = carry   9.9 + approach  15.7
+== [fruit to fruit] mid weights
+  C      carry per 100 picks   6.0 (wood  5.6); K_mid  13.3 = carry   2.8 + approach  10.5
+  sel    carry per 100 picks   5.6 (wood  4.3); K_mid  15.5 = carry   2.6 + approach  12.9
+  short  carry per 100 picks   6.2 (wood  4.2); K_mid  16.2 = carry   3.1 + approach  13.1
+         U on approach-side contacts only: 13.1 + 5.0 = 18.1
+  rand   carry per 100 picks   5.7 (wood  4.4); K_mid  14.3 = carry   2.6 + approach  11.7
+  oracle carry per 100 picks  10.1 (wood  6.7); K_mid  16.0 = carry   5.1 + approach  10.9

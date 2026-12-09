@@ -1,0 +1,12 @@
+{
+ "model": "lowlevel_smoke_v4d_lambda0.0_seed0",
+ "objective": "average_reward",
+ "free_skip": true,
+ "topology": "direct",
+ "rho_fruit_per_h": 178.16118779843612,
+ "rho0_fruit_per_h": 160.0,
+ "nominal_tau": 30.0,
+ "rho_window": 30,
+ "env_version": 6,
+ "env_revision": "6-R61"
+}

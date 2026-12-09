@@ -1,0 +1,24 @@
+[direct] vs [basket] [full knowledge], 30 validation trees, until done, tau 30 s
+== 6-R88
+  nearest                      direct  202.2  basket  166.6  diff  +35.6 (+25.0 to +47.2) +21.4%  time/tree 67.9 vs 83.1  picks 165 vs 157
+  quickest                     direct  199.3  basket  166.8  diff  +32.5 (+22.7 to +42.6) +19.5%  time/tree 66.3 vs 82.9  picks 160 vs 157
+  lam1.0                       direct  202.2  basket  170.0  diff  +32.2 (+21.4 to +42.1) +18.9%  time/tree 64.4 vs 81.5  picks 159 vs 158
+  lam0.5                       direct  200.9  basket  165.8  diff  +35.1 (+24.3 to +45.2) +21.2%  time/tree 66.8 vs 79.3  picks 162 vs 151
+  easiest                      direct  193.8  basket  159.6  diff  +34.2 (+22.8 to +45.8) +21.4%  time/tree 68.5 vs 81.3  picks 159 vs 148
+  keystone                     direct  199.3  basket  162.8  diff  +36.6 (+26.8 to +46.3) +22.5%  time/tree 66.9 vs 85.7  picks 161 vs 157
+  random                       direct  186.4  basket  166.2  diff  +20.2 (+6.7 to +31.6) +12.1%  time/tree 76.2 vs 84.8  picks 165 vs 159
+  best (tsp vs lam1.0)         direct  203.2  basket  170.0  diff  +33.2 (+24.0 to +41.6) +19.5%  time/tree 64.5 vs 81.5  picks 160 vs 158
+== 6-R61
+  nearest                      direct  211.6  basket  177.8  diff  +33.7 (+21.7 to +46.1) +19.0%  time/tree 78.3 vs 94.8  picks 191 vs 185
+  quickest                     direct  213.8  basket  181.4  diff  +32.4 (+15.7 to +47.5) +17.8%  time/tree 76.1 vs 95.7  picks 189 vs 190
+  lam1.0                       direct  222.7  basket  177.0  diff  +45.7 (+29.2 to +64.8) +25.8%  time/tree 70.8 vs 94.7  picks 187 vs 184
+  lam0.5                       direct  216.9  basket  179.7  diff  +37.3 (+17.6 to +55.1) +20.7%  time/tree 74.0 vs 94.9  picks 188 vs 187
+  easiest                      direct  188.1  basket  179.3  diff   +8.8 (-21.6 to +35.0) +4.9%  time/tree 86.1 vs 92.5  picks 182 vs 183
+  keystone                     direct  210.8  basket  161.0  diff  +49.8 (+31.4 to +71.1) +31.0%  time/tree 78.7 vs 99.7  picks 191 vs 174
+  random                       direct  193.4  basket  178.3  diff  +15.1 (+1.7 to +28.6) +8.5%  time/tree 87.9 vs 93.8  picks 190 vs 184
+  best (lam1.0 vs quickest)    direct  222.7  basket  181.4  diff  +41.3 (+28.0 to +55.0) +22.8%  time/tree 70.8 vs 95.7  picks 187 vs 190
+== change of the lead, 6-R88 minus 6-R61 (paired by tree)
+  nearest        lead 6-R88 +35.6 vs 6-R61 +33.7: change +1.9 (-12.1 to +16.1)
+  best vs best   lead 6-R88 +33.2 vs 6-R61 +41.3: change -8.1 (-21.8 to +5.3)
+  6-R88 without stuck trees [9008, 9012, 9017, 9025], nearest vs nearest: +32.9 (+22.1 to +44.8)
+  6-R88 without stuck trees [9008, 9012, 9017, 9025], tsp vs lam1.0: +33.1 (+23.4 to +42.1)

@@ -1,0 +1,11 @@
+A = eval_v6_direct_nocarrydown_armsnearest-quickest  {'low_level': 'lowlevel_v4d_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88', 'topology': 'direct', 'carry_down': False}
+B = eval_v6_direct  {'low_level': 'lowlevel_v4d_lambda0.0_seed0_selected', 'eval_version': 6, 'env_revision': '6-R88', 'topology': 'direct'}
+rule        A       B     A - B (95% CI)          P(>0)  picks A/B  time/tree A/B   s/pick A/B
+nearest    190.3   203.9   -13.6 ( -36.7 to   +5.1)  0.104  156/161   68.3/ 64.7  13.14/12.06
+quickest   205.7   206.6    -0.9 (  -9.7 to   +7.7)  0.426  161/159   63.9/ 62.3  11.91/11.76
+best A quickest 205.7; best B quickest 206.6; best - best -0.9 (-9.7 to +7.7)
+quickest - nearest in A: +15.4 (-2.4 to +36.1)
+quickest - nearest in B: +2.7 (-6.3 to +11.7)
+ranking A: ['quickest', 'nearest']
+ranking B: ['quickest', 'nearest']
+health A (B): escape_failed=16(0)  escape_ok=37(32)  end_stow_failed=3(0)  exec_start_rejected=172(5)  exec_start_retry_gave_up=37(1)  release_high_drop=237(72)  release_in_place=309(316)  release_on_net=268(266)  release_on_apron=38(47)  release_carry_down=0(226)  release_carry_down_failed=0(16)  census_deadlock_fruit=22(22)  retreat_failed=10(10)

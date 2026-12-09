@@ -1,0 +1,24 @@
+== [basket] [full knowledge] 6-R88, tau 30 s, 30 validation trees
+  selector (R90)          162.1  picks 173/190  time/tree  98.1 s
+  random legal pose       160.2  picks 176/190  time/tree 101.9 s
+  shortest joint move     161.9  picks 170/190  time/tree  96.0 s
+  selector - random     +1.9 (-4.1 to +7.4) P(>0) 0.743  picks W/T/L 5/20/5  class: CI contains 0
+  selector - shortest   +0.2 (-7.1 to +8.3) P(>0) 0.500  picks W/T/L 5/18/7  class: CI contains 0
+  shortest - random     +1.7 (-7.5 to +9.9) P(>0) 0.662
+  classes 6-R88: random CI contains 0, shortest CI contains 0;  6-R61: random above 0, shortest CI contains 0
+  6-R61 random_legal_pose_v4env           159.3  picks 188/221
+  6-R61 shortest_pose_v4env               168.0  picks 190/221
+== [direct] [full knowledge] 6-R88, tau 30 s, 30 validation trees
+  selector (R90)          180.8  picks 178/190  time/tree  88.1 s
+  random legal pose       175.8  picks 176/190  time/tree  90.1 s
+  shortest joint move     182.1  picks 180/190  time/tree  88.6 s
+  fine-tuned (R95)        178.3  picks 177/190  time/tree  89.2 s
+  selector - random     +5.0 (-2.7 to +12.2) P(>0) 0.905  picks W/T/L 6/19/5  class: CI contains 0
+  selector - shortest   -1.3 (-7.6 to +5.7) P(>0) 0.353  picks W/T/L 2/23/5  class: CI contains 0
+  shortest - random     +6.3 (-2.4 to +14.4) P(>0) 0.925
+  fine-tuned - random         +2.4 (-9.1 to +11.7) P(>0) 0.695  picks W/T/L 7/19/4  class: CI contains 0
+  fine-tuned - shortest       -3.9 (-14.5 to +5.2) P(>0) 0.229  picks W/T/L 4/23/3  class: CI contains 0
+  fine-tuned - R90 selector   -2.6 (-10.4 to +4.3) P(>0) 0.247  picks W/T/L 6/21/3  class: CI contains 0
+  classes 6-R88: random CI contains 0, shortest CI contains 0;  6-R61: random CI contains 0, shortest CI contains 0
+  6-R61 random_legal_pose_direct_v4env    183.9  picks 191/221
+  6-R61 shortest_pose_direct_v4env        185.4  picks 193/221

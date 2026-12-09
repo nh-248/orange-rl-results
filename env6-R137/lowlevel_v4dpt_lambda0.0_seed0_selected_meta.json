@@ -1,0 +1,20 @@
+{
+ "model": "lowlevel_v4dpt_lambda0.0_seed0_selected",
+ "objective": "average_reward",
+ "free_skip": true,
+ "topology": "direct",
+ "perception": true,
+ "contact_rule": "severity",
+ "hidden_input": true,
+ "travel_input": true,
+ "obs_dim": 52,
+ "trained_with": "nearest-first under the camera (L1p)",
+ "rho_fruit_per_h": 168.33892066578406,
+ "rho0_fruit_per_h": 160.0,
+ "nominal_tau": 30.0,
+ "rho_window": 30,
+ "env_version": 6,
+ "env_revision": "6-R137",
+ "selected_from": "lowlevel_v4dpt_lambda0.0_seed0_final",
+ "fruit_per_hour_validation": 165.89326383917
+}

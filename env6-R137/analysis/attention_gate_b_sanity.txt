@@ -1,0 +1,1 @@
+SANITY PASS /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_poseshortest_llv4d_ft_contact/eval_curves_v6_perception_touch_direct_poseshortest_llv4d_ft_contact.json: env 6-R137, C1 frozen weights, motion_log_version 2, percept contact_cost = recomputed K on every nearest / tsp tree (max |diff| 0.0e+00)

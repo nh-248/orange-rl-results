@@ -1,0 +1,521 @@
+diff --git offline_checks/check_catch_net.py offline_checks/check_catch_net.py
+index e762bef..bdd06dd 100644
+--- offline_checks/check_catch_net.py
++++ offline_checks/check_catch_net.py
+@@ -16,7 +16,7 @@ def show(msg, cond):
+ e = object.__new__(C)
+ (c, s) = e.catch_net_box()
+ top = C.CATCH_NET_TOP + C.CATCH_NET_MARGIN
+-show(f"revision {ENV_REVISION} (net R79, release + stepped net R85, gripper-aware validity R88; R119 = N11 + N12, camera only)", ENV_REVISION == "6-R119")
++show(f"revision {ENV_REVISION} (net R79, release + stepped net R85, gripper-aware validity R88; R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R119", "6-R121"))
+ show(f"net on by default; real top {C.CATCH_NET_TOP} m + margin {C.CATCH_NET_MARGIN} m -> MoveIt box from z 0 to {top:.2f} m",
+      C.CATCH_NET and np.isclose(c[2] - s[2] / 2, 0.0) and np.isclose(c[2] + s[2] / 2, 0.25))
+ show(f"footprint x {C.CATCH_NET_X}, y {C.CATCH_NET_Y}: in front of the robot base (column radius {C.ROBOT_COLUMN_RADIUS} m)",
+diff --git offline_checks/check_contact_reverse.py offline_checks/check_contact_reverse.py
+new file mode 100644
+index 0000000..95affd0
+--- /dev/null
++++ offline_checks/check_contact_reverse.py
+@@ -0,0 +1,206 @@
++#!/usr/bin/env python3
++"""check_contact_reverse.py -- R120 / revision 6-R121 (user 2026-11-29: "Reverse out, then map"), CAMERA env.
++After a FIRM contact on the approach the arm is reversed along its executed path to the attempt's start
++BEFORE the touched object enters the planner's map (before: it entered with the arm against it, so every
++next plan failed, "start state in collision"). Time charged = motion up to the FIRST contact + the same back.
++  1. first-contact time: the first re-sampled configuration at which the object is touched (exact on a
++     path whose contact point is known), not the path's end;
++  2. order: reverse first, THEN the object is mapped (hidden fruit, unseen wood, detected fruit Q20,
++     grasp envelope); the reverse is never scored for contacts;
++  3. time: exec_s = 2 x first-contact time; a grasp-envelope contact stops at the end of the straight-in;
++  4. REVERSE_AFTER_CONTACT False = the old behaviour (full traj_s, no reverse);
++  5. offline (stub node) nothing moves; the full-knowledge modules are untouched (check_hidden_wood_backed).
++Real code, MoveIt/Gazebo stubbed."""
++import os
++import sys
++import types
++
++REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, REPO)
++import numpy as np
++from rclpy.node import Node
++from orange_rl import vision_model as vm
++import orange_rl.cluster_orange_approach_env as base
++from orange_rl.cluster_full_tree_env import ClusterFullTreeEnv
++from orange_rl.cluster_full_tree_perception_env import ClusterFullTreePerceptionEnv as PEnv
++
++ok_all = True
++
++
++def show(msg, cond):
++    global ok_all
++    print(f"{'PASS' if cond else 'FAIL'}  {msg}")
++    ok_all &= bool(cond)
++
++
++base.time.sleep = lambda s: None
++R = PEnv.ORANGE_RADIUS
++C = PEnv.CONTACT_CLEARANCE
++q0 = np.array(ClusterFullTreeEnv.DEPOSIT_JOINTS, float)
++q1 = q0 + np.array([0.9, 0.2, -0.3, 0.1, 0.0, 0.0])
++N = 11
++PATH = [(q0 + (q1 - q0) * k / (N - 1)).tolist() for k in range(N)]       # 11 waypoints
++PATH_T = list(np.linspace(0.0, 3.0, N))                                    # 3 s
++FAR = np.array([-0.6, 0.9, 0.9])
++
++
++class FakeNode(Node):            # passes the "real simulator" test without ROS
++    def __init__(self):
++        pass
++
++    def get_logger(self):
++        return types.SimpleNamespace(info=lambda s: None, warn=lambda s: None, error=lambda s: None)
++
++
++events = []
++
++
++def env(fruit, wood=None, online=True):
++    m = object.__new__(PEnv)
++    m._node = object.__new__(FakeNode) if online else types.SimpleNamespace(
++        get_logger=lambda: types.SimpleNamespace(info=lambda s: None, warn=lambda s: None, error=lambda s: None))
++    m.N_POSES, m.use_ik_mask, m.TWO_STAGE, m.GRIPPER_ENVELOPE = 12, False, False, False
++    m._scene_version, m._access_key, m._mask_config = 0, None, None
++    m._update_planning_scene = lambda: events.append("map")
++    m._spawn_stat = lambda k, n=1: None
++    m.oranges = [dict(name=f"orange_{k}", picked=False, true_pos=np.asarray(t, np.float32),
++                      pos=np.asarray(t if r is None else r, np.float32), unknown=r is None, missed=False, stem=0.01)
++                 for k, (t, r) in enumerate(fruit)]
++    if wood:
++        m._wood = (np.array([w[0] for w in wood], float), np.array([w[1] for w in wood], float),
++                   np.array([w[2] for w in wood], float))
++        m._wseg = vm.wood_segments(m._wood, [f"feeder_{k}" for k in range(len(wood))], [2] * len(wood))
++        m._wseg["known"] = np.zeros(len(m._wseg["r"]), bool)
++    else:
++        m._wood, m._wseg = (np.zeros((0, 3)), np.zeros((0, 3)), np.zeros(0)), None
++    m.percept = dict(contacts=0, carry_contacts=0, wood_contacts=0, carry_wood_contacts=0, wood_touch_discovered=0,
++                     known_wood_proxy_hits=0, wood_contact_log=[], wood_known=0, backed_contacts=0, contact_log=[],
++                     brushes=0, contacts_detected=0, brushes_detected=0, carry_contacts_detected=0, misses=0,
++                     touch_discovered=0, detected=1, grasp_contacts=0)
++    m._touch_err = np.zeros((len(fruit), 3), np.float32)
++    m.target_idx, m.orange_position = 0, np.asarray(fruit[0][0], np.float32)
++
++    def retrace(path, times, partial):
++        events.append(("reverse", len(path), round(float(times[-1]), 6), partial))
++        return True, float(times[-1]), True
++    m._retrace_once = retrace
++    return m
++
++
++def fake_exec(self, pose):
++    self._last_exec = dict(planned=True, plan_s=0.5, traj_s=3.0, error_code=1, path=PATH, path_t=PATH_T)
++    return True, False
++
++
++ClusterFullTreeEnv._execute_approach = fake_exec
++# a hidden fruit beside the arm at waypoint 6 (t = 1.8 s), 4 cm inside the proxy (firm: stem 1 cm)
++arm6 = vm.ur5e_skeleton(np.asarray(PATH[6]))[5]
++side = np.cross(arm6 - vm.ur5e_skeleton(np.asarray(PATH[5]))[5], [0, 0, 1.0]); side /= np.linalg.norm(side)
++hid = arm6 + side * (C - 0.04)
++# an independent depth profile along the executed path (fine re-sampling, the env's own depth rule)
++def profile(c, steps=400):
++    qs = [(q0 + (q1 - q0) * j / steps).tolist() for j in range(steps + 1)]
++    ts = np.linspace(0.0, 3.0, steps + 1)
++    m_ = env([(FAR, FAR)])
++    return ts, np.array([float(m_._fruit_depths([q, q], [c])[0][0]) for q in qs])
++ts, dp = profile(hid)
++t_touch_ref = ts[np.argmax(dp > 0)]
++stem_mid = 0.5 * (dp[dp > 0].min() + dp.max())       # a stem the depth crosses mid-path
++t_firm_ref = ts[np.argmax(dp > stem_mid)]
++# the env scans every <= 0.025 rad: here ceil(0.09 / 0.025) = 4 configurations per 0.3 s waypoint step
++STEP_T = 0.3 / int(np.ceil(np.max(np.abs(q1 - q0)) / (N - 1) / 0.025))
++m = env([(FAR, FAR), (hid, None)])
++m.oranges[1]["stem"] = float(stem_mid)
++events.clear()
++ok, coll = m._execute_approach(None)
++ex = m._last_exec
++lg = m.percept["contact_stop_log"][0]
++show(f"(a) free-hanging fruit, stem {100 * stem_mid:.1f} cm: first touch {lg['t_first_touch']:.3f} s, the stop where the depth "
++     f"first exceeds the stem {lg['t_stop']:.3f} s (independent profile: {t_touch_ref:.3f} / {t_firm_ref:.3f} s), later than the touch",
++     (ok, coll) == (False, True) and lg["t_stop"] > lg["t_first_touch"]
++     and 0 <= lg["t_first_touch"] - t_touch_ref <= STEP_T + 1e-3 and 0 <= lg["t_stop"] - t_firm_ref <= STEP_T + 1e-3)
++show(f"... exec_s = 2 x t_stop = {ex['exec_s']:.3f} s (to the stop + back), not the full 3 s; logged with traj_s 3.0",
++     abs(ex["exec_s"] - 2 * lg["t_stop"]) < 1e-9 and lg["traj_s"] == 3.0 and lg["charged_s"] == round(ex["exec_s"], 3))
++t_first = lg["t_stop"]
++show(f"order: reverse along the whole executed path FIRST, then the fruit is mapped ({events})",
++     events and events[0][0] == "reverse" and events[0][1] == N and events[0][3] is False and "map" in events[1:]
++     and not m.oranges[1]["unknown"] and m.percept["contact_reverse_ok"] == 1)
++show("the reverse is not scored for contacts (one contact counted)", m.percept["contacts"] == 1)
++# (b) backed fruit: the same fruit, wood just behind it along the push at the stop region -> firm earlier
++k_mid = int(np.argmax(dp > 0)) + 5
++q_mid = (q0 + (q1 - q0) * k_mid / 400).tolist()
++_, near_mid = env([(FAR, FAR)])._fruit_depths([q_mid, q_mid], [hid])
++u_push = (hid - near_mid[0]) / np.linalg.norm(hid - near_mid[0])
++perp = np.cross(u_push, [0, 0, 1.0]); perp /= np.linalg.norm(perp)
++gap = 0.002
++wmid = hid + u_push * (R + 0.01 + gap)
++m = env([(FAR, FAR), (hid, None)], wood=[(wmid - perp * 0.1, wmid + perp * 0.1, 0.01)])
++m._wseg["known"][:] = True                                 # known wood: only the fruit contact counts
++m.oranges[1]["stem"] = float(stem_mid)
++events.clear()
++ok, coll = m._execute_approach(None)
++lgb = m.percept["contact_stop_log"][0]
++show(f"(b) backed fruit (wood {1000 * gap:.0f} mm behind): stops where the depth exceeds the backing gap, t_stop {lgb['t_stop']:.3f} s, "
++     f"before the free-hanging stem crossing ({t_firm_ref:.3f} s), not before the first touch",
++     (ok, coll) == (False, True) and lgb["t_first_touch"] <= lgb["t_stop"] < t_firm_ref)
++# (c) a brush that never exceeds the stem: no stop, no reverse
++m = env([(FAR, FAR), (hid, None)])
++m.oranges[1]["stem"] = float(dp.max() + 0.005)
++events.clear()
++ok, coll = m._execute_approach(None)
++show("(c) a brush that never exceeds the stem: no contact, no stop, no reverse (the attempt goes on)",
++     (ok, coll) == (True, False) and not any(isinstance(e, tuple) for e in events)
++     and not m.percept.get("contact_stop_log") and m.percept["brushes"] == 1)
++# unseen wood
++lat = (arm6 + side * 0.04 - [0, 0, 0.05], arm6 + side * 0.04 + [0, 0, 0.05], 0.01)
++m = env([(FAR, FAR)], wood=[lat])
++events.clear()
++ok, coll = m._execute_approach(None)
++show(f"unseen wood (rigid): stops at the FIRST touch, reverse first, then mapped; exec_s = 2 x {m._last_exec['contact_t']:.3f} s",
++     (ok, coll) == (False, True) and events[0][0] == "reverse" and "map" in events[1:] and m._wseg["known"].any()
++     and abs(m._last_exec["exec_s"] - 2 * m._last_exec["contact_t"]) < 1e-9 and m._last_exec["contact_t"] < 3.0)
++# detected fruit (Q20): its true surface on the path, reported 20 cm away
++m = env([(FAR, FAR), (hid, hid + 0.20 * side)])
++events.clear()
++ok, coll = m._execute_approach(None)
++show("detected-fruit (Q20) contact: reversed out too, time to the first contact",
++     (ok, coll) == (False, True) and events and events[0][0] == "reverse" and m._last_exec["contact_t"] < 3.0)
++# grasp envelope: the contact is at the end of the straight-in
++from orange_rl.gripper_model import envelope_distance
++o, Rt = vm.ur5e_tool0(np.asarray(PATH[-1]))
++cT = o + Rt[:, 2] * (PEnv.GRIPPER_LEN + R + PEnv.GRASP_INSET)
++from orange_rl.gripper_model import approach_frame
++bes = cT + approach_frame(Rt[:, 2])[0] * (2 * R + 0.001)    # beside the target along the envelope's closing axis
++STILL = [PATH[-1]] * N                                     # the arm held at the grasp (no path contact)
++def fake_exec_still(self, pose):
++    self._last_exec = dict(planned=True, plan_s=0.5, traj_s=3.0, error_code=1, path=STILL, path_t=PATH_T)
++    return True, False
++ClusterFullTreeEnv._execute_approach = fake_exec_still
++m = env([(cT, cT), (bes, None)])
++m.GRIPPER_ENVELOPE, m.STANDOFF_DIST = True, 0.0
++m.oranges[1]["stem"] = 0.001                               # any finger contact is firm
++events.clear()
++ok, coll = m._execute_approach(np.concatenate([o, [0, 0, 0, 1.0]]))
++ClusterFullTreeEnv._execute_approach = fake_exec
++show("grasp-envelope contact: stops at the end of the straight-in (exec_s = 2 x 3 s), reversed, then mapped",
++     (ok, coll) == (False, True) and abs(m._last_exec["contact_t"] - 3.0) < 1e-9 and events[0][0] == "reverse")
++# the switch
++m = env([(FAR, FAR), (hid, None)])
++m.REVERSE_AFTER_CONTACT = False
++events.clear()
++ok, coll = m._execute_approach(None)
++show("REVERSE_AFTER_CONTACT False: the old behaviour (full 3 s charged, no reverse)",
++     (ok, coll) == (False, True) and m._last_exec["exec_s"] == 3.0 and not any(isinstance(e, tuple) for e in events))
++# offline: nothing moves
++m = env([(FAR, FAR), (hid, None)], online=False)
++events.clear()
++ok, coll = m._execute_approach(None)
++show("offline (stub node): the time rule applies, nothing is moved",
++     (ok, coll) == (False, True) and not any(isinstance(e, tuple) for e in events) and m._last_exec["contact_t"] < 3.0)
++show("on by default", PEnv.REVERSE_AFTER_CONTACT is True)
++from orange_rl.env_revision import ENV_REVISION, FULL_KNOWLEDGE_SAME_AS
++show(f"revision {ENV_REVISION}; full-knowledge-identical revisions {FULL_KNOWLEDGE_SAME_AS}",
++     ENV_REVISION == "6-R121" and FULL_KNOWLEDGE_SAME_AS == ("6-R88", "6-R119"))
++
++print("\nALL CHECKS PASSED" if ok_all else "\nSOME CHECKS FAILED")
++sys.exit(0 if ok_all else 1)
+diff --git offline_checks/check_hidden_wood_backed.py offline_checks/check_hidden_wood_backed.py
+index 3f7dcbc..3f3d452 100644
+--- offline_checks/check_hidden_wood_backed.py
++++ offline_checks/check_hidden_wood_backed.py
+@@ -230,7 +230,7 @@ m.oranges[1]["dec_stale"] = False
+ ok, coll = m._execute_approach(None)
+ show("unseen wood 1 cm inside the arm proxy on the path: FIRM contact, attempt fails, time charged",
+      (ok, coll) == (False, True) and m.percept["wood_contacts"] == 1 and m.percept["contacts"] == 1
+-     and m._last_exec["exec_s"] == 3.0)
++     and abs(m._last_exec["exec_s"] - 2 * m._last_exec["contact_t"]) < 1e-9 and 0 < m._last_exec["contact_t"] <= 3.0)
+ show("... the touched segments become known, the scene version moves, decisions are re-checked",
+      m._wseg["known"].any() and m.percept["wood_touch_discovered"] >= 1 and m._scene_version >= 1
+      and m.oranges[1]["dec_stale"] is True and m.percept["wood_contact_log"][0]["where"] == "approach")
+@@ -583,7 +583,7 @@ show("... and not counted without the held fruit (approach geometry: the box end
+      m._wood_hits(STAND).max() <= 0)
+ 
+ # ───────────── F. revision + provenance ─────────────
+-show(f"ENV_REVISION is 6-R119 (bumped once from 6-R88): {ENV_REVISION}", ENV_REVISION == "6-R119"
++show(f"ENV_REVISION is 6-R119 or later (6-R121, R120; bumped from 6-R88): {ENV_REVISION}", ENV_REVISION in ("6-R119", "6-R121")
+      and 'ENV_REVISION = "6-R88"' in (git_show(REF, 'orange_rl/env_revision.py') or ''))
+ argv = sys.argv[:]
+ sys.argv = [a for a in sys.argv if a != '--cross-version']
+diff --git offline_checks/check_no_carry_down.py offline_checks/check_no_carry_down.py
+index 8908ad2..afc86df 100644
+--- offline_checks/check_no_carry_down.py
++++ offline_checks/check_no_carry_down.py
+@@ -56,7 +56,7 @@ def env(fruit_xyz, carry_down=None):
+     return e
+ 
+ 
+-show(f"revision {ENV_REVISION}: the switch is off by default, no bump of its own (6-R88; 6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119"))
++show(f"revision {ENV_REVISION}: the switch is off by default, no bump of its own (6-R88; 6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119", "6-R121"))
+ show("CARRY_DOWN defaults to True (the R85 rule)", E.CARRY_DOWN is True)
+ 
+ z = E.CATCH_NET_TOP + E.ORANGE_RADIUS + 0.45
+diff --git offline_checks/check_perception_env.py offline_checks/check_perception_env.py
+index 8efda47..56ed1dd 100644
+--- offline_checks/check_perception_env.py
++++ offline_checks/check_perception_env.py
+@@ -177,7 +177,7 @@ m.oranges[1]["unknown"] = True
+ ok, coll = m._execute_approach(None)
+ show(f"an UNDETECTED fruit on the executed path -> the attempt ends as a contact, its motion time is "
+      f"charged (contacts {m.percept['contacts']}, exec_s {m._last_exec['exec_s']})",
+-     (ok, coll) == (False, True) and m.percept["contacts"] == 1 and m._last_exec["exec_s"] == 3.0
++     (ok, coll) == (False, True) and m.percept["contacts"] == 1 and abs(m._last_exec["exec_s"] - 2 * m._last_exec["contact_t"]) < 1e-9 and 0 < m._last_exec["contact_t"] <= 3.0
+      and m._last_contact == [1])
+ m.oranges[1]["unknown"] = False; m.oranges[2]["unknown"] = True
+ show("an undetected fruit far from the path causes no contact", m._execute_approach(None) == (True, False))
+diff --git offline_checks/check_q20_detected_contacts.py offline_checks/check_q20_detected_contacts.py
+index 1375fcf..a6e4bad 100644
+--- offline_checks/check_q20_detected_contacts.py
++++ offline_checks/check_q20_detected_contacts.py
+@@ -93,7 +93,7 @@ ok, coll = m._execute_approach(None)
+ o1 = m.oranges[1]
+ show("detected fruit truly on the path, reported 20 cm away: FIRM contact, attempt fails, time charged",
+      (ok, coll) == (False, True) and m.percept["contacts"] == 1 and m.percept["contacts_detected"] == 1
+-     and m._last_exec["exec_s"] == 3.0 and m._last_contact == [1])
++     and abs(m._last_exec["exec_s"] - 2 * m._last_exec["contact_t"]) < 1e-9 and 0 < m._last_exec["contact_t"] <= 3.0 and m._last_contact == [1])
+ show("... it stays known at its camera estimate (no touch discovery, estimate unchanged)",
+      not o1["unknown"] and not o1.get("touch_discovered") and np.allclose(o1["pos"], tip_mid + 0.20 * side, atol=1e-6)
+      and m.percept["touch_discovered"] == 0)
+diff --git offline_checks/check_release_direct.py offline_checks/check_release_direct.py
+index 5a973d4..a9fc222 100644
+--- offline_checks/check_release_direct.py
++++ offline_checks/check_release_direct.py
+@@ -54,7 +54,7 @@ def env(fruit_xyz, valid=lambda dz: True, carry_ok=True, topology="direct"):
+     return e
+ 
+ 
+-show(f"revision {ENV_REVISION} (R85 release; then 6-R88; current 6-R119 = N11 + N12, camera only); MAX_DROP 0.30 m", ENV_REVISION in ("6-R85", "6-R88", "6-R119") and E.MAX_DROP == 0.30)
++show(f"revision {ENV_REVISION} (R85 release; then 6-R88; current 6-R119 = N11 + N12, camera only); MAX_DROP 0.30 m", ENV_REVISION in ("6-R85", "6-R88", "6-R119", "6-R121") and E.MAX_DROP == 0.30)
+ 
+ # held fruit geometry
+ e = env([0.0, 0.6, 0.70])
+diff --git offline_checks/check_touch_discovery.py offline_checks/check_touch_discovery.py
+index a6c7883..bf52014 100644
+--- offline_checks/check_touch_discovery.py
++++ offline_checks/check_touch_discovery.py
+@@ -106,7 +106,7 @@ world.clear(); v0 = m._scene_version
+ ok, coll = m._execute_approach(None)
+ o1 = m.oranges[1]
+ show("a contact with a hidden fruit is still a FAILED attempt (contact), its motion time charged",
+-     (ok, coll) == (False, True) and m.percept["contacts"] == 1 and m._last_exec["exec_s"] == 3.0)
++     (ok, coll) == (False, True) and m.percept["contacts"] == 1 and abs(m._last_exec["exec_s"] - 2 * m._last_exec["contact_t"]) < 1e-9 and 0 < m._last_exec["contact_t"] <= 3.0)
+ show("... AND the touched fruit is now KNOWN, flagged as found by touch",
+      not o1["unknown"] and o1.get("touch_discovered") and m.percept["touch_discovered"] == 1
+      and m.percept["detected"] == 2)
+diff --git offline_checks/check_validity_gripper.py offline_checks/check_validity_gripper.py
+index 09411f8..f219b7a 100644
+--- offline_checks/check_validity_gripper.py
++++ offline_checks/check_validity_gripper.py
+@@ -38,7 +38,7 @@ e = object.__new__(E)
+ e._state_validity_client = Client()
+ e._node = types.SimpleNamespace(get_logger=lambda: types.SimpleNamespace(warn=lambda m: None, info=lambda m: None))
+ 
+-show(f"revision {ENV_REVISION}: the gripper-aware check from 6-R88 on (6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119"))
++show(f"revision {ENV_REVISION}: the gripper-aware check from 6-R88 on (6-R119 = N11 + N12, camera only)", ENV_REVISION in ("6-R88", "6-R119", "6-R121"))
+ q = [0.2556, -1.3185, 2.5226, -3.9064, 1.3385, -0.1077]
+ e._goal_config_valid(q)
+ r = sent[-1]
+diff --git orange_rl/cluster_full_tree_perception_env.py orange_rl/cluster_full_tree_perception_env.py
+index 33daa7a..f4e8889 100644
+--- orange_rl/cluster_full_tree_perception_env.py
++++ orange_rl/cluster_full_tree_perception_env.py
+@@ -156,6 +156,14 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+     # level). Backed contacts are always FIRM; free-hanging ones keep the stem rule. Every contact is
+     # logged with its depth and gaps (percept contact_log).
+     BACKED_FRUIT = True
++    # R120 (user 2026-11-29: "Reverse out, then map"; the stop "where it becomes firm"): after a FIRM
++    # contact on the approach (unseen wood, hidden fruit, the true surface of a detected fruit, the grasp
++    # envelope) the arm stops where the contact becomes firm (the robot's own wrist force limit, below
++    # the protective stop: no reset delay), is reversed along its executed path back to the attempt's
++    # start, and only THEN does the touched object enter the planner's map. Before, the object entered
++    # the scene with the arm against it ("start state in collision", R120). Time: the motion up to the
++    # stop, then the same motion back (both at the approach's own timing). See _contact_stop.
++    REVERSE_AFTER_CONTACT = True
+     # N8 (2026-11-27, user 2026-11-18): the occlusion grade's measure, recorded once per tree at the
+     # first look (output only: no decision reads it). green_share = leaf pixels / crown pixels on the
+     # D435i colour grid (GlobalCamera.green_share). The grade (light / medium / dense) is assigned in
+@@ -942,6 +950,99 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+             self._update_planning_scene()             # the next attempt plans around them
+         return new
+ 
++    def _path_times(self, ex, n_standoff, n_cart):
++        """Times (s from the attempt's start, approach-speed sim seconds) of the executed waypoints:
++        the stand-off move's own times (ex['path_t']), then the straight-in spread evenly over the rest
++        of traj_s. Without recorded times, everything is spread evenly over traj_s."""
++        total = float(ex.get("traj_s", 0.0))
++        pt = list(ex.get("path_t") or [])
++        if n_standoff and len(pt) == n_standoff:
++            t0 = float(pt[-1])
++            cart = list(np.linspace(t0, max(total, t0), n_cart + 1)[1:]) if n_cart else []
++            return [float(x) for x in pt] + [float(x) for x in cart]
++        n = n_standoff + n_cart
++        return list(np.linspace(0.0, total, n)) if n > 1 else [total] * n
++
++    def _first_time(self, path, times, pred, max_step=0.025):
++        """The time of the FIRST configuration along the executed path (re-sampled every <= max_step rad,
++        the contact scans' own step) at which pred(q) is true; None if never."""
++        if not path:
++            return None
++        for k in range(len(path)):
++            if k == 0:
++                cands = [(np.asarray(path[0], float), float(times[0]))]
++            else:
++                q0, q1 = np.asarray(path[k - 1], float), np.asarray(path[k], float)
++                n = max(1, int(np.ceil(np.max(np.abs(q1 - q0)) / max_step)))
++                cands = [(q0 + (q1 - q0) * j / n, float(times[k - 1] + (times[k] - times[k - 1]) * j / n))
++                         for j in range(1, n + 1)]
++            for q, t in cands:
++                if pred(q.tolist()):
++                    return t
++        return None
++
++    def _fruit_firm_at(self, items, q, detected):
++        """At one configuration q: (touched, firm) for fruit `items` [(i, o)] under the contact rule (the
++        same test as the executed checks: depth > stem, or backed (N12); Q20 detected fruit: the depth the
++        position error causes)."""
++        cs = [o["true_pos"] for _, o in items]
++        dep, near = self._fruit_depths([q, q], cs)
++        if detected:
++            dr, _ = self._fruit_depths([q, q], [o["pos"] for _, o in items])
++            dep = np.maximum(0.0, dep) - np.maximum(0.0, dr)
++        touched = firm = False
++        for k, ((i, o), d) in enumerate(zip(items, dep)):
++            if not d > 0:
++                continue
++            touched = True
++            stem = float(o.get("stem", self.FIRM_DEPTH_DEFAULT))
++            if self.CONTACT_RULE != "severity" or d > stem or (
++                    self.BACKED_FRUIT and self._backing(i, o, near[k], float(d))["backed"]):
++                firm = True
++                break
++        return touched, firm
++
++    def _contact_stop(self, ex, path, n_standoff, kind, items=None, segs=None):
++        """R120 / 6-R121 (user 2026-11-29: "Reverse out, then map", stopping "where it becomes firm"): the
++        attempt ended in a FIRM contact. The arm stops at the first configuration where the contact BECOMES
++        FIRM -- wood: the first touch; fruit: where the depth first exceeds the stem, or the backing gap
++        (the same firm test as the contact rule); the grasp envelope: the end of the straight-in. Charged:
++        the motion to that point plus the same motion back (exec_s, approach timing). The simulated arm
++        (which ran the whole path: fruit and wood are visual-only here) is reversed along the executed path
++        to the attempt's start BEFORE the caller maps the touched object. The reverse is not scored.
++        Logged per contact (percept contact_stop_log): t_first_touch, t_stop, traj_s, charged and simulated
++        reverse time. Stopping distance and protective-stop recovery are left out (PROVISIONAL)."""
++        times = self._path_times(ex, n_standoff, len(path) - n_standoff)
++        end = float(times[-1]) if times else float(ex.get("traj_s", 0.0))
++        if not self.REVERSE_AFTER_CONTACT:
++            ex["exec_s"] = ex.get("traj_s", 0.0)
++            return
++        if kind == "wood":
++            touch = lambda q: bool((self._wood_hits([q, q])[segs] > 0).any())
++            t_touch = self._first_time(path, times, touch)
++            t_stop = t_touch
++        elif kind in ("fruit", "detected"):
++            det = kind == "detected"
++            t_touch = self._first_time(path, times, lambda q: self._fruit_firm_at(items, q, det)[0])
++            t_stop = self._first_time(path, times, lambda q: self._fruit_firm_at(items, q, det)[1])
++        else:                                          # grasp envelope: at the end of the straight-in
++            t_touch = t_stop = end
++        t_stop = end if t_stop is None else float(t_stop)
++        ex["exec_s"] = 2.0 * t_stop
++        ex["contact_t"] = t_stop
++        rec = dict(kind=kind, t_first_touch=None if t_touch is None else round(float(t_touch), 3),
++                   t_stop=round(t_stop, 3), traj_s=round(float(ex.get("traj_s", 0.0)), 3),
++                   charged_s=round(2.0 * t_stop, 3), sim_reverse_s=None, reverse_ok=None)
++        self.percept.setdefault("contact_stop_log", []).append(rec)
++        from rclpy.node import Node
++        if not isinstance(getattr(self, "_node", None), Node) or len(path) < 2:
++            return                                     # offline checks (stub node): no simulator to move
++        ok_r, t_r, reached = self._retrace_once(path, times, partial=False)
++        rec.update(sim_reverse_s=round(float(t_r or 0.0), 3), reverse_ok=bool(ok_r and reached))
++        key = "contact_reverse_ok" if (ok_r and reached) else "contact_reverse_failed"
++        self.percept[key] = self.percept.get(key, 0) + 1
++        self._spawn_stat(key)
++
+     def _execute_approach(self, pose):
+         self._last_cart_path = None                    # N11: this attempt's straight-in path only
+         ok, collision = super()._execute_approach(pose)
+@@ -951,13 +1052,15 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+         # 0. N11: did the executed path (stand-off move + straight-in) run into wood the planner did
+         #    not know about? Wood does not swing aside: always FIRM; the touched segments are felt.
+         path = list(ex.get("path") or []) + list(getattr(self, "_last_cart_path", None) or [])
++        n_so = len(ex.get("path") or [])
+         if self._hidden_wood_on():
+             hit = self._wood_contact(path, "approach", pose=pose if ok else None)
+             if hit:
+                 self.percept["contacts"] += 1
+                 self.percept["wood_contacts"] = self.percept.get("wood_contacts", 0) + 1
+-                ex["exec_s"] = ex.get("traj_s", 0.0)   # the motion happened: charge its time
+-                self._discover_wood(hit)
++                hs = np.asarray(hit, dtype=int)
++                self._contact_stop(ex, path, n_so, "wood", segs=hs)
++                self._discover_wood(hit)               # R120: mapped AFTER reversing out
+                 return False, True                     # the attempt ends as a CONTACT
+         # 1. did the executed path touch a fruit the planner did not know about?
+         unk = self._unknown_fruit()
+@@ -966,8 +1069,8 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+             if firm:
+                 self.percept["contacts"] += 1
+                 self._last_contact = firm
+-                ex["exec_s"] = ex.get("traj_s", 0.0)   # the motion happened: charge its time
+-                self._discover_by_touch(firm)          # ...and the contact was felt (Q17)
++                self._contact_stop(ex, path, n_so, "fruit", items=[(i, self.oranges[i]) for i in firm])
++                self._discover_by_touch(firm)          # ...felt (Q17); R120: mapped AFTER reversing out
+                 return False, True                     # the attempt ends as a CONTACT
+         # 1a. Q20: ...or the TRUE surface of a fruit the planner knew only at its camera estimate?
+         det = self._detected_fruit(exclude=self.target_idx)
+@@ -976,7 +1079,7 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+             if firm:
+                 self.percept["contacts"] += 1
+                 self._count_detected_contact(firm)
+-                ex["exec_s"] = ex.get("traj_s", 0.0)
++                self._contact_stop(ex, path, n_so, "detected", items=[(i, self.oranges[i]) for i in firm])
+                 return False, True
+         # 1b. R56: the grasp itself -- the gripper envelope (body + fingers closing around the
+         #     target) against fruit the camera has not seen, e.g. the hidden half of a cluster
+@@ -987,7 +1090,7 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+                 self.percept["contacts"] += 1
+                 self.percept["grasp_contacts"] = self.percept.get("grasp_contacts", 0) + 1
+                 self._last_contact = firm
+-                ex["exec_s"] = ex.get("traj_s", 0.0)
++                self._contact_stop(ex, path, n_so, "envelope")   # the grasp: at the end of the straight-in
+                 self._discover_by_touch(firm)
+                 return False, True
+         det = self._detected_fruit(exclude=self.target_idx)          # Q20, the grasp envelope
+@@ -997,7 +1100,7 @@ class ClusterFullTreePerceptionEnv(ClusterFullTreeHierEnv):
+                 self.percept["contacts"] += 1
+                 self.percept["grasp_contacts"] = self.percept.get("grasp_contacts", 0) + 1
+                 self._count_detected_contact(firm)
+-                ex["exec_s"] = ex.get("traj_s", 0.0)
++                self._contact_stop(ex, path, n_so, "envelope")   # the grasp: at the end of the straight-in
+                 return False, True
+         # 2. the gripper is at the REPORTED position: is the fruit actually there?
+         if ok and self.target_idx is not None:
+diff --git orange_rl/env_revision.py orange_rl/env_revision.py
+index d8a329c..8add196 100644
+--- orange_rl/env_revision.py
++++ orange_rl/env_revision.py
+@@ -19,9 +19,14 @@ History: 6-R46 (65 mm) -> R50 (spacing) -> R56 (clusters) -> R58 (obs 329) -> R5
+    the path is a firm contact; wood is visual-only in Gazebo there) and N12 backed fruit (a fruit with
+    wood behind it, directly or through one neighbour, is a firm contact; PROVISIONAL estimates of
+    2026-11-23); user decisions 2026-11-19 / 11-23, approved 2026-11-27).
++-> R121 (2026-11-29, CAMERA environment only, full knowledge unchanged: after a FIRM contact the arm
++   reverses along its executed path to the attempt's start, time = motion to the first contact + the
++   same back, and only then does the touched object enter the planner's map; before, it entered with
++   the arm against it and every next plan failed, R120; user decision "Reverse out, then map").
++   No 6-R119 result was kept (its first run was stopped after 3 trees).
+ """
+-ENV_REVISION = "6-R119"
++ENV_REVISION = "6-R121"
+ # Revisions whose FULL-KNOWLEDGE definition is identical to the current one (R119 changed only the camera
+ # environment; check_hidden_wood_backed proves the full-knowledge modules unchanged). A pose selector
+ # trained under full knowledge in one of these may be used with --ll-revision <rev> (and nothing else).
+-FULL_KNOWLEDGE_SAME_AS = ("6-R88",)
++FULL_KNOWLEDGE_SAME_AS = ("6-R88", "6-R119")

@@ -1,0 +1,21 @@
+2026-11-29 17:46:24 chain started (pid 2165822)
+2026-11-29 17:46:24 6-R88 policies linked (evaluation only): 26
+2026-11-29 17:48:25 START fk_b_s0: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh fk_b_s0 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --models hier_v9if --seeds 0 --snapshots --snapshot-steps 3000 --policies-from 6-R88
+2026-11-30 01:16:00 END fk_b_s0: supervise exit code 0
+2026-11-30 01:16:00 saved eval_curves_v6_seed0.json
+2026-11-30 01:16:00 WAIT for handoff/fk_b_s0.ok (the result of fk_b_s0 must be logged first)
+2026-11-30 12:42:01 handoff fk_b_s0 ok
+2026-11-30 12:44:01 START fk_b_s1: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh fk_b_s1 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --models hier_v9if --seeds 1 --snapshots --snapshot-steps 4000 --policies-from 6-R88
+2026-11-30 14:57:02 END fk_b_s1: supervise exit code 0
+2026-11-30 14:57:02 saved eval_curves_v6_seed1.json
+2026-11-30 14:57:02 WAIT for handoff/fk_b_s1.ok (the result of fk_b_s1 must be logged first)
+2026-11-30 14:59:02 handoff fk_b_s1 ok
+2026-11-30 15:01:02 START fk_d_s0: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh fk_d_s0 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --low-level /home/eue/agri_ws/experiment_results/env6-R124/lowlevel_v4d_ft_lambda0.0_seed0_selected --models hier_v9ifd --seeds 0 --snapshots --snapshot-steps 1000 --policies-from 6-R88
+2026-11-30 22:47:08 END fk_d_s0: supervise exit code 0
+2026-11-30 22:47:08 saved eval_curves_v6_direct_llv4d_ft_seed0.json
+2026-11-30 22:47:08 WAIT for handoff/fk_d_s0.ok (the result of fk_d_s0 must be logged first)
+2026-12-01 07:23:08 handoff fk_d_s0 ok
+2026-12-01 07:25:08 START fk_d_s1: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh fk_d_s1 python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_hier_eval_only.py --direct --low-level /home/eue/agri_ws/experiment_results/env6-R124/lowlevel_v4d_ft_lambda0.0_seed0_selected --models hier_v9ifd --seeds 1 --snapshots --snapshot-steps 3000 --policies-from 6-R88
+2026-12-01 09:32:11 END fk_d_s1: supervise exit code 0
+2026-12-01 09:32:11 saved eval_curves_v6_direct_llv4d_ft_seed1.json
+2026-12-01 09:32:11 chain_fk_r124 done (both cycles, rules + headline learned, 6-R124)

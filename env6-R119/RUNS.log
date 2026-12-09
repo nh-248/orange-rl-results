@@ -1,0 +1,1 @@
+2026-11-29 14:59:52  run_hier_eval_only.py  --perception --trees 60 --low-level /home/eue/agri_ws/experiment_results/env6-R88/lowlevel_v4_lambda0.0_seed0_selected --ll-revision 6-R88  commit d596171

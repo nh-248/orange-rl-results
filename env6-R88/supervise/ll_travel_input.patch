@@ -1,0 +1,466 @@
+diff --git offline_checks/check_camera_pose_selector.py offline_checks/check_camera_pose_selector.py
+index f1cb49f..ff5b737 100644
+--- offline_checks/check_camera_pose_selector.py
++++ offline_checks/check_camera_pose_selector.py
+@@ -125,7 +125,7 @@ sys.argv = [sys.argv[0], '--seeds', '0']
+ import orange_rl.train_pose_selector_camera as T  # noqa: E402
+ show(f"trainer: same settings as the full-knowledge selectors ({T.TOTAL} primitives, save every {T.SAVE_FREQ}, "
+      f"rho from {T.FK.RHO0_FRUIT_PER_H:.0f} /h), obs {T.OBS_DIM}, name {T.PREFIX}, camera on",
+-     T.TOTAL == 5000 and T.SAVE_FREQ == 500 and T.OBS_DIM == 40 and T.PREFIX == 'lowlevel_v4pt'
++     T.TOTAL == 5000 and T.SAVE_FREQ == 500 and T.OBS_DIM == 52 and T.PREFIX == 'lowlevel_v4pt'
+      and T.RH.PERCEPTION and T.HP == T.FK.HYPERPARAMS)
+ show(f"epsilon: 1.0 at 0, {T.epsilon(750):.3f} at 750, 0.05 from 1,500 (SB3's linear schedule)",
+      T.epsilon(0) == 1.0 and abs(T.epsilon(750) - 0.525) < 1e-9 and abs(T.epsilon(1500) - 0.05) < 1e-9 and T.epsilon(4000) == 0.05)
+@@ -179,7 +179,7 @@ model.set_logger(configure(d, []))
+ rng = np.random.default_rng(0)
+ for k in range(64):
+     for (o, no, a, rr, dd, info) in T.option_transitions(
+-            [dict(ll_obs=rng.normal(size=40), ll_mask=m, ll_action=int(rng.choice([1, 4, 12])), ll_dt=2.0)],
++            [dict(ll_obs=rng.normal(size=T.OBS_DIM), ll_mask=m, ll_action=int(rng.choice([1, 4, 12])), ll_dt=2.0)],
+             4.0, int(k % 2), model.replay_buffer.reward_fn):
+         model.replay_buffer.add(o[None], no[None], np.array([a]), np.array([rr]), np.array([dd]), [info])
+ w0 = [p.detach().clone() for p in model.q_net.parameters()]
+@@ -205,7 +205,7 @@ show("trainer: nearest-first chooses the fruit; the learner is the env's pose ru
+ show("trainer: checkpoint + state every 500 steps (resume after a restart), snapshots every 1,000, best vs final "
+      "on the validation trees -> _selected with a meta saying camera + hidden input",
+      "model.save_replay_buffer(ckpt + '_buffer.pkl')" in tsrc and '_snap_step' in tsrc
+-     and "hidden_input=HIDDEN, obs_dim=OBS_DIM" in tsrc and "_selected')" in tsrc)
++     and "hidden_input=HIDDEN, travel_input=TRAVEL, obs_dim=OBS_DIM" in tsrc and "_selected')" in tsrc)
+ 
+ # ── (4) the rule evaluator: own folders for --low-level and --arms ──
+ base = tempfile.mkdtemp()
+@@ -242,13 +242,13 @@ def tr(argv):
+     r = subprocess.run([sys.executable, '-c', c], capture_output=True, text=True, env=env, timeout=300)
+     return (r.stdout.strip().splitlines() or [''])[-1], r.returncode, r.stderr[-400:]
+ o, _, _ = tr(['--seeds', '0'])
+-show(f"C (main arm): {o}", o == 'lowlevel_v4pt 40 True True True')
++show(f"C (main arm; + joint-travel input since 2026-11-19, check_travel_input.py): {o}", o == 'lowlevel_v4pt 52 True True True')
+ o, _, _ = tr(['--no-hidden-input'])
+-show(f"B (camera, no hidden input): {o}", o == 'lowlevel_v4pt_nohid 28 True False True')
++show(f"B (camera, no hidden input): {o}", o == 'lowlevel_v4pt_nohid 40 True False True')
+ o, _, _ = tr(['--no-camera'])
+-show(f"A (same world, FULL knowledge, no input): {o}", o == 'lowlevel_v4h 28 False False False')
++show(f"A (same world, FULL knowledge, no input): {o}", o == 'lowlevel_v4h 40 False False False')
+ o, _, _ = tr(['--no-camera', '--direct'])
+-show(f"A, fruit to fruit: {o}", o == 'lowlevel_v4dh 28 False False False')
++show(f"A, fruit to fruit: {o}", o == 'lowlevel_v4dh 40 False False False')
+ o, rc, err = tr(['--no-camera', '--perception'])
+ show("--no-camera with --perception is refused", rc != 0 and 'contradict' in err)
+ o = ev(['--perception', '--low-level', os.path.join(root, 'lowlevel_v4pt_lambda0.0_seed1_selected')])
+diff --git offline_checks/check_direct_topology.py offline_checks/check_direct_topology.py
+index 753eadc..ecf961f 100644
+--- offline_checks/check_direct_topology.py
++++ offline_checks/check_direct_topology.py
+@@ -93,8 +93,8 @@ n3 = names(['--imitation', '--free-finetune', '--direct', '--perception', '--old
+ # the old names, so old-rule files are never reused by a touch-rule run
+ show(f"names: default {n0[0]} / {n0[1]} / budget {n0[2]}; --direct {n1[0]} / {n1[1]} / budget {n1[2]}; "
+      f"imitation+free+direct+perception {n2[0]} / {n2[1]}; old contact rule {n3[0]} / {n3[1]}",
+-     n0 == ['hier_v9', 'demos_nearest_v9.npz', '108.0', 'False']   # env-v6 budgets from V1 (R69) / V2 (R70)
+-     and n1 == ['hier_v9d', 'demos_nearest_v9d.npz', '79.0', 'True']
++     n0 == ['hier_v9', 'demos_nearest_v9.npz', '106.0', 'False']   # 6-R88 budgets from V1 (R95) / V2 re-run (R98); 6-R61: 108 / 79
++     and n1 == ['hier_v9d', 'demos_nearest_v9d.npz', '73.0', 'True']
+      and n2[:2] == ['hier_v9ifdpt', 'demos_nearest_v9dpt.npz']
+      and n3[:2] == ['hier_v9ifdp', 'demos_nearest_v9dp.npz'])
+ tr = open(SRC + 'run_hier_experiments.py').read()
+diff --git offline_checks/check_env_v6.py offline_checks/check_env_v6.py
+index f034b28..c74c386 100644
+--- offline_checks/check_env_v6.py
++++ offline_checks/check_env_v6.py
+@@ -61,8 +61,8 @@ ev = ("import sys; sys.argv=['run_hier_eval_only.py']+%r\n"
+       "try:\n import orange_rl.run_hier_eval_only as e; print('OK', e.RUN_DIR.split('/')[-1], e.META['eval_version'], e.TIME_BUDGET_S)\n"
+       "except SystemExit as x: print('REFUSED', x)")
+ r0 = run(ev % ([],)).stdout.strip().splitlines()[-1]
+-# budgets calibrated from the env-v6 rules runs (R69 basket 108 s, R70 direct 79 s; were None before)
+-show(f"evaluator: folder eval_v6, META version 6, budget from V1 ({r0})", r0 == 'OK eval_v6 6 108.0')
++# budgets calibrated from the env-v6 rules runs: 6-R88 R95 basket 106 s, R98 direct 73 s (6-R61: R69 108 s, R70 79 s; None before)
++show(f"evaluator: folder eval_v6, META version 6, budget from V1 ({r0})", r0 == 'OK eval_v6 6 106.0')
+ r1 = run(ev % (['--direct', '--models', 'hier_v8ifd'],)).stdout.strip().splitlines()[-1]
+ show("evaluator refuses an env-v5 model (hier_v8ifd) in env-v6", r1.startswith('REFUSED [env version]'))
+ r2 = run(ev % (['--direct', '--models', 'hier_v8ifd', '--cross-version'],)).stdout.strip().splitlines()[-1]
+@@ -71,7 +71,7 @@ tr = ("import sys; sys.argv=['x']+%r; import orange_rl.run_hier_experiments as r
+       "print(r.MODEL_PREFIX, r.DEMO_FILE.split('/')[-1], r.TIME_BUDGET_S)")
+ t0 = run(tr % (['--direct', '--imitation', '--free-finetune'],)).stdout.split()[-3:]
+ show(f"trainer names carry v9 (= env-v6) and the direct budget is V2's ({t0})",
+-     t0 == ['hier_v9ifd', 'demos_nearest_v9d.npz', '79.0'])
++     t0 == ['hier_v9ifd', 'demos_nearest_v9d.npz', '73.0'])
+ main = open(SRC + 'run_hier_experiments.py').read().split('def main():')[1]
+ show("trainer refuses demos and training until the env-v6 settings are set (both topologies): the budget "
+      "(--discounted ablation) or rho / safety cap / demo leaving rule (average reward, R51)",
+diff --git offline_checks/check_pose_rules.py offline_checks/check_pose_rules.py
+index 204dc23..7dadf00 100644
+--- offline_checks/check_pose_rules.py
++++ offline_checks/check_pose_rules.py
+@@ -116,7 +116,7 @@ show("hier env with a rule: the rule's pose is executed (6)", h._ll_predict(np.z
+ root = '/home/eue/agri_ws/src/orange_rl/orange_rl/'
+ diag = open(root + 'run_fulltree_diagnostic.py').read()
+ show("pose-selector evaluator: --baseline random|shortest|fixed, own result names, rule stored",
+-     "kind not in (None, 'random', 'shortest', 'fixed')" in diag and "f'{kind}_pose'" in diag
++     "kind not in (None, 'random', 'shortest', 'fixed', 'oracle')" in diag   # + oracle (N9, a1bfa23) and "f'{kind}_pose'" in diag
+      and 'pose_rule=rule_info' in diag)
+ show("pose-selector evaluator: --occlusion-lambda sets the fruit order, '_lam' in every name",
+      "make_env(EVAL_SEED_BASE, occlusion_lambda=EVAL_LAMBDA)" in diag and diag.count('+ lam_tag') >= 2
+diff --git offline_checks/check_travel_input.py offline_checks/check_travel_input.py
+new file mode 100644
+index 0000000..d6d06b4
+--- /dev/null
++++ offline_checks/check_travel_input.py
+@@ -0,0 +1,180 @@
++#!/usr/bin/env python3
++"""check_travel_input.py -- the pose selector's joint-travel input (2026-11-19, user: "yes go ahead on
++all 3"): 12 more inputs, per pose the joint travel pose_rules.goal_distance computes (the quantity the
++'shortest' rule ranks by), so a learned selector sees what the heuristic it is compared with sees.
++Checks: (1) the values ARE goal_distance (same IK call, validity check, full-turn normalisation), / pi,
++capped, the cap for illegal / IK-less poses, the shortest rule's choice = their argmin; (2) the target is
++restored; (3) the observation layout (28; 40 with travel; 52 with travel + the camera's hidden share, in
++that order), also for the forecast path; (4) off by default, so every existing selector is unchanged;
++(5) the camera trainer turns it on in every arm, --no-travel-input -> _notrav; (6) the high-level loader
++switches it on from the selector's meta and refuses a meta whose obs_dim disagrees with its flags.
++Real code; ROS, Gazebo and MoveIt not needed. Imports the code next to this check (worktree-safe)."""
++import json
++import os
++import subprocess
++import sys
++import tempfile
++
++import numpy as np
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, ROOT)
++from orange_rl import pose_rules as PR  # noqa: E402
++from orange_rl.cluster_full_tree_env import ClusterFullTreeEnv as CFE  # noqa: E402
++from orange_rl.cluster_full_tree_hier_env import ClusterFullTreeHierEnv as H  # noqa: E402
++from orange_rl.cluster_full_tree_perception_env import ClusterFullTreePerceptionEnv as P  # noqa: E402
++
++ok_all = True
++
++
++def show(msg, cond):
++    global ok_all
++    print(('PASS  ' if cond else 'FAIL  ') + msg)
++    ok_all &= bool(cond)
++
++
++Q_NOW = np.array([0.1, -1.2, 1.0, -1.4, -1.57, 0.2])
++FRUIT = [np.array([0.6, 0.3, 0.6], np.float32), np.array([0.4, 0.5, 0.8], np.float32)]
++
++
++def stub(cls):
++    """An env object with the real methods of `cls` and stubbed robot services: the IK 'solution' of
++    pose k for fruit f is a fixed offset from the current posture that depends on k and on the fruit (so
++    a wrong target would show); pose 2 has no IK goal; pose 5's goal fails the validity check; pose 7's
++    goal is one full turn away on joint 6 (the normalisation must fold it back)."""
++    e = object.__new__(cls)
++    e.N_POSES, e.MAX_TOTAL_FRUIT = 12, 20
++    e.JOINT_LIMITS = [2 * np.pi] * 6
++    e.oranges = [dict(pos=p, picked=False, unknown=False) for p in FRUIT]
++    e._joint_positions = Q_NOW.copy()
++    e.target_idx, e.orange_position = 0, FRUIT[0].copy()
++    e.calls = []
++
++    def solve(pose, qx, qy, qz, qw, timeout_sec=1.0, log_debug=True, **kw):
++        k = e._k
++        f = int(np.argmin([np.linalg.norm(e.orange_position - p) for p in FRUIT]))
++        e.calls.append((k, f, timeout_sec))
++        if k == 2:
++            return None
++        q = Q_NOW + 0.05 * (k + 1) * (1 + 2 * f) * np.array([1, -1, 1, -1, 1, -1])
++        if k == 7:
++            q[5] += 2 * np.pi
++        return list(q)
++
++    def cand(k):
++        e._k = k
++        return e.orange_position + np.array([0.22, 0.0, 0.0])
++    e._get_candidate_pose = cand
++    e._get_approach_orientation = lambda pose: (0.0, 0.0, 0.0, 1.0)
++    e._solve_ik_seeded = solve
++    e._goal_config_valid = lambda sol: e._k != 5
++    return e
++
++
++legal = np.ones(13, bool); legal[[3, 9]] = False          # poses 3 and 9 illegal; skip legal
++
++# ── (1) the values are goal_distance ──
++e = stub(H)
++tv = e._ll_travel(0, legal)
++ref = []
++for k in range(12):
++    d = PR.goal_distance(e, k) if legal[k] else np.inf
++    ref.append(min(d / np.pi, H.TRAVEL_CAP) if np.isfinite(d) else H.TRAVEL_CAP)
++show(f"travel = pose_rules.goal_distance / pi for every legal pose (pose 0: {tv[0]:.3f} = {ref[0]:.3f})",
++     tv.shape == (12,) and np.allclose(tv, ref))
++show("the IK call is the shortest rule's (0.6 s timeout, the same per-pose seed path)",
++     all(t == 0.6 for _, _, t in e.calls))
++show(f"no IK goal (pose 2), invalid goal (pose 5), illegal (poses 3, 9) -> the cap {H.TRAVEL_CAP}",
++     all(tv[k] == H.TRAVEL_CAP for k in (2, 3, 5, 9)))
++show(f"a goal one full turn away on joint 6 is folded back (pose 7: {tv[7]:.3f}, not {tv[7] + 2:.3f})",
++     abs(tv[7] - 0.05 * 8 * 6 / np.pi) < 1e-6)
++far = stub(H)
++far._solve_ik_seeded = lambda *a, **k: list(Q_NOW + 3.0)    # 18 rad of travel
++show(f"a very long move is capped ({far._ll_travel(0, legal)[0]:.2f} = {H.TRAVEL_CAP})",
++     far._ll_travel(0, legal)[0] == H.TRAVEL_CAP)
++act, _ = PR.make_pose_rule('shortest', e)
++show(f"the shortest rule's pose ({act(None, legal)}) is the argmin of the travel input over legal poses",
++     act(None, legal) == int(np.argmin(np.where(legal[:12], tv, np.inf))))
++none = np.zeros(13, bool); none[12] = True
++show("no legal pose -> all caps, no IK called", (lambda x: np.all(x == H.TRAVEL_CAP))(stub(H)._ll_travel(0, none)))
++
++# ── (2) target restored; fruit 1 differs from fruit 0 ──
++e = stub(H)
++t1 = e._ll_travel(1, legal)
++show("computing for another fruit restores the current target and its position",
++     e.target_idx == 0 and np.allclose(e.orange_position, FRUIT[0]))
++show("... and uses THAT fruit (its values differ from the current target's)", not np.allclose(t1, tv))
++e.orange_position = None; e.target_idx = None
++show("no target -> all caps", np.all(e._ll_travel(None, legal) == H.TRAVEL_CAP))
++
++# ── (3)-(4) observation layout ──
++orig = CFE._get_observation
++CFE._get_observation = lambda self: np.arange(28, dtype=np.float32)
++try:
++    e = stub(H)
++    e._pose_masks = lambda apply_failed=True: legal
++    show("off by default: the 28-dim observation every existing selector has (class default False)",
++         H.LL_TRAVEL_INPUT is False and e._ll_obs_now().shape == (28,) and e._ll_obs_for(0, legal).shape == (28,))
++    e.LL_TRAVEL_INPUT = True
++    o = e._ll_obs_now()
++    show("LL_TRAVEL_INPUT: 40 inputs, the 28 unchanged, then the 12 travel values of the current target",
++         o.shape == (40,) and np.allclose(o[:28], np.arange(28)) and np.allclose(o[28:], tv))
++    of = e._ll_obs_for(1, legal)
++    show("forecast path (_ll_obs_for): the same 12 values for the fruit asked about, target restored",
++         of.shape == (40,) and np.allclose(of[28:], t1) and e.target_idx == 0)
++    from orange_rl import pose_visibility as PV
++    p = stub(P)
++    p._pose_masks = lambda apply_failed=True: legal
++    p.LL_TRAVEL_INPUT, p.LL_HIDDEN_INPUT = True, True
++    hid = np.linspace(0, 1, 12, dtype=np.float32)
++    orig_h = PV.hidden_corridor_share
++    PV.hidden_corridor_share = lambda env, i: hid
++    try:
++        o = p._ll_obs_now()
++        show("camera + both inputs: 52 = 28, travel (12), hidden share (12), in that order",
++             o.shape == (52,) and np.allclose(o[28:40], tv) and np.allclose(o[40:], hid))
++        p.LL_TRAVEL_INPUT = False
++        show("camera, hidden share only: 40 = 28 + hidden (the layout of L1p before this change)",
++             np.allclose(p._ll_obs_now()[28:], hid) and p._ll_obs_now().shape == (40,))
++    finally:
++        PV.hidden_corridor_share = orig_h
++finally:
++    CFE._get_observation = orig
++
++# ── (5) the camera trainer ──
++base = tempfile.mkdtemp()
++env = dict(os.environ, ORANGE_RL_RESULTS=base, PYTHONPATH=ROOT + ':' + os.environ.get('PYTHONPATH', ''))
++
++
++def tr(argv):
++    c = (f"import sys; sys.argv=['x']+{argv!r}; sys.path.insert(0, {ROOT!r}); "
++         "import orange_rl.train_pose_selector_camera as T; print(T.PREFIX, T.OBS_DIM, T.TRAVEL, T.HIDDEN)")
++    r = subprocess.run([sys.executable, '-c', c], capture_output=True, text=True, env=env, timeout=300)
++    return (r.stdout.strip().splitlines() or [r.stderr[-300:]])[-1]
++
++
++for argv, want in ((['--seeds', '0'], 'lowlevel_v4pt 52 True True'),
++                   (['--direct'], 'lowlevel_v4dpt 52 True True'),
++                   (['--no-hidden-input'], 'lowlevel_v4pt_nohid 40 True False'),
++                   (['--no-camera'], 'lowlevel_v4h 40 True False'),
++                   (['--no-travel-input'], 'lowlevel_v4pt_notrav 40 False True'),
++                   (['--no-camera', '--no-travel-input'], 'lowlevel_v4h_notrav 28 False False')):
++    o = tr(argv)
++    show(f"trainer {' '.join(argv)}: {o}", o == want)
++tsrc = open(os.path.join(ROOT, 'orange_rl/train_pose_selector_camera.py')).read()
++show("trainer: the env flag follows TRAVEL; meta + provenance record travel_input",
++     'u.LL_TRAVEL_INPUT = TRAVEL' in tsrc and 'travel_input=TRAVEL, obs_dim=OBS_DIM' in tsrc
++     and 'travel_input=TRAVEL)' in tsrc)
++
++# ── (6) the high-level loader ──
++rsrc = open(os.path.join(ROOT, 'orange_rl/run_hier_experiments.py')).read()
++show("make_env: meta travel_input switches the input on; an obs_dim that disagrees with the flags is refused",
++     "if meta.get('travel_input'):" in rsrc and 'env.LL_TRAVEL_INPUT = True' in rsrc
++     and "want = 28 + 12 * bool(meta.get('travel_input')) + 12 * bool(meta.get('hidden_input'))" in rsrc)
++res = os.path.expanduser('~/agri_ws/experiment_results/env6-R88')
++metas = [f for f in (os.listdir(res) if os.path.isdir(res) else []) if f.endswith('_selected_meta.json')]
++olds = [json.load(open(os.path.join(res, f))) for f in metas]
++show(f"the existing 6-R88 selectors ({len(metas)}) have no travel_input / obs_dim in their meta -> run unchanged",
++     all(not m.get('travel_input') and m.get('obs_dim') is None for m in olds))
++print('\nALL CHECKS PASSED' if ok_all else '\nSOME CHECKS FAILED')
++sys.exit(0 if ok_all else 1)
+diff --git orange_rl/cluster_full_tree_hier_env.py orange_rl/cluster_full_tree_hier_env.py
+index 67a4243..34b3626 100644
+--- orange_rl/cluster_full_tree_hier_env.py
++++ orange_rl/cluster_full_tree_hier_env.py
+@@ -91,7 +91,19 @@ class ClusterFullTreeHierEnv(ClusterFullTreeSeqBiasEnv):
+     # corridor and failed-pose tests, so "poses still available" is the selector's own mask up to
+     # the IK seed. False = the feature is 0 (the E11 ablation: same network shape, no feedback).
+     LL_FORECAST = True
+-    OPTION_BUDGET = 8       # max low-level primitive steps per option (safety cap)
++    # Joint-travel input (2026-11-19, user: "yes go ahead on all 3"): the pose selector's observation
++    # gets 12 more inputs, per pose how far the joints must move to reach it from the current posture
++    # (pose_rules.goal_distance: the sum of |q_goal - q_now| after the full-turn normalisation, the
++    # exact quantity the 'shortest' rule ranks by), in units of pi rad, capped at TRAVEL_CAP; an illegal
++    # pose or one without a valid IK goal gets the cap. Without it the selector would have to learn the
++    # arm's inverse kinematics to know what the shortest rule computes. Only for selectors trained with
++    # it (meta travel_input; run_hier_experiments.make_env switches it on); off = the 28-dim observation
++    # every earlier selector has. Order of the extra inputs: travel (12), then the camera's hidden-corridor
++    # share (12, perception env, LL_HIDDEN_INPUT). Costs one IK solve + validity check per LEGAL pose
++    # each time the observation is built (wall time only: no robot time is charged, as for the shortest rule).
++    LL_TRAVEL_INPUT = False
++    TRAVEL_CAP = 3.0
++    OPTION_BUDGET = 8      # max low-level primitive steps per option (safety cap)
+     HL_MAX_STEPS  = 60      # max high-level decisions per episode (safety cap; R58: was 30 -- never
+                             # reached so far (env-v5 max 19), but cluster trees carry more fruit)
+ 
+@@ -410,7 +422,30 @@ class ClusterFullTreeHierEnv(ClusterFullTreeSeqBiasEnv):
+             neigh[k * 3:(k + 1) * 3] = (o["pos"] - tgt).astype(np.float32)
+         rem = np.float32(sum(1 for o in self.oranges if not o["picked"] and not o.get("unknown"))
+                          / float(self.MAX_TOTAL_FRUIT))
+-        return np.concatenate([tgt, joints, feas, neigh, [rem]]).astype(np.float32)
++        obs = np.concatenate([tgt, joints, feas, neigh, [rem]]).astype(np.float32)
++        if not self.LL_TRAVEL_INPUT:
++            return obs
++        return np.concatenate([obs, self._ll_travel(i, pose_mask)]).astype(np.float32)
++
++    def _ll_travel(self, i, pose_mask):
++        """The 12 joint-travel inputs for fruit i (see LL_TRAVEL_INPUT): pose_rules.goal_distance of
++        every pose legal in pose_mask, / pi, capped; the cap for the rest. Restores the target."""
++        from orange_rl.pose_rules import goal_distance
++        out = np.full(self.N_POSES, self.TRAVEL_CAP, dtype=np.float32)
++        legal = np.flatnonzero(np.asarray(pose_mask[:self.N_POSES], dtype=bool))
++        if i is None or not len(legal):
++            return out
++        saved = (self.target_idx, self.orange_position)
++        try:
++            self.target_idx = i
++            self.orange_position = np.asarray(self.oranges[i]["pos"], dtype=np.float32)
++            for k in legal:
++                d = goal_distance(self, int(k))
++                if np.isfinite(d):
++                    out[k] = min(d / np.pi, self.TRAVEL_CAP)
++        finally:
++            self.target_idx, self.orange_position = saved
++        return out
+ 
+     def _ll_forecasts(self, idxs):
+         """{fruit: forecast} = the frozen pose selector's best Q over its legal actions for each
+@@ -516,9 +551,13 @@ class ClusterFullTreeHierEnv(ClusterFullTreeSeqBiasEnv):
+ 
+     # ── frozen low-level policy: masked-greedy pose selection ──
+     def _ll_obs_now(self):
+-        """The pose selector's observation for the CURRENT target (28-dim; the perception env
+-        appends the hidden-corridor input when LL_HIDDEN_INPUT is set, L1p)."""
+-        return ClusterFullTreeEnv._get_observation(self)
++        """The pose selector's observation for the CURRENT target (28-dim; + the joint-travel input
++        when LL_TRAVEL_INPUT is set; the perception env then appends the hidden-corridor input when
++        LL_HIDDEN_INPUT is set, L1p)."""
++        obs = ClusterFullTreeEnv._get_observation(self)
++        if not self.LL_TRAVEL_INPUT:
++            return obs
++        return np.concatenate([obs, self._ll_travel(self.target_idx, self._pose_masks())]).astype(np.float32)
+ 
+     def _ll_predict(self, ll_obs, ll_mask):
+         rule = getattr(self, '_pose_rule', None)    # heuristic pose rule (pose_rules.py, L1-RQ1h);
+diff --git orange_rl/run_hier_experiments.py orange_rl/run_hier_experiments.py
+index f8f509b..fd6d3b9 100644
+--- orange_rl/run_hier_experiments.py
++++ orange_rl/run_hier_experiments.py
+@@ -376,6 +376,13 @@ def make_env(seed, ll_model, perception=None):
+             raise SystemExit(f'[low level] {os.path.basename(LOW_LEVEL_CKPT)} was trained under the camera with '
+                              f'the hidden-corridor input; it runs only with --perception')
+         env.LL_HIDDEN_INPUT = True
++    if meta.get('travel_input'):             # 2026-11-19: a pose selector trained with the joint-travel input
++        env.LL_TRAVEL_INPUT = True
++    if meta.get('obs_dim') is not None:      # the selector must see exactly the inputs it was trained on
++        want = 28 + 12 * bool(meta.get('travel_input')) + 12 * bool(meta.get('hidden_input'))
++        if int(meta['obs_dim']) != want:
++            raise SystemExit(f'[low level] {os.path.basename(LOW_LEVEL_CKPT)}: meta obs_dim {meta["obs_dim"]} '
++                             f'but its input flags give {want}')
+     if perception:                           # Q17 contact rule (see TOUCH above)
+         env.CONTACT_RULE = 'severity' if TOUCH else 'old'
+         env.TOUCH_DISCOVERY = TOUCH
+diff --git orange_rl/train_pose_selector_camera.py orange_rl/train_pose_selector_camera.py
+index 45e7155..15d95f8 100644
+--- orange_rl/train_pose_selector_camera.py
++++ orange_rl/train_pose_selector_camera.py
+@@ -27,7 +27,10 @@ as AlignedLowLevel does.
+ 
+ WHAT IS NEW: (1) the camera; (2) LL_HIDDEN_INPUT: 12 more inputs, per pose the share of its
+ corridor the camera cannot see (pose_visibility.py); --no-hidden-input trains without them (the
+-gated ablation). (3) snapshots every 1,000 steps (passive; for the R65 question of whether more
++gated ablation). (2b) LL_TRAVEL_INPUT (2026-11-19, user: "yes go ahead on all 3"): 12 more inputs,
++per pose the joint travel the 'shortest' rule ranks by (cluster_full_tree_hier_env._ll_travel), ON in
++every arm (A, B, C) so the hidden-input contrast stays clean; --no-travel-input trains without them
++(-> ..._notrav; optional ablation). (3) snapshots every 1,000 steps (passive; for the R65 question of whether more
+ training helps).
+ 
+ Run (Gazebo + MoveIt up; under scripts/supervise.sh for restarts, resumes from the last checkpoint):
+@@ -37,6 +40,7 @@ Run (Gazebo + MoveIt up; under scripts/supervise.sh for restarts, resumes from t
+   ... --no-camera                             control A: same world, FULL knowledge -> lowlevel_v4h / v4dh
+       (A is selected best-vs-final in its own training world, full knowledge, as lowlevel_v4 was;
+        every arm is COMPARED under the camera with run_hier_eval_only.py --perception --arms nearest)
++  ... --no-travel-input                       without the joint-travel input -> ..._notrav (any arm)
+   ... --smoke                                                      300 steps, 3 eval trees, fresh
+ """
+ import json
+@@ -70,6 +74,7 @@ def _arg(name, default):
+ DIRECT = RH.DIRECT
+ SMOKE = '--smoke' in sys.argv
+ HIDDEN = CAMERA and '--no-hidden-input' not in sys.argv     # no camera -> no hidden-corridor input
++TRAVEL = '--no-travel-input' not in sys.argv                # joint-travel input, every arm (2026-11-19)
+ SEEDS = [int(v) for v in str(_arg('--seeds', '0')).split(',')]
+ TOTAL = 300 if SMOKE else FK.TOTAL_TIMESTEPS
+ SAVE_FREQ = 100 if SMOKE else FK.SAVE_FREQ
+@@ -78,13 +83,14 @@ EVAL_TREES = 3 if SMOKE else 30
+ TRAIN_SEED_BASE = 60_000          # training trees (validation 9000-9029, test 9100-9189 never used)
+ HP = dict(FK.HYPERPARAMS)
+ N_POSES = 12
+-OBS_DIM = 28 + (N_POSES if HIDDEN else 0)
++OBS_DIM = 28 + (N_POSES if TRAVEL else 0) + (N_POSES if HIDDEN else 0)
+ 
+ OUT_DIR = _paths.results_root()
+ # names: pt = trained under the camera (severity contact rule), h = trained in the hierarchical world with
+-# full knowledge (control A); _nohid = camera without the hidden-corridor input (control B)
++# full knowledge (control A); _nohid = camera without the hidden-corridor input (control B);
++# _notrav = without the joint-travel input (2026-11-19)
+ PREFIX = ('lowlevel_smoke_v4' if SMOKE else 'lowlevel_v4') + ('d' if DIRECT else '') + ('pt' if CAMERA else 'h') \
+-    + ('_nohid' if CAMERA and not HIDDEN else '')
++    + ('_nohid' if CAMERA and not HIDDEN else '') + ('' if TRAVEL else '_notrav')
+ TB_DIR = os.path.join(OUT_DIR, f'tb_{PREFIX}')
+ 
+ 
+@@ -156,6 +162,7 @@ def make_env(seed):
+     env = RH.make_env(seed, None, perception=CAMERA)  # nearest-first world, as the rule evaluation
+     u = env.unwrapped
+     u.LL_HIDDEN_INPUT = HIDDEN
++    u.LL_TRAVEL_INPUT = TRAVEL
+     u.LL_FORECAST = False                           # the high level is a rule here: no forecast
+     u.LL_FREE_SKIP = True                           # v4: drop always legal (R54)
+     return env
+@@ -183,7 +190,7 @@ def run_tree(env, rule, seed):
+ def meta_for(stem, rho_fn, extra=None):
+     m = dict(model=os.path.basename(stem), objective='average_reward', free_skip=True,
+              topology='direct' if DIRECT else 'basket', perception=CAMERA,
+-             contact_rule='severity' if CAMERA else None, hidden_input=HIDDEN, obs_dim=OBS_DIM,
++             contact_rule='severity' if CAMERA else None, hidden_input=HIDDEN, travel_input=TRAVEL, obs_dim=OBS_DIM,
+              trained_with=('nearest-first under the camera (L1p)' if CAMERA else
+                            'nearest-first in the hierarchical env, full knowledge (L1p control A)'),
+              rho_fruit_per_h=3600.0 * rho_fn.rho, rho0_fruit_per_h=FK.RHO0_FRUIT_PER_H,
+@@ -215,7 +222,8 @@ def train(seed):
+         st = json.load(open(state_f))
+         print(f'  RESUME at {st["t"]}/{TOTAL} (tree {st["k"]})', flush=True)
+     else:
+-        provenance.stamp(best, prefix=PREFIX, seed=seed, direct=DIRECT, perception=CAMERA, hidden_input=HIDDEN)
++        provenance.stamp(best, prefix=PREFIX, seed=seed, direct=DIRECT, perception=CAMERA, hidden_input=HIDDEN,
++                         travel_input=TRAVEL)
+         torch.manual_seed(seed)
+         np.random.seed(seed)
+         model = MaskedDQN('MlpPolicy', dummy, gamma=FK.FIXED_GAMMA, seed=seed,
+@@ -306,7 +314,8 @@ def main():
+     os.makedirs(OUT_DIR, exist_ok=True)
+     print(f'=== L1p {PREFIX}: pose selector trained {"under the camera" if CAMERA else "with FULL knowledge"} in '
+           f'the hierarchical world ({"direct" if DIRECT else "basket"}, hidden-corridor input '
+-          f'{"ON" if HIDDEN else "OFF"}, obs {OBS_DIM}), {TOTAL} primitives ===', flush=True)
++          f'{"ON" if HIDDEN else "OFF"}, joint-travel input {"ON" if TRAVEL else "OFF"}, obs {OBS_DIM}), '
++          f'{TOTAL} primitives ===', flush=True)
+     for seed in SEEDS:
+         res_f = os.path.join(OUT_DIR, f'results_{PREFIX}_seed{seed}.json')
+         if os.path.exists(res_f) and not SMOKE:

@@ -1,0 +1,10 @@
+{
+ "env_revision": "6-R88",
+ "written": "2026-11-19 22:34:04",
+ "prefix": "hier_smokeifd",
+ "seed": 0,
+ "objective": "average_reward",
+ "low_level": "lowlevel_v4d_ft_lambda0.0_seed0_selected",
+ "obs_dim": 329,
+ "n_actions": 21
+}

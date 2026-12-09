@@ -1,0 +1,2 @@
+2026-11-15 16:31:41 chain started (pid 592451); waiting for the N0r chain (pid 590557)
+2026-11-15 16:32:03 STOPPED by agri-ws-17: the other session will fix measure_net_floor.py only after N1 (no src edits tonight); replaced by chain_n1c_r85.sh (gates on the smokes only, R86 tomorrow)
