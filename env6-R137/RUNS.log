@@ -41,3 +41,8 @@
 2026-12-08 16:36:22  train_pose_selector_contact.py  --seeds 0 --perception  commit ddd896e
 2026-12-08 21:21:57  train_pose_selector_contact.py  --direct --seeds 0 --perception  commit ddd896e
 2026-12-09 02:01:59  train_pose_selector_contact.py  --direct --seeds 0 --perception  commit ddd896e
+2026-12-09 17:02:45  run_contact_eval.py  --perception --trees 60 --arms nearest --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4pt_contact_lambda0.0_seed0_final  commit 92fbe21
+2026-12-09 18:26:12  run_contact_eval.py  --perception --direct --trees 60 --arms nearest --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final  commit 92fbe21
+2026-12-11 14:18:07  run_wrist_contact_eval.py  --perception --smoke --arms nearest --pose-rule shortest --policies-from 6-R88  commit 10b211d
+2026-12-11 14:23:40  run_wrist_contact_eval.py  --perception --direct --smoke --arms nearest --pose-rule shortest --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4d_ft_lambda0.0_seed0_selected --policies-from 6-R88  commit 10b211d
+2026-12-11 14:52:42  run_order_contact_eval.py  --perception --smoke --arms nearest --pose-rule shortest --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4pt_contact_lambda0.0_seed0_final --forecast rule  commit f41979d

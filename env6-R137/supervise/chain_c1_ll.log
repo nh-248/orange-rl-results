@@ -5,3 +5,14 @@
 2026-12-08 16:35:50 START train_c1_ll_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_c1_ll_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_pose_selector_contact.py --seeds 0
 2026-12-08 21:19:24 END train_c1_ll_b: supervise exit code 0
 2026-12-08 21:21:24 START train_c1_ll_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh train_c1_ll_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_pose_selector_contact.py --direct --seeds 0
+2026-12-09 17:00:11 END train_c1_ll_d: supervise exit code 0
+meta /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4pt_contact_lambda0.0_seed0_final_meta.json: hidden True travel True env 6-R137 objective C1 rho_is marketable fruit per second
+meta /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final_meta.json: hidden True travel True env 6-R137 objective C1 rho_is marketable fruit per second
+2026-12-09 17:00:11 training PASS (END models present; C1, inputs on, 6-R137)
+2026-12-09 17:02:12 START c1_ll_b: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_ll_b python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --trees 60 --arms nearest --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4pt_contact_lambda0.0_seed0_final
+2026-12-09 18:23:45 END c1_ll_b: supervise exit code 0
+2026-12-09 18:23:45 health limits PASS c1_ll_b (env6-R137/analysis/auto_c1_ll_b.txt)
+2026-12-09 18:25:45 START c1_ll_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh c1_ll_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_contact_eval.py --perception --direct --trees 60 --arms nearest --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final
+2026-12-09 19:40:46 END c1_ll_d: supervise exit code 0
+2026-12-09 19:40:46 health limits PASS c1_ll_d (env6-R137/analysis/auto_c1_ll_d.txt)
+2026-12-09 19:40:46 chain_c1_ll done: C1 pose selector trained and evaluated -> STOP; the frozen win rule (c1_win_rule.py) is read and logged

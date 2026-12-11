@@ -1,0 +1,4 @@
+arm,seed,n_reach,picked,clear_budget,failed_plans,start_rejected,retry_ok,retry_gave_up,deposit_failed,tree_fallback,failed_option_frac,wall_s,counters
+nearest,9000,5,4,0.6,0,0,0,0,0,0,0.2,56.4,"{""episodes"": 1, ""trees"": 1, ""scene_objects_purged"": 31, ""settle_checks"": 16, ""retreat_ok"": 4, ""settle_waits"": 4, ""settle_wait_ms"": 224, ""deposit_ok"": 4, ""tree_fallback"": 0}"
+nearest,9001,4,1,0.0,0,0,0,0,0,0,0.714,72.1,"{""episodes"": 1, ""trees"": 1, ""scene_objects_purged"": 53, ""settle_checks"": 11, ""deposit_ok"": 1, ""contact_reverse_ok"": 3, ""retreat_skipped"": 1, ""tree_fallback"": 0}"
+nearest,9002,6,5,0.667,0,0,0,0,0,0,0.0,105.6,"{""episodes"": 1, ""trees"": 1, ""scene_objects_purged"": 65, ""settle_checks"": 26, ""retreat_ok"": 5, ""settle_waits"": 5, ""settle_wait_ms"": 269, ""deposit_ok"": 5, ""contact_reverse_ok"": 3, ""tree_fallback"": 0}"

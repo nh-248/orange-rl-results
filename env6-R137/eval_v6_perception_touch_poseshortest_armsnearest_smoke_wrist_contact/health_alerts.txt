@@ -1,0 +1,2 @@
+2026-12-11 14:20:33 nearest tree 9001: 67% of options failed
+2026-12-11 14:21:42 nearest tree 9002: 50% of options failed
