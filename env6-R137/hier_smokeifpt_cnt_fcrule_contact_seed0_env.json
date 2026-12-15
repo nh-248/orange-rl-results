@@ -1,0 +1,10 @@
+{
+ "env_revision": "6-R137",
+ "written": "2026-12-11 15:37:17",
+ "prefix": "hier_smokeifpt_cnt_fcrule_contact",
+ "seed": 0,
+ "objective": "average_reward",
+ "low_level": "lowlevel_v4pt_contact_lambda0.0_seed0_final",
+ "obs_dim": 329,
+ "n_actions": 21
+}

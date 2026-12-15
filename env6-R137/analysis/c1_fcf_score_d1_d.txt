@@ -1,0 +1,14 @@
+/home/eue/agri_ws/src/orange_rl/orange_rl/run_fcf_eval.py:224: RuntimeWarning: invalid value encountered in scalar divide
+  return np.array([c / p if p else np.nan, top1 / n, chance / n, reg / n])
+/home/eue/.local/lib/python3.10/site-packages/numpy/lib/nanfunctions.py:1563: RuntimeWarning: All-NaN slice encountered
+  return function_base._ureduce(a,
+== F-CF score: /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4dpt_contact_final_order_fclive_k3_contact/fcf_d1.json
+   58 trees with >= 2 same-state candidates; rho 155.4 fruit/h
+  a_live    ranking  62.5% (57.1 to 68.3) | top-1  43.1% (chance 31.2%) | regret 0.137 fruit (0.079 to 0.205)
+  a_best    ranking  61.6% (56.3 to 67.6) | top-1  46.6% (chance 31.2%) | regret 0.152 fruit (0.076 to 0.245)
+  a_rule    ranking   nan% (nan to nan) | top-1   nan% (chance nan%) | regret nan fruit (nan to nan)
+  b_legal   ranking  54.4% (47.9 to 61.1) | top-1  43.1% (chance 31.2%) | regret 0.218 fruit (0.127 to 0.323)
+  b_short   ranking  49.9% (43.5 to 56.7) | top-1  27.6% (chance 31.2%) | regret 0.281 fruit (0.185 to 0.387)
+  nearest   ranking   nan% (nan to nan) | top-1  34.5% (chance 31.2%) | regret 0.323 fruit (0.228 to 0.424)
+  repeat ceiling (rep 0 vs rep 1 realized gains, same candidates):
+  repeat    ranking  59.2% (51.4 to 68.8) | top-1   0.0% (chance 0.0%) | regret 0.000 fruit (0.000 to 0.000)

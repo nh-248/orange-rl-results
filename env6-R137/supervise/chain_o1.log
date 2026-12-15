@@ -1,2 +1,5 @@
 2026-12-11 14:38:54 chain started (pid 312385); waiting for merge_order_c1.sh
 2026-12-11 14:58:54 HOLD: merge_order_c1.sh stopped (agri-ws-17 / the user decides)
+2026-12-11 15:17:38 RELAUNCH (agri-ws-17): the HOLD was the merge smoke's forecast_check bug (fixed 33fef8e); merge smokes rerun
+2026-12-11 15:17:38 chain started (pid 320068); waiting for merge_order_c1.sh
+2026-12-11 15:19:56 HOLD: paused by the user before the calibration run ("confer with the other session about the mathematics and logic of this"); relaunch only on the user's go (agri-ws-17 / the user decides)

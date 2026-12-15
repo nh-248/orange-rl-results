@@ -1,0 +1,9 @@
+arm,executions,start_rejections,start_in_collision,rejection_rate
+nearest,407,0,0,0.0000
+model:hier_v9ifdpt_cnt_fclive_k3_plsel_contact_seed0.zip:1797251897,373,0,0,0.0000
+model:hier_v9ifdpt_cnt_fclive_k3_plsel_contact_final_seed0.zip:1797259804,361,0,0,0.0000
+model:hier_v9ifdpt_cnt_fclive_k3_plsel_contact_snap_seed0_step1000.zip:1797192909,391,0,0,0.0000
+model:hier_v9ifdpt_cnt_fclive_k3_plsel_contact_snap_seed0_step2000.zip:1797209330,429,0,0,0.0000
+model:hier_v9ifdpt_cnt_fclive_k3_plsel_contact_snap_seed0_step3000.zip:1797226168,391,0,0,0.0000
+model:hier_v9ifdpt_cnt_fclive_k3_plsel_contact_snap_seed0_step4000.zip:1797243892,381,0,0,0.0000
+model:hier_v9ifdpt_cnt_fclive_k3_plsel_contact_snap_seed0_step5000.zip:1797259804,361,0,0,0.0000

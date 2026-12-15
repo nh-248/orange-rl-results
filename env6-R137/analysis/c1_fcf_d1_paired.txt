@@ -1,0 +1,5 @@
+== F-CF d1 PAIRED (fruit to fruit, the selector executing, K 3): 58 trees; /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4dpt_contact_final_order_fclive_k3_contact/fcf_d1.json
+  ranking a_live - b_legal: +8.1 pts (95% +1.1 to +14.9)
+  ranking a_live - a_best: +0.9 pts (95% -4.4 to +6.0)
+  regret(nearest) - regret(a_live): +0.186 fruit per first decision (95% +0.099 to +0.279)
+  on the same 28 repeated trees: a_live ranking vs rep-0 55.7% - repeat ceiling 59.2% = -3.4 pts (95% -14.1 to +8.8)

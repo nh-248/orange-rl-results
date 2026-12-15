@@ -1,0 +1,3 @@
+2026-12-15 10:03:01 chain started (pid 714232); K = 3; waiting for chain_o2 done
+2026-12-15 10:07:44 stopped while waiting in step 0 (pid 714232) to add agri-ws-54's two fixes (full kill list on the 137 path; deadline exit in the chain_o2 wait); relaunched
+2026-12-15 10:07:44 chain started (pid 715000); K = 3; waiting for chain_o2 done

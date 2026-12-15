@@ -1,0 +1,26 @@
+{
+ "objective": {
+  "objective_revision": "C1",
+  "contact_weights": {
+   "firm": 0.3,
+   "wood": 0.125,
+   "brush": 0.025
+  },
+  "motion_log_version": 2,
+  "metric": "marketable fruit/h = (picks - cost) * 3600 / sum(T + tau)",
+  "events": "firm = contact_log firm + carry_wood_contacts; wood = wood_contact_log approach/envelope; brush = contact_log not firm"
+ },
+ "forecast_mode": "rule",
+ "pose_rule": "shortest",
+ "low_level": "/home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4pt_contact_lambda0.0_seed0_final",
+ "network": "SetDQNPolicyCount",
+ "cycle": "basket",
+ "rho_fruit_per_h": 124.8,
+ "rho_is": "marketable fruit per hour",
+ "time_cap_s": 363,
+ "demo_leave_rule": "never",
+ "demo_file": "/home/eue/agri_ws/experiment_results/env6-R137/demos_nearest_v9pt_shortest_fcrule_contact_smoke.npz",
+ "objective_kind": "average_reward",
+ "gamma_per_10s": null,
+ "forecast_log_version": 1
+}

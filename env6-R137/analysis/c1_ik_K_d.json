@@ -1,0 +1,14 @@
+{
+ "cycle": "d",
+ "K": 3,
+ "rule": "R150 / agri-ws-54 pre-set: K = 1 if var_between / (var_between + var_within) >= 0.9 (one replay), else K = 3",
+ "reliability_selector_maxQ_K1": 0.857,
+ "reliability_K3": 0.947,
+ "decisions": 13,
+ "source": "env6-R137/supervise/diag_ik_d (diag_ik_draws.py, 3 trees, pass L = the C1 selector executing), 2026-12-11",
+ "replay_faithfulness_small_sample": {
+  "exec_match_pct": 71.4,
+  "self_match_pct": 85.7,
+  "note": "3 trees only; the Q10 gate re-checks it on 120 trees"
+ }
+}

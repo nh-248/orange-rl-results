@@ -19,13 +19,16 @@ RULE B (per gamma arm, per cycle): g<G> - main. DIFFERS if |point| >= 10 AND the
 RULE C (per cycle): main - e11 >= +4 marketable fruit/h AND CI lower bound > 0 -> "the lower -> upper feedback loop
   pays" (seed 1 for both arms, the claim as Rule B). Otherwise "no effect of the forecast larger than ~MDE". Rule C is
   NOT run if the Q10 gate switched the forecast off (main would equal e11).
-GATES (abort): META env 6-R137, objective C1 frozen weights, motion log >= 2, pose_rule shortest, order_c1 forecast mode
+v2 (2026-12-12, RE-FROZEN before any data, replacing 983509c7): the pose level is the C1 SELECTOR (ledger R150: no
+  pose_rule, low_level = the cycle's C1 END); names carry _k<K>_plsel; rho = c1_order_constants_<c>.json; main's halves
+  are Rule A's o1_val_<c> + o1_val_<c>_x; harvest (CI) and the abandonment break-even c* are printed (user 2026-12-11).
+GATES (abort): META env 6-R137, objective C1 frozen weights, motion log >= 2, the selector executing, order_c1 forecast mode
   (main and g<G>: the Q10 mode; e11: off), the 120 seeds exactly, n_reach identical across arms, cost recomputed (1e-9).
   MODEL = TRAINING (agri-ws-54 review): META order_c1.models = hier_v9if[g][d]pt_cnt_fc<mode>[_g<G>]_contact and its
-  sidecar <models>_c1_meta.json: forecast_mode, network SetDQNPolicyCount, objective_kind, gamma_per_10s = G, and rho
-  124.8 / 156.6 for the average-reward arms.
+  sidecar <models>_c1_meta.json: forecast_mode, forecast_k, pose_level selector, network SetDQNPolicyCount,
+  objective_kind, gamma_per_10s = G, and rho = c1_order_constants_<c>.json for the average-reward arms.
 MAIN's model and runs: its selection is Rule A's (c1_order_selection_<c>.json, one file); its 9000-9059 half is Rule A's
-  o1_val_<c> (the same model on the same trees); only the 9400-9459 half is new (o1_main_<c>_x). Snapshot arms
+  o1_val_<c> + o1_val_<c>_x (Rule A's runs: the same model on the same 120 trees; no new run). Snapshot arms
   s<seed>@<step>, one seed per run.
 Q10 off -> the main learner IS e11 (Rule C not run); in Rule B main then carries forecast 'off' as e11 does.
 Usage: c1_order_rule_bc.py select <tag> b|d   |   c1_order_rule_bc.py B b|d   |   c1_order_rule_bc.py C b|d   |
@@ -61,13 +64,22 @@ def q10_mode(cyc):
     return json.load(open(AN + f'c1_q10_gate_{cyc}.json')).get('forecast_mode')
 
 
+def q10_K(cyc):
+    return int(json.load(open(AN + f'c1_q10_gate_{cyc}.json'))['K'])
+
+
+END = dict(b='lowlevel_v4pt_contact_lambda0.0_seed0_final', d='lowlevel_v4dpt_contact_lambda0.0_seed0_final')
+
+
 def check_meta(run, D, cyc, mode):
     m = D.get('meta') or {}
     ob = m.get('objective') or {}
     assert m.get('env_revision') == '6-R137', (run, m.get('env_revision'))
     assert ob.get('objective_revision') == 'C1' and ob.get('contact_weights') == FROZEN_W, (run, ob)
-    assert int(ob.get('motion_log_version', 1)) >= 2 and m.get('pose_rule') == 'shortest', run
-    assert (m.get('order_c1') or {}).get('forecast_mode') == mode, (run, m.get('order_c1'), mode)
+    assert int(ob.get('motion_log_version', 1)) >= 2, run
+    assert 'pose_rule' not in m and m.get('low_level') == END[cyc], (run, m.get('pose_rule'), m.get('low_level'))
+    oc = m.get('order_c1') or {}
+    assert oc.get('forecast_mode') == mode and oc.get('forecast_k') == q10_K(cyc), (run, oc, mode)
     assert ('direct' in curves_file(run)) == (cyc == 'd'), run
 
 
@@ -79,14 +91,14 @@ def rows_of(c):
         assert abs(k - float(pc['contact_cost'])) < 1e-9, (e['seed'], k)
         wood = sum(1 for x in (pc.get('wood_contact_log') or [])
                    if x.get('where') in ('approach', 'envelope') and set(x.get('kinds') or []) & {0, 1})
-        out.append((float(e['outcomes']['picked']), k, float(e['ep_time']) + TAU, float(e['n_reach']),
-                    float(CA.contact_events(pc)[0] + wood)))
+        pk, nr = float(e['outcomes']['picked']), float(e['n_reach'])
+        out.append((pk, k, float(e['ep_time']) + TAU, nr, float(CA.contact_events(pc)[0] + wood), max(nr - pk, 0.0)))
     return out
 
 
 def stats(a, idx=None):
-    p, k, t, r, g = (a if idx is None else a[idx]).sum(axis=0)
-    return np.array([p * 3600 / t, (p - k) * 3600 / t, p / r, 100.0 * g / p])
+    p, k, t, r, g, left = (a if idx is None else a[idx]).sum(axis=0)
+    return np.array([p * 3600 / t, (p - k) * 3600 / t, p / r, 100.0 * g / p, left * 3600 / t])
 
 
 def mode_of(tag, cyc):
@@ -110,20 +122,22 @@ def check_model(run, D, tag, cyc):
     mode, g = mode_of(tag, cyc), gamma_of(tag)
     models = ((D.get('meta') or {}).get('order_c1') or {}).get('models')
     want = ('hier_v9if' + ('g' if g else '') + ('d' if cyc == 'd' else '') + 'pt_cnt_fc' + mode
-            + (f'_g{g}' if g else '') + '_contact')
+            + f'_k{q10_K(cyc)}_plsel' + (f'_g{g}' if g else '') + '_contact')
     assert models == want, (run, models, want)
     m = json.load(open(BASE + f'{models}_c1_meta.json'))
-    assert m['forecast_mode'] == mode and m['network'] == 'SetDQNPolicyCount', (run, m)
+    assert m['forecast_mode'] == mode and m['network'] == 'SetDQNPolicyCount' and m['pose_level'] == 'selector', (run, m)
+    assert int(m['forecast_k']) == q10_K(cyc), (run, m)
     assert m['objective_kind'] == ('discounted' if g else 'average_reward'), (run, m)
     assert m['gamma_per_10s'] == (float(g) if g else None), (run, m)
     if not g:
-        assert m['rho_fruit_per_h'] == dict(b=124.8, d=156.6)[cyc], (run, m)
+        const = json.load(open(AN + f'c1_order_constants_{cyc}.json'))
+        assert abs(float(m['rho_fruit_per_h']) - float(const['rho_fruit_per_h'])) < 1e-9, (run, m, const)
 
 
 def load_arm(tag, cyc):
     arm, mode = selected_arm(tag, cyc), mode_of(tag, cyc)
     rows, reach, seeds = [], [], []
-    runs = (f'o1_val_{cyc}', f'o1_main_{cyc}_x') if tag == 'main' else (f'o1_{tag}_{cyc}', f'o1_{tag}_{cyc}_x')
+    runs = (f'o1_val_{cyc}', f'o1_val_{cyc}_x') if tag == 'main' else (f'o1_{tag}_{cyc}', f'o1_{tag}_{cyc}_x')
     for run in runs:
         p = curves_file(run)
         if p is None:
@@ -161,6 +175,17 @@ def select(tag, cyc):
     print(f'  SELECTED {tag} {cyc}: {best[1]}')
 
 
+def cstar_text(d, slope):
+    """The break-even abandonment cost WITH its direction (agri-ws-54): marketable_c difference = d - c * slope."""
+    if slope == 0 or d == 0 or np.sign(d) != np.sign(slope):
+        return f'break-even c*: no flip in c >= 0 (difference {d:+.1f}, left-behind rate difference {slope:+.2f} per h)'
+    c = d / slope
+    where = 'in [0, 1]' if c <= 1 else 'beyond 1 fruit per left-behind fruit'
+    if d > 0:
+        return f"break-even c* = {c:.2f} ({where}): the learner's lead VANISHES for c > c*"
+    return f'break-even c* = {c:.2f} ({where}): the learner LEADS for c > c*'
+
+
 def compare(A, Bm, label):
     (a, ra), (b, rb) = A, Bm
     assert ra == rb, 'n_reach differs across arms'
@@ -170,7 +195,8 @@ def compare(A, Bm, label):
     lo, hi = np.percentile(bs, [2.5, 97.5], axis=0)
     mde = 2.8 * bs[:, 1].std()
     print(f'  {label}: marketable {d[1]:+6.1f} [{lo[1]:+6.1f}, {hi[1]:+6.1f}] (MDE80 {mde:.1f})  fruit/h {d[0]:+6.1f}  '
-          f'harvest {100 * d[2]:+5.1f} pts  G {d[3]:+5.1f}')
+          f'HARVEST {100 * d[2]:+5.1f} pts [{100 * lo[2]:+5.1f}, {100 * hi[2]:+5.1f}]  G {d[3]:+5.1f}\n    abandonment '
+          + cstar_text(d[1], d[4]))
     return d[1], lo[1], hi[1], mde
 
 

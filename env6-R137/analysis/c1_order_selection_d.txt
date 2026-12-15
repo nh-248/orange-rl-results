@@ -1,0 +1,6 @@
+  [direct] s0@1000: marketable 153.8 on the selection trees
+  [direct] s0@2000: marketable 154.6 on the selection trees
+  [direct] s0@3000: marketable 155.3 on the selection trees
+  [direct] s0@4000: marketable 164.2 on the selection trees
+  [direct] s0@5000: marketable 150.8 on the selection trees
+  SELECTED [direct] seed 0: s0@4000 (marketable 164.2)

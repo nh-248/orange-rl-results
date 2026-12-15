@@ -1,0 +1,7 @@
+== o1_cal_d_x [camera] [direct] 6-R137; file /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_x_contact/eval_curves_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_x_contact.json
+   meta: low level lowlevel_v4dpt_contact_lambda0.0_seed0_final, pose rule learned, policies_from None
+   nearest   fruit/h  168.9  picks/tree 3.88
+             ended-by-contact 5  wood 42  brushes 105  stops 46 (reversed ok 46)  plan_fail 18 | instant plan failures 0  settle failed 0  fallbacks 0  zero-pick trees 2  onsets 0
+   lam1.0    fruit/h  155.1  picks/tree 3.50
+             ended-by-contact 9  wood 40  brushes 101  stops 52 (reversed ok 52)  plan_fail 21 | instant plan failures 1  settle failed 0  fallbacks 0  zero-pick trees 4  onsets 0
+HEALTH LIMITS: PASS

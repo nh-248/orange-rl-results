@@ -1,0 +1,47 @@
+{
+ "forecast_mode": "live",
+ "why": "live's consecutive-pair ranking lower bound > 50%",
+ "K": 3,
+ "results": {
+  "live": {
+   "ranking": 0.6425438596491229,
+   "lo": 0.594170403587444,
+   "hi": 0.6908723123349678,
+   "pairs": 456,
+   "all_pairs": 0.6655027932960894
+  },
+  "best": {
+   "ranking": 0.6359649122807017,
+   "lo": 0.5905345359727544,
+   "hi": 0.6811926605504587,
+   "pairs": 456,
+   "all_pairs": 0.6236033519553073
+  },
+  "b_legal": {
+   "ranking": 0.5350877192982456,
+   "lo": 0.49276784489557973,
+   "hi": 0.5780919536334055,
+   "pairs": 456,
+   "all_pairs": 0.5272346368715084
+  },
+  "b_short": {
+   "ranking": 0.625,
+   "lo": 0.5796766743648961,
+   "hi": 0.6701884177404853,
+   "pairs": 456,
+   "all_pairs": 0.6183659217877095
+  }
+ },
+ "attempts": 582,
+ "sanity": {
+  "N": 582,
+  "diff": 0.003436426116838488,
+  "lo": -0.0324913198638789,
+  "hi": 0.03951939570984557
+ },
+ "cycle": "d",
+ "curves": [
+  "/home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_contact/eval_curves_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_contact.json",
+  "/home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_x_contact/eval_curves_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_x_contact.json"
+ ]
+}

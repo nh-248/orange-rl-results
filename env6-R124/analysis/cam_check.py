@@ -30,16 +30,29 @@ EXPECT = {'cam_rules_b': {'nearest', 'quickest', 'easiest', 'lam0.5', 'lam1.0', 
           'cam_rules_d': {'nearest', 'quickest', 'easiest', 'lam0.5', 'lam1.0', 'keystone', 'random', 'tsp'}}
 # (the rules-run lead column uses the rules run of the SAME revision folder; absent there -> no lead column)
 EXPECT['c1_rules_b'] = EXPECT['cam_rules_b']; EXPECT['c1_rules_d'] = EXPECT['cam_rules_d']   # C1 re-runs (2026-12-06)
-exp = EXPECT.get(run, {'nearest'})
-if set(C) != exp:
-    fails.append(f'arms {sorted(C)} != expected {sorted(exp)}')
+# the order-learner runs (chain_o2, agri-ws-17 2026-12-13; added after o1_cal_d held on the arm list): calibration =
+# nearest + lam1.0; validation = learned-model arms only (the selected snapshot s<seed>@<step>, best learned<seed>,
+# END final<seed>); the extra trees 9400-9459 for runs named *_x. The limits below are unchanged.
+for _c in ('b', 'd'):
+    EXPECT[f'o1_cal_{_c}'] = EXPECT[f'o1_cal_{_c}_x'] = {'nearest', 'lam1.0'}
+    EXPECT[f'o1_calshort_{_c}'] = EXPECT[f'o1_calshort_{_c}_x'] = {'nearest', 'lam1.0'}
+    EXPECT[f'o1_fgreedy_{_c}'] = EXPECT[f'o1_fgreedy_{_c}_x'] = {'fgreedy'}           # 2026-12-15, limits unchanged
+if re.match(r'^o1_val', run):
+    if not C or not all(re.match(r'^(learned\d+|final\d+|s\d+@\d+)$', a) for a in C) \
+            or not any(re.match(r'^s\d+@\d+$', a) for a in C):
+        fails.append(f'arms {sorted(C)}: expected the selected snapshot s<seed>@<step> (+ learned<seed> / final<seed>) only')
+else:
+    exp = EXPECT.get(run, {'nearest'})
+    if set(C) != exp:
+        fails.append(f'arms {sorted(C)} != expected {sorted(exp)}')
+BASE_SEED = 9400 if (run.endswith('_x') or meta.get('trees') == 'extra 9400-9459') else 9000
 if meta.get('env_revision') != REV:
     fails.append(f'env_revision {meta.get("env_revision")}')
 print(f'== {run} [camera] [{"direct" if direct else "basket"}] {REV}; file {path}')
 print(f'   meta: low level {meta.get("low_level")}, pose rule {meta.get("pose_rule", "learned")}, policies_from {meta.get("policies_from")}')
 for a in C:
     s, p, t, c = pt(C, a)
-    if len(s) != 60 or s.min() != 9000 or s.max() != 9059:
+    if len(s) != 60 or s.min() != BASE_SEED or s.max() != BASE_SEED + 59:
         fails.append(f'{a}: {len(s)} trees {s.min()}-{s.max()}')
     line = f'   {a:9s} fruit/h {fph(p, t):6.1f}  picks/tree {p.mean():.2f}'
     if 'nearest' in R and len(s) == 60:

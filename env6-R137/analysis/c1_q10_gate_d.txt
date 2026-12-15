@@ -1,0 +1,10 @@
+== Q10 gate v2 [direct] [camera] 6-R137 C1, selector executing, o1_cal_d + _x nearest, 120 trees; rho_HL 149.4, rho_sel 155.4
+  582 attempts on 120 trees; K = 3
+  replay-vs-execution pose match 75.8%, replay-vs-replay 75.4% of N = 582: difference +0.3 pts (95% -3.2 to +4.0) -> FAITHFUL
+  live     CONSECUTIVE-pair ranking (r_HL)  64.3% (59.4 to 69.1; 456 pairs) | all pairs (descriptive) 66.6% (63.2 to 70.1)
+           calibration on r_sel (descriptive): pays accuracy 80.4%, base rate 74.6%; bins -0.01->+0.09; +0.29->+0.28; +0.44->+0.30; +0.51->+0.43; +0.64->+0.50
+  best     CONSECUTIVE-pair ranking (r_HL)  63.6% (59.1 to 68.1; 456 pairs) | all pairs (descriptive) 62.4% (58.9 to 66.1)
+           calibration on r_sel (descriptive): pays accuracy 77.8%, base rate 74.6%; bins -0.01->+0.14; +0.28->+0.28; +0.43->+0.34; +0.51->+0.38; +0.63->+0.47
+  b_legal  CONSECUTIVE-pair ranking (r_HL)  53.5% (49.3 to 57.8; 456 pairs) | all pairs (descriptive) 52.7% (49.3 to 56.2)
+  b_short  CONSECUTIVE-pair ranking (r_HL)  62.5% (58.0 to 67.0; 456 pairs) | all pairs (descriptive) 61.8% (57.3 to 66.5)
+  Q10 DECISION: forecast_mode = live (live's consecutive-pair ranking lower bound > 50%). Passing = some signal, not usefulness (Rule C).

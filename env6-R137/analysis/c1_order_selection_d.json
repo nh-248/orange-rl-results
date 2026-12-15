@@ -1,0 +1,10 @@
+{
+ "cycle": "d",
+ "seed": 0,
+ "selected_arm": "s0@4000",
+ "selected_step": 4000,
+ "marketable": 164.2409405565456,
+ "forecast_mode": "live",
+ "K": 3,
+ "rule": "highest marketable fruit/h on trees 9200-9229 (Q1); ties -> earlier step"
+}

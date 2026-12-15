@@ -1,0 +1,16 @@
+== o1_cal_d + o1_cal_d_x [direct] [camera] 6-R137 C1, the C1 selector executing, live K 3
+   /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_contact/eval_curves_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_contact.json
+   /home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_x_contact/eval_curves_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_x_contact.json
+  nearest  120        (120 trees): fruit/h  163.5  marketable  152.0  harvest 0.692 | F/W/B per 100 picks  13.7 /  14.3 /  43.8  ended  4.1 | per pick 1.60 m, 14.0 rad, 5.06 s
+  nearest  9000-9059  ( 60 trees): fruit/h  158.3  marketable  146.1  harvest 0.665 | F/W/B per 100 picks  16.2 /  14.0 /  42.5  ended  6.1 | per pick 1.71 m, 14.9 rad, 5.37 s
+  nearest  9400-9459  ( 60 trees): fruit/h  168.9  marketable  158.2  harvest 0.721 | F/W/B per 100 picks  11.2 /  14.6 /  45.1  ended  2.1 | per pick 1.48 m, 13.0 rad, 4.76 s
+  lam1.0   120        (120 trees): fruit/h  160.2  marketable  149.4  harvest 0.662 | F/W/B per 100 picks  12.9 /  14.1 /  43.5  ended  3.4 | per pick 1.62 m, 14.0 rad, 5.07 s
+  lam1.0   9000-9059  ( 60 trees): fruit/h  165.1  marketable  154.4  harvest 0.673 | F/W/B per 100 picks  13.4 /  12.1 /  39.4  ended  2.6 | per pick 1.56 m, 13.4 rad, 4.87 s
+  lam1.0   9400-9459  ( 60 trees): fruit/h  155.1  marketable  144.4  harvest 0.650 | F/W/B per 100 picks  12.4 /  16.2 /  48.1  ended  4.3 | per pick 1.68 m, 14.6 rad, 5.29 s
+  lam1.0 - nearest fruit/h    120       :   -3.2 (95% -10.2 to +3.5)
+  lam1.0 - nearest marketable 120       :   -2.6 (95% -10.8 to +5.3)
+  lam1.0 - nearest fruit/h    9000-9059 :   +6.8 (95% -2.7 to +15.9)
+  lam1.0 - nearest marketable 9000-9059 :   +8.2 (95% -3.6 to +19.5)
+  lam1.0 - nearest fruit/h    9400-9459 :  -13.7 (95% -22.8 to -4.5)
+  lam1.0 - nearest marketable 9400-9459 :  -13.9 (95% -24.0 to -3.8)
+  R147 (SHORTEST poses, 9000-9059): nearest 163.2 / 150.6 marketable; lam1.0 168.7 / 156.6; lam1.0 - nearest marketable +6.0 (-6.1 to +17.8)

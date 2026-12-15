@@ -1,0 +1,13 @@
+{
+ "cycle": "d",
+ "pose_level": "selector",
+ "rho_fruit_per_h": 149.436,
+ "rho_is": "lam1.0's marketable fruit/h on 120 trees under this pose level (a training parameter, not a claim)",
+ "time_cap_s": 312,
+ "longest_nearest_episode_9000_9029_s": 156.23,
+ "inputs": {
+  "/home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_contact/eval_curves_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_contact.json": "7d80619f5c8c7cf083ee80de03a15002e632b1d1d565dfcf3769c4579d0bdfad",
+  "/home/eue/agri_ws/experiment_results/env6-R137/eval_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_x_contact/eval_curves_v6_perception_touch_direct_llv4dpt_contact_final_armsnearest-lam1.0_order_fclive_k3_x_contact.json": "825812aa9438f2ab0755d0c4ac6676d12e24b098a0b886f1f4e38fa47d384609"
+ },
+ "script_sha256": "ee4a64a5356062ed66d3fd0b08e694700456eac89197e5b60c1c4646856bd1d4"
+}

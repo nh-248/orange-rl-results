@@ -1,0 +1,1 @@
+[d] rho 149.4 marketable fruit/h (lam1.0, 120 trees), cap 312 s (2 x 156.2 s) -> /home/eue/agri_ws/experiment_results/env6-R137/analysis/c1_order_constants_d.json

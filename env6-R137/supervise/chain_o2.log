@@ -1,0 +1,49 @@
+2026-12-12 11:15:44 chain started (pid 403502); K = 3; waiting for merge_order_v2.sh
+2026-12-12 11:17:44 START o1_fcf_d1_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_fcf_d1_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_fcf_eval.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --trees 60 --at-decision 1 --repeat-every 2
+2026-12-12 16:21:16 END o1_fcf_d1_d: supervise exit code 0
+2026-12-12 16:21:17 F-CF decision 4 NOT run: the determinism smoke did not reproduce the state through decision 3 on every tree (pre-set)
+2026-12-12 16:23:17 START o1_cal_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_cal_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_order_contact_eval.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --trees 60 --arms nearest,lam1.0
+2026-12-12 19:04:18 END o1_cal_d: supervise exit code 0
+2026-12-12 19:04:18 HOLD: o1_cal_d: HEALTH LIMITS: FAIL: arms ['lam1.0', 'nearest'] != expected ['nearest'] (agri-ws-17 / the user decides)
+2026-12-13 09:58:52 RELAUNCH (agri-ws-17): the HOLD at 19:04 was cam_check's expected-arm table (no entry for o1_cal); fixed, limits unchanged (OVERNIGHT_NOTES 2026-12-13)
+2026-12-13 09:58:52 chain started (pid 469918); K = 3; waiting for merge_order_v2.sh
+2026-12-13 09:58:52 skip o1_fcf_d1_d (already finished)
+2026-12-13 09:58:53 F-CF decision 4 NOT run: the determinism smoke did not reproduce the state through decision 3 on every tree (pre-set)
+2026-12-13 09:58:53 skip o1_cal_d (already finished)
+2026-12-13 09:58:53 health limits PASS o1_cal_d (env6-R137/analysis/auto_o1_cal_d.txt)
+2026-12-13 10:00:54 START o1_cal_d_x: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_cal_d_x python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_order_contact_eval.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --trees 60 --arms nearest,lam1.0 --extra-trees
+2026-12-13 12:42:55 END o1_cal_d_x: supervise exit code 0
+2026-12-13 12:42:55 health limits PASS o1_cal_d_x (env6-R137/analysis/auto_o1_cal_d_x.txt)
+2026-12-13 12:42:58 Q10 gate d: forecast mode live (K 3); constants: [d] rho 149.4 marketable fruit/h (lam1.0, 120 trees), cap 312 s (2 x 156.2 s) -> /home/eue/agri_ws/experiment_results/env6-R137/analysis/c1_order_constants_d.json
+2026-12-13 12:42:58 hand-off: continuing without waiting (user exception 2026-12-12); R151 to be logged the next morning
+2026-12-13 12:44:58 START o1_smokedemo_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_smokedemo_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_order_contact.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --collect-demos 2 --smoke
+2026-12-13 12:46:29 END o1_smokedemo_d: supervise exit code 0
+2026-12-13 12:48:30 START o1_smoke_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_smoke_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_order_contact.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --imitation --free-finetune --smoke
+2026-12-13 13:05:30 END o1_smoke_d: supervise exit code 0
+2026-12-13 13:07:30 START o1_demos_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_demos_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_order_contact.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --collect-demos 150
+2026-12-13 16:38:32 END o1_demos_d: supervise exit code 0
+2026-12-13 16:40:32 START o1_train_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_train_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/train_order_contact.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --imitation --free-finetune --seeds 0 --steps 5000
+2026-12-14 16:50:54 END o1_train_d: supervise exit code 0
+2026-12-14 16:52:54 START o1_sel_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_sel_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_order_contact_eval.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --selection-trees --trees 30 --arms nearest,learned --models hier_v9ifdpt_cnt_fclive_k3_plsel_contact --seeds 0 --snapshots --snapshot-steps 1000,2000,3000,4000,5000
+2026-12-14 21:58:59 END o1_sel_d: supervise exit code 0
+2026-12-14 21:59:01 selection d: s0@4000
+2026-12-14 22:01:02 START o1_val_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_val_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_order_contact_eval.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --trees 60 --arms learned --models hier_v9ifdpt_cnt_fclive_k3_plsel_contact --seeds 0 --snapshots --snapshot-steps 4000
+2026-12-14 22:08:31 END o1_val_d: supervise exit code 1
+2026-12-14 22:08:31 HOLD: o1_val_d failed (agri-ws-17 / the user decides)
+2026-12-15 07:59:36 RELAUNCH (agri-ws-17): the HOLD at 22:08 was o1_val_d's --arms learned crashing the evaluator's budget calibration; fixed in 539d033 (wrapper only), smoke PASS (OVERNIGHT_NOTES 2026-12-15)
+2026-12-15 07:59:37 chain started (pid 695699); K = 3; waiting for merge_order_v2.sh
+2026-12-15 07:59:37 skip o1_fcf_d1_d (already finished)
+2026-12-15 07:59:38 F-CF decision 4 NOT run: the determinism smoke did not reproduce the state through decision 3 on every tree (pre-set)
+2026-12-15 07:59:38 skip o1_cal_d (already finished)
+2026-12-15 07:59:38 health limits PASS o1_cal_d (env6-R137/analysis/auto_o1_cal_d.txt)
+2026-12-15 07:59:38 skip o1_cal_d_x (already finished)
+2026-12-15 07:59:38 health limits PASS o1_cal_d_x (env6-R137/analysis/auto_o1_cal_d_x.txt)
+2026-12-15 07:59:41 Q10 gate d: forecast mode live (K 3); constants: [d] rho 149.4 marketable fruit/h (lam1.0, 120 trees), cap 312 s (2 x 156.2 s) -> /home/eue/agri_ws/experiment_results/env6-R137/analysis/c1_order_constants_d.json
+2026-12-15 07:59:41 hand-off: continuing without waiting (user exception 2026-12-12); R151 to be logged the next morning
+2026-12-15 07:59:41 skip o1_smokedemo_d (already finished)
+2026-12-15 07:59:41 skip o1_smoke_d (already finished)
+2026-12-15 07:59:41 skip o1_demos_d (already finished)
+2026-12-15 07:59:41 skip o1_train_d (already finished)
+2026-12-15 07:59:41 skip o1_sel_d (already finished)
+2026-12-15 07:59:43 selection d: s0@4000
+2026-12-15 08:01:43 START o1_val_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_val_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_order_contact_eval.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --trees 60 --arms learned --models hier_v9ifdpt_cnt_fclive_k3_plsel_contact --seeds 0 --snapshots --snapshot-steps 4000

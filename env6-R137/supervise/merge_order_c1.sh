@@ -3,11 +3,11 @@
 # forecast switch + log + scorer, C1 order trainer / evaluator wrappers, γ cost discount, F-CF; agri-ws-17, reviewed by
 # agri-ws-54) into src. Commit-first, build + full suite, reset --keep rollback on any failure, STOP.
 # Then the smokes (each a hard gate):
-#   smoke_o1e_b / _d   run_order_contact_eval.py --smoke --arms nearest, shortest poses, the C1 END selector forecasting,
+#   smoke2_o1e_b / _d   run_order_contact_eval.py --smoke --arms nearest, shortest poses, the C1 END selector forecasting,
 #                      --forecast rule; then forecast_check.py on it (forecast log present, rule-pose match reported)
-#   smoke_o1demo_b     train_order_contact.py --collect-demos 2 --smoke (C1 demonstrations: picked - cost, contact_cost)
-#   smoke_o1tr_b       train_order_contact.py --imitation --free-finetune --smoke (count network, rule forecast)
-#   smoke_fcfdet_b     run_fcf_eval.py --determinism 3 (the determinism smoke; read: same state after reset / decisions)
+#   smoke2_o1demo_b     train_order_contact.py --collect-demos 2 --smoke (C1 demonstrations: picked - cost, contact_cost)
+#   smoke2_o1tr_b       train_order_contact.py --imitation --free-finetune --smoke (count network, rule forecast)
+#   smoke2_fcfdet_b     run_fcf_eval.py --determinism 3 (the determinism smoke; read: same state after reset / decisions)
 # ENV_REVISION stays 6-R137 (new files + appended classes only). (Derived from merge_wrist_w2.sh.)
 R="$HOME/agri_ws/experiment_results/env6-R137"; D="$R/supervise"; LOG="$D/merge_order_c1.log"
 REPO="$HOME/agri_ws/src/orange_rl"; PKG="$REPO/orange_rl"
@@ -68,13 +68,13 @@ smoke() { local name=$1; shift
   grep -q Traceback "$D/$name/job.log" && stop "$name: Traceback"; return 0; }
 for s in b d; do
   if [ $s = b ]; then CY=(--perception); LL="$CB"; else CY=(--perception --direct); LL="$CD"; fi
-  smoke smoke_o1e_$s "$PKG/run_order_contact_eval.py" "${CY[@]}" --smoke --arms nearest --pose-rule shortest --low-level "$LL" --forecast rule
-  C=$(grep -o "curves saved to [^ ]*" "$D/smoke_o1e_$s/job.log" | tail -n 1 | cut -d' ' -f4)
-  python3 -m orange_rl.forecast_check "$C" --boot 2000 >> "$LOG" 2>&1 || stop "smoke_o1e_$s: forecast_check failed"
-  grep -q "a_rule   ranking accuracy" "$LOG" || stop "smoke_o1e_$s: no forecast log scored"
-  say "smoke_o1e_$s: forecast log scored (see this log)"
+  smoke smoke2_o1e_$s "$PKG/run_order_contact_eval.py" "${CY[@]}" --smoke --arms nearest --pose-rule shortest --low-level "$LL" --forecast rule
+  C=$(grep -o "curves saved to [^ ]*" "$D/smoke2_o1e_$s/job.log" | tail -n 1 | cut -d' ' -f4)
+  python3 -m orange_rl.forecast_check "$C" --boot 2000 >> "$LOG" 2>&1 || stop "smoke2_o1e_$s: forecast_check failed"
+  grep -q "a_rule   ranking accuracy" "$LOG" || stop "smoke2_o1e_$s: no forecast log scored"
+  say "smoke2_o1e_$s: forecast log scored (see this log)"
 done
-smoke smoke_o1demo_b "$PKG/train_order_contact.py" --perception --low-level "$CB" --forecast rule --collect-demos 2 --smoke
+smoke smoke2_o1demo_b "$PKG/train_order_contact.py" --perception --low-level "$CB" --forecast rule --collect-demos 2 --smoke
 python3 - "$R" >> "$LOG" 2>&1 <<'PY' || stop "smoke demos: C1 fields check failed"
 import glob, sys, numpy as np
 f = sorted(glob.glob(sys.argv[1] + '/demos_nearest_v9pt_shortest_fcrule_contact_smoke.npz'))[-1]
@@ -84,6 +84,6 @@ assert 'contact_cost' in d.files and d['picked'].dtype.kind == 'f'
 assert np.allclose(d['picked'] + d['contact_cost'], np.round(d['picked'] + d['contact_cost'])), 'picked + cost not 0/1'
 print('DEMOS C1 FIELDS: PASS')
 PY
-smoke smoke_o1tr_b "$PKG/train_order_contact.py" --perception --low-level "$CB" --forecast rule --imitation --free-finetune --smoke
-smoke smoke_fcfdet_b "$PKG/run_fcf_eval.py" --perception --pose-rule shortest --low-level "$CB" --forecast rule --determinism 3
+smoke smoke2_o1tr_b "$PKG/train_order_contact.py" --perception --low-level "$CB" --forecast rule --imitation --free-finetune --smoke
+smoke smoke2_fcfdet_b "$PKG/run_fcf_eval.py" --perception --pose-rule shortest --low-level "$CB" --forecast rule --determinism 3
 say "order-c1 merged; smokes done: read the forecast_check lines, the demo fields and the determinism smoke (fcf_determinism.json)"
