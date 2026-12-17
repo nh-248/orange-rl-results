@@ -44,3 +44,4 @@
 - colcon build OK; install == src. Offline suite: 82 checks + check_supervise.sh PASS. check_imitation.py fails ONLY with OMP/OPENBLAS/MKL_NUM_THREADS=1 (agreement 0.90 vs strict > 0.9, twice) and PASSES with the default threads (the chains' setting). It doesn't import order_c1_env: a borderline threshold, not the fix.
 - HANDOVER §1 updated (e.g. "MERGED f86a192, do not re-merge"). NO RUN launched. On return: smoke_vs_d + smoke_ns_d, then R153-R156 (a failed smoke should skip only its own run).
 - 2026-12-17 09:16:44 [push] user OK 2026-12-17 ("Push both now"): orange-rl master 3df3582 + order-v3 + order-v4; orange-rl-results main (this commit). GitHub now matches this PC.
+- 2026-12-17 09:34:10 [push] user OK 2026-12-17 ("push", agri-ws-54's session): orange-rl master 840e579 (STATUS_2026-12-17 flags 13-15 marked fixed). All three repos level with GitHub before the leave.
