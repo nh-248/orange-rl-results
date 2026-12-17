@@ -1,2 +1,4 @@
 arm,executions,start_rejections,start_in_collision,rejection_rate
 model:hier_v9ifdpt_cnt_fclive_k3_plsel_contact_seed0.zip:1797251897,716,0,12,0.0000
+model:hier_v9ifdpt_cnt_fclive_k3_plsel_contact_final_seed0.zip:1797259804,729,0,14,0.0000
+model:hier_v9ifdpt_cnt_fclive_k3_plsel_contact_snap_seed0_step4000.zip:1797243892,780,0,7,0.0000

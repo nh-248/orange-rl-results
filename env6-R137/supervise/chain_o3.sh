@@ -11,9 +11,12 @@
 #   3. hand-off: waits for $D/o1_rulea_logged_d (R152 in the ledger) until 18:00 Tue 15 Dec; after that it continues
 #      under the 2026-12-02 exception (fixed-setting evaluations, pre-set health limits; ledger the next morning)
 #   4. (a) o1_fgreedy_d + o1_fgreedy_d_x (--arms fgreedy) -> health -> FROZEN c1_fgreedy_read.py d
-#      (b) o1_valshort_d + o1_valshort_d_x: the selected order learner (s0@<selection>) with --pose-rule shortest
+#      (b) o1_valshort_d + o1_valshort_d_x (--snapshots-only: s0@<selection> alone, not best / END; agri-ws-54 2026-12-15): the selected order learner with --pose-rule shortest
 #          EXECUTING (it still reads the selector's live forecast: an execution swap, not "trained with shortest")
 #      (c) o1_fcf_d1x_d: F-CF decision 1 on the new trees 9400-9459 (repeat-every 2) -> run_fcf_eval.py --score
+#      (d) the 2x2 cell nearest-first order x SHORTEST poses (user 2026-12-15 "Yes, add (d) last"): o1_nearshort_d_x
+#          (9400-9459, the missing block) then o1_nearshort_d (9000-9059, identical settings for all four cells);
+#          o1_cal's flags with the pose rule swapped; smoke smoke_ns_d; lowest priority, guarded like the rest
 #   DEADLINE (agri-ws-54 note 4): before each job, SKIPPED if now + 1.3 x its expected duration passes 10:55 Wed 16 Dec
 #   (priority order a > b > c, so c goes first); every job also runs under `timeout` to 10:55, then the simulator and
 #   the job are killed (partial files resume later). At the end watch.conf is emptied: nothing relaunches on leave.
@@ -130,13 +133,19 @@ launch smoke_fg_d 30 "$EVO" "${CY[@]}" --low-level "$LL" --forecast live --forec
 c=$(curves smoke_fg_d); python3 -c "import json,sys; d=json.load(open('$c')); sys.exit(0 if set(d['curves'])=={'fgreedy'} else 1)" \
   || hold "smoke_fg_d: curves are not the fgreedy arm only"
 launch smoke_vs_d 40 "$EVO" "${CY[@]}" --pose-rule shortest --low-level "$LL" --forecast live --forecast-k "$K" --trees 60 \
-  --arms learned --models "$P" --seeds 0 --snapshots --snapshot-steps "$ST" --extra-trees --smoke || hold "smoke_vs_d failed"
+  --arms learned --models "$P" --seeds 0 --snapshots --snapshot-steps "$ST" --snapshots-only --extra-trees --smoke || hold "smoke_vs_d failed"
 short_ok smoke_vs_d
+c=$(curves smoke_vs_d); python3 -c "import json,sys; d=json.load(open('$c')); sys.exit(0 if set(d['curves'])=={'s0@$ST'} else 1)" \
+  || hold "smoke_vs_d: curves are not s0@$ST only (--snapshots-only)"
 launch smoke_fcfx_d 40 "$FCF" "${CY[@]}" --low-level "$LL" --forecast live --forecast-k "$K" --trees 60 --at-decision 1 \
   --repeat-every 2 --extra-trees --smoke || hold "smoke_fcfx_d failed"
 F=$(fcf_file smoke_fcfx_d); python3 -c "import json,sys; d=json.load(open('$F')); s=[t['seed'] for t in d['trees']]; sys.exit(0 if s and min(s)>=9400 else 1)" \
   || hold "smoke_fcfx_d: F-CF trees are not from 9400 on"
-say "pre-flight smokes PASS (fgreedy, shortest executing, F-CF extra trees)"
+launch smoke_ns_d 30 "$EVO" "${CY[@]}" --pose-rule shortest --low-level "$LL" --forecast live --forecast-k "$K" --trees 60 \
+  --arms nearest --extra-trees --smoke || hold "smoke_ns_d failed"
+c=$(curves smoke_ns_d); python3 -c "import json,sys; d=json.load(open('$c')); sys.exit(0 if set(d['curves'])=={'nearest'} and d['meta'].get('pose_rule')=='shortest' else 1)" \
+  || hold "smoke_ns_d: not the nearest arm alone with pose_rule shortest"
+say "pre-flight smokes PASS (fgreedy, shortest executing, F-CF extra trees, nearest x shortest)"
 # 3. hand-off (R152)
 until [ -f "$D/o1_rulea_logged_d" ]; do
   if [ "$(date +%s)" -ge "$HANDOFF_UNTIL" ]; then
@@ -155,12 +164,12 @@ if [ $rc -eq 0 ]; then
     say "fgreedy read: env6-R137/analysis/c1_fgreedy_reading_d.txt"; fi
 fi
 # 4b. shortest executing the learner (evaluation-only ablation)
-launch o1_valshort_d 170 "$EVO" "${CY[@]}" --pose-rule shortest --low-level "$LL" --forecast live --forecast-k "$K" --trees 60 \
-  --arms learned --models "$P" --seeds 0 --snapshots --snapshot-steps "$ST"; rc=$?
+launch o1_valshort_d 80 "$EVO" "${CY[@]}" --pose-rule shortest --low-level "$LL" --forecast live --forecast-k "$K" --trees 60 \
+  --arms learned --models "$P" --seeds 0 --snapshots --snapshot-steps "$ST" --snapshots-only; rc=$?
 [ $rc -eq 1 ] && hold "o1_valshort_d failed"; [ $rc -eq 0 ] && { check o1_valshort_d; short_ok o1_valshort_d; }
 if [ $rc -eq 0 ]; then
   launch o1_valshort_d_x "$(dur o1_valshort_d)" "$EVO" "${CY[@]}" --pose-rule shortest --low-level "$LL" --forecast live \
-    --forecast-k "$K" --trees 60 --arms learned --models "$P" --seeds 0 --snapshots --snapshot-steps "$ST" --extra-trees; rc=$?
+    --forecast-k "$K" --trees 60 --arms learned --models "$P" --seeds 0 --snapshots --snapshot-steps "$ST" --snapshots-only --extra-trees; rc=$?
   [ $rc -eq 1 ] && hold "o1_valshort_d_x failed"; [ $rc -eq 0 ] && { check o1_valshort_d_x; short_ok o1_valshort_d_x; }
 fi
 # 4c. F-CF on the new trees
@@ -170,5 +179,14 @@ launch o1_fcf_d1x_d 305 "$FCF" "${CY[@]}" --low-level "$LL" --forecast live --fo
 if [ $rc -eq 0 ]; then F=$(fcf_file o1_fcf_d1x_d)
   python3 "$FCF" --score "$F" > "$A/c1_fcf_score_d1x_d.txt" 2>&1 || say "F-CF d1x score failed (see analysis)"
   say "F-CF d1x scored: env6-R137/analysis/c1_fcf_score_d1x_d.txt"; fi
+# 4d. the 2x2 cell: nearest-first x shortest (descriptive, pre-registered in ROBUSTNESS_PLAN)
+launch o1_nearshort_d_x 80 "$EVO" "${CY[@]}" --pose-rule shortest --low-level "$LL" --forecast live --forecast-k "$K" \
+  --trees 60 --arms nearest --extra-trees; rc=$?
+[ $rc -eq 1 ] && hold "o1_nearshort_d_x failed"; [ $rc -eq 0 ] && check o1_nearshort_d_x
+if [ $rc -eq 0 ]; then
+  launch o1_nearshort_d "$(dur o1_nearshort_d_x)" "$EVO" "${CY[@]}" --pose-rule shortest --low-level "$LL" --forecast live \
+    --forecast-k "$K" --trees 60 --arms nearest; rc=$?
+  [ $rc -eq 1 ] && hold "o1_nearshort_d failed"; [ $rc -eq 0 ] && check o1_nearshort_d
+fi
 unwatch
 say "chain_o3 done: the last runs before the leave (SKIPPED / KILLED lines above, if any); watch.conf emptied -> STOP"

@@ -47,3 +47,10 @@
 2026-12-15 07:59:41 skip o1_sel_d (already finished)
 2026-12-15 07:59:43 selection d: s0@4000
 2026-12-15 08:01:43 START o1_val_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_val_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_order_contact_eval.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --trees 60 --arms learned --models hier_v9ifdpt_cnt_fclive_k3_plsel_contact --seeds 0 --snapshots --snapshot-steps 4000
+2026-12-15 11:53:45 END o1_val_d: supervise exit code 0
+2026-12-15 11:53:45 health limits PASS o1_val_d (env6-R137/analysis/auto_o1_val_d.txt)
+2026-12-15 11:55:45 START o1_val_d_x: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh o1_val_d_x python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_order_contact_eval.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --trees 60 --arms learned --models hier_v9ifdpt_cnt_fclive_k3_plsel_contact --seeds 0 --snapshots --snapshot-steps 4000 --extra-trees
+2026-12-15 15:46:48 END o1_val_d_x: supervise exit code 0
+2026-12-15 15:46:48 health limits PASS o1_val_d_x (env6-R137/analysis/auto_o1_val_d_x.txt)
+2026-12-15 15:46:51 Rule A read: env6-R137/analysis/c1_order_rule_a_reading_d.txt
+2026-12-15 15:46:51 chain_o2 done: fruit to fruit calibration, F-CF, Q10, training, selection, validation, Rule A -> STOP; the ledger and the user next

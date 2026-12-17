@@ -1,0 +1,17 @@
+== [direct] [camera] 6-R137, C1, the C1 selector executing: RULE A v2 (order learner vs lam1.0), seed 0, 120 trees
+  learned    fruit/h  154.7  marketable  142.9  harvest  62.8%  G  20.6  selector drops  9.0 per 100 attempts  order LEAVEs 0.20 per tree
+  lam1.0     fruit/h  160.2  marketable  149.4  harvest  66.2%  G  17.7  selector drops 13.6 per 100 attempts  order LEAVEs 0.00 per tree
+  nearest    fruit/h  163.5  marketable  152.0  harvest  69.2%  G  18.4  selector drops 10.1 per 100 attempts  order LEAVEs 0.00 per tree
+  END model  fruit/h  158.6  marketable  148.8  harvest  61.1%  G  16.0  selector drops 10.1 per 100 attempts  order LEAVEs 0.24 per tree
+  learned - lam1.0: marketable   -6.6 [ -14.6,   +1.5] (MDE80 11.5)  fruit/h   -5.5 [ -12.6,   +1.6]  HARVEST  -3.5 pts [ -7.3,  +0.3]  G  +2.9 [ -2.7,  +8.8]
+  HEADLINE criteria: 1 marketable CI > 0: False; 2 fruit/h >= -10: True; 4 G <= +5: True
+  SECONDARY (old reading, + criterion 3 harvest >= -5 pts: True): would not win
+  abandonment cost c = 0.10: marketable_c difference   -7.6 [ -16.1,   +0.9]
+  abandonment cost c = 0.25: marketable_c difference   -9.1 [ -18.6,   +0.1]
+  abandonment cost c = 0.50: marketable_c difference  -11.6 [ -23.3,   -0.6]
+  abandonment cost c = 1.00: marketable_c difference  -16.7 [ -33.6,   -1.1]
+  break-even c*: no flip in c >= 0 (difference -6.6, left-behind rate difference +10.12 per h)
+  learned - nearest (descriptive): marketable   -9.2 [ -16.7,   -1.7]  fruit/h   -8.8
+  learned - END model (descriptive): marketable   -6.0 [ -14.2,   +2.3]  fruit/h   -3.9
+  distribution shift (selector per-attempt rates, learned order vs nearest-first): picked 79.8% vs 79.2%, plan_fail 7.8% vs 7.4%, contact 3.4% vs 3.3%, dropped 9.0% vs 10.1%
+  VERDICT [direct] (seed 0): does NOT win (one training seed; MDE80 11.5)

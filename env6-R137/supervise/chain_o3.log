@@ -1,3 +1,29 @@
 2026-12-15 10:03:01 chain started (pid 714232); K = 3; waiting for chain_o2 done
 2026-12-15 10:07:44 stopped while waiting in step 0 (pid 714232) to add agri-ws-54's two fixes (full kill list on the 137 path; deadline exit in the chain_o2 wait); relaunched
 2026-12-15 10:07:44 chain started (pid 715000); K = 3; waiting for chain_o2 done
+2026-12-15 10:30:04 stopped in step 0 to add --snapshots-only to the shortest ablation (smoke + both blocks; smoke asserts curves == {s0@ST}); order-v3 now adfd756; relaunched
+2026-12-15 10:30:05 chain started (pid 718927); K = 3; waiting for chain_o2 done
+2026-12-15 10:48:06 stopped in step 0 to add (d), the 2x2 cell nearest x shortest (user, this session: "Yes, add (d) last"), + smoke_ns_d; relaunched
+2026-12-15 10:48:06 chain started (pid 721697); K = 3; waiting for chain_o2 done
+2026-12-15 15:48:07 chain_o2 done; watch.conf -> chain_o3.sh
+Automatic merge went well; stopped before committing as requested
+2026-12-15 15:48:07 merge committed (suite next): efecca8 Merge branch order-v3 (adfd756): forecast-greedy arm (opt-in --arms fgreedy) + the shortest ablation's cap fallback (agri-ws-17, reviewed by agri-ws-54; user 2026-12-15: tonight's runs a + b + c)
+Starting >>> orange_rl
+Finished <<< orange_rl [0.87s]
+
+Summary: 1 package finished [1.86s]
+PASS  job failing twice then succeeding: restarted twice and finished (exit 0)
+PASS  supervisor log records both stops and the success
+PASS  the job's output from every attempt is appended to job.log
+PASS  silent job killed as a stall after ~3 s and resumed (exit 0, 4 s total)
+PASS  always-failing job: gives up after 2 restarts (3 attempts, exit 1)
+PASS  real mode sources ROS + workspace and sets loopback DDS (CYCLONEDDS_URI), unbuffered output
+PASS  waits for Gazebo (controller active + spawn service) and MoveIt ('You can start planning now')
+
+ALL CHECKS PASSED (7)
+2026-12-15 16:03:51 order-v3 merged and suite PASS: efecca8 Merge branch order-v3 (adfd756): forecast-greedy arm (opt-in --arms fgreedy) + the shortest ablation's cap fallback (agri-ws-17, reviewed by agri-ws-54; user 2026-12-15: tonight's runs a + b + c)
+2026-12-15 16:05:51 START smoke_fg_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh smoke_fg_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_order_contact_eval.py --perception --direct --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --trees 60 --arms fgreedy --extra-trees --smoke
+2026-12-15 16:10:22 END smoke_fg_d: supervise exit code 0
+2026-12-15 16:12:22 START smoke_vs_d: /home/eue/agri_ws/src/orange_rl/scripts/supervise.sh smoke_vs_d python3 /home/eue/agri_ws/src/orange_rl/orange_rl/run_order_contact_eval.py --perception --direct --pose-rule shortest --low-level /home/eue/agri_ws/experiment_results/env6-R137/lowlevel_v4dpt_contact_lambda0.0_seed0_final --forecast live --forecast-k 3 --trees 60 --arms learned --models hier_v9ifdpt_cnt_fclive_k3_plsel_contact --seeds 0 --snapshots --snapshot-steps 4000 --snapshots-only --extra-trees --smoke
+2026-12-15 16:23:19 END smoke_vs_d: supervise exit code 1
+2026-12-15 16:23:19 HOLD: smoke_vs_d failed (agri-ws-17 / the user decides)

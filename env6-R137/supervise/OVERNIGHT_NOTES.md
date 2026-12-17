@@ -33,3 +33,13 @@
 - check_order_c1 ALL PASS (check 11 added), rebuilt, smoke smoke_valfix_d (the exact o1_val_d flags, --smoke) PASS.
 - ~9.5 h lost overnight: the session's hourly check did not fire. New standard (user 2026-12-15): every distinct chain
   command is smoke-tested in the daytime before a long chain is launched.
+- 2026-12-15 10:17:41 [push] user OK 2026-12-15 ("Now + again tomorrow"): orange-rl master 2e5c24b + order-v2 + order-v3; orange-rl-results main 5266d3f (≈ 50 MB; o1_val_d curves are a PARTIAL snapshot). Second push due 16 Dec after chain_o3 ends.
+- 2026-12-15 15:47:04 [post_rule_a] wording table written (/home/eue/agri_ws/experiment_results/env6-R137/analysis/c1_order_rule_a_wording_d.txt); rule_a verdict line: '  VERDICT [direct] (seed 0): does NOT win (one training seed; MDE80 11.5)'; wording WIN_lam1.0 = False -> agree
+- 2026-12-17 08:38:20 [agri-ws-17] chain_o3 HELD 2026-12-15 16:23 at smoke_vs_d: CODE BUG order_c1_env._fc_rows_compute (shortest executing + live forecast: the rule pose is computed after _fc_live restored the target -> orange_position None at reset). Not seen for ~45 h (the session cron did not fire). R153-R156 NOT run; the user is on leave (no run permission carries over). R152 logged (adfa917); the fix is described in HANDOVER §1. Nothing running; watch.conf empty.
+- 2026-12-17 08:45:59 [agri-ws-17] order-v4 5aa181d (the shortest+live forecast fix) APPROVED by agri-ws-54 (diff, selector path unchanged, no other callers, check_order_c1 14/14 rerun by the reviewer). NOT merged: waits for the user's go (merge script + suite, then smoke_vs_d and smoke_ns_d).
+
+## 2026-12-17 (agri-ws-54, ~09:20): order-v4 MERGED on the user's go (no run)
+- User, in agri-ws-54's session: "Give the go to merge it, merge it now and make a log of this, we'll run when im back".
+- Merged order-v4 (5aa181d: shortest's pose computed inside the live replay; both sites; _fc_exec_pose refuses shortest) into orange_rl master as **f86a192**. Nothing was running (watch.conf empty).
+- colcon build OK; install == src. Offline suite: 82 checks + check_supervise.sh PASS. check_imitation.py fails ONLY with OMP/OPENBLAS/MKL_NUM_THREADS=1 (agreement 0.90 vs strict > 0.9, twice) and PASSES with the default threads (the chains' setting). It doesn't import order_c1_env: a borderline threshold, not the fix.
+- HANDOVER §1 updated (e.g. "MERGED f86a192, do not re-merge"). NO RUN launched. On return: smoke_vs_d + smoke_ns_d, then R153-R156 (a failed smoke should skip only its own run).
